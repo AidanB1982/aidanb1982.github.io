@@ -2,15 +2,15 @@
   "title": "Blackwood Independent Bookshop Finder — Public Discovery Data",
   "scope": "UK-wide discovery in progress; coverage varies by region",
   "source": "OpenStreetMap (Geofabrik extracts and historical Overpass caches) and Blackwood curated public listings",
-  "sourceGeneratedAt": "2026-11-25T14:19:42.294Z",
-  "coverageComplete": false,
-  "coverageFailedTiles": 2,
+  "sourceGeneratedAt": "2026-11-29T14:27:37.260Z",
+  "coverageComplete": true,
+  "coverageFailedTiles": 0,
   "verification": "Bookshop listings are not independently verified as open, independent or stocking Blackwood titles.",
   "ukCount": 2332,
-  "scotlandCount": 275,
+  "scotlandCount": 248,
   "quality": {
-    "excludedMajorChains": 919,
-    "mergedDuplicates": 208,
+    "excludedMajorChains": 912,
+    "mergedDuplicates": 188,
     "possibleDuplicatesForReview": 6,
     "invalidRecords": 0,
     "withoutWebsite": 893,
@@ -24,7 +24,7 @@
       "address": "",
       "website": "",
       "lat": 55.5982288,
-      "lng": -2.434407,
+      "lng": -2.43440695,
       "source": "openstreetmap"
     },
     {
@@ -140,7 +140,7 @@
       "town": "",
       "address": "10-12 Market Brae Steps",
       "website": "",
-      "lat": 57.4778434,
+      "lat": 57.47784335,
       "lng": -4.2226764,
       "source": "openstreetmap"
     },
@@ -1157,7 +1157,7 @@
       "town": "",
       "address": "Station Road",
       "website": "",
-      "lat": 56.5579214,
+      "lat": 56.557921449999995,
       "lng": -3.5770427,
       "source": "openstreetmap"
     },
@@ -1523,20 +1523,20 @@
     },
     {
       "name": "Bookends",
-      "town": "Keswick",
-      "address": "66 Main Street, Keswick",
-      "website": "",
-      "lat": 54.6019459,
-      "lng": -3.1394872,
-      "source": "openstreetmap"
-    },
-    {
-      "name": "Bookends",
       "town": "",
       "address": "",
       "website": "",
       "lat": 54.6593969,
       "lng": -5.6705163,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "Bookends",
+      "town": "Keswick",
+      "address": "66 Main Street, Keswick",
+      "website": "",
+      "lat": 54.6019459,
+      "lng": -3.1394872,
       "source": "openstreetmap"
     },
     {
@@ -2408,8 +2408,8 @@
       "town": "",
       "address": "",
       "website": "http://www.byrebooks.co.uk/",
-      "lat": 54.8673518,
-      "lng": -4.4429863,
+      "lat": 54.867351850000006,
+      "lng": -4.44298635,
       "source": "openstreetmap"
     },
     {
@@ -3740,8 +3740,8 @@
       "town": "",
       "address": "",
       "website": "",
-      "lat": 54.9319355,
-      "lng": -3.8204604,
+      "lat": 54.931935499999994,
+      "lng": -3.8204603500000003,
       "source": "openstreetmap"
     },
     {
@@ -4244,7 +4244,7 @@
       "town": "Dunfermline",
       "address": "Canmore Street, Dunfermline",
       "website": "",
-      "lat": 56.0705852,
+      "lat": 56.07058525,
       "lng": -3.4608742,
       "source": "openstreetmap"
     },
@@ -5702,8 +5702,8 @@
       "town": "",
       "address": "",
       "website": "",
-      "lat": 55.5771214,
-      "lng": -5.1478882,
+      "lat": 55.57712145,
+      "lng": -5.147888200000001,
       "source": "openstreetmap"
     },
     {
@@ -6089,7 +6089,7 @@
       "town": "Keswick",
       "address": "4 Station Street, Keswick",
       "website": "",
-      "lat": 54.6003855,
+      "lat": 54.60038545,
       "lng": -3.1360696,
       "source": "openstreetmap"
     },
@@ -6333,7 +6333,7 @@
       "address": "Church Street, Inverness",
       "website": "https://leakeysbookshop.com/",
       "lat": 57.4802558,
-      "lng": -4.2286393,
+      "lng": -4.22863935,
       "source": "openstreetmap"
     },
     {
@@ -6900,7 +6900,7 @@
       "address": "22 John Street, Helensburgh",
       "website": "https://www.mclarenbooks.com/",
       "lat": 56.0043771,
-      "lng": -4.7390772,
+      "lng": -4.739077249999999,
       "source": "openstreetmap"
     },
     {
@@ -7368,7 +7368,7 @@
       "address": "1 Bridge Street, East Linton",
       "website": "https://nightowlbooks.co.uk/",
       "lat": 55.9851925,
-      "lng": -2.656223,
+      "lng": -2.65622295,
       "source": "openstreetmap"
     },
     {
@@ -7575,7 +7575,7 @@
       "address": "2 Bourtree Terrace, Hawick",
       "website": "",
       "lat": 55.4247729,
-      "lng": -2.7837739,
+      "lng": -2.78377385,
       "source": "openstreetmap"
     },
     {
@@ -8754,7 +8754,7 @@
       "address": "",
       "website": "",
       "lat": 55.2894211,
-      "lng": -3.1873032,
+      "lng": -3.1873031999999997,
       "source": "openstreetmap"
     },
     {
@@ -8898,7 +8898,7 @@
       "address": "",
       "website": "",
       "lat": 54.9191067,
-      "lng": -1.7341279,
+      "lng": -1.73412795,
       "source": "openstreetmap"
     },
     {
@@ -8917,15 +8917,6 @@
       "website": "",
       "lat": 50.6904473,
       "lng": -4.69407745,
-      "source": "openstreetmap"
-    },
-    {
-      "name": "Second Hand Bookshop",
-      "town": "",
-      "address": "",
-      "website": "",
-      "lat": 54.64759,
-      "lng": -2.5944203,
       "source": "openstreetmap"
     },
     {
@@ -8989,6 +8980,15 @@
       "website": "",
       "lat": 52.2363239,
       "lng": 0.244533,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "Second Hand Bookshop",
+      "town": "",
+      "address": "",
+      "website": "",
+      "lat": 54.64759,
+      "lng": -2.5944203,
       "source": "openstreetmap"
     },
     {
@@ -10589,7 +10589,7 @@
       "town": "Dunkeld",
       "address": "Station Road, Dunkeld",
       "website": "https://www.facebook.com/thebirnamreader",
-      "lat": 56.5578407,
+      "lat": 56.55784075,
       "lng": -3.5770795,
       "source": "openstreetmap"
     },
@@ -11031,7 +11031,7 @@
       "address": "17 North Main Street, Wigtown",
       "website": "https://www.the-bookshop.com/",
       "lat": 54.8682649,
-      "lng": -4.4434567,
+      "lng": -4.443456749999999,
       "source": "openstreetmap"
     },
     {
@@ -11810,20 +11810,20 @@
     },
     {
       "name": "The Next Chapter",
-      "town": "Hexham",
-      "address": "1 King Street, Hexham",
-      "website": "",
-      "lat": 55.1443062,
-      "lng": -2.2545876,
-      "source": "openstreetmap"
-    },
-    {
-      "name": "The Next Chapter",
       "town": "",
       "address": "11 Berry Lane",
       "website": "https://thenextchapterbookshop.co.uk/",
       "lat": 53.8300602,
       "lng": -2.6003223,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "The Next Chapter",
+      "town": "Hexham",
+      "address": "1 King Street, Hexham",
+      "website": "",
+      "lat": 55.14430625,
+      "lng": -2.2545876,
       "source": "openstreetmap"
     },
     {
@@ -11867,8 +11867,8 @@
       "town": "",
       "address": "",
       "website": "",
-      "lat": 54.8682332,
-      "lng": -4.4410831,
+      "lat": 54.868233200000006,
+      "lng": -4.44108315,
       "source": "openstreetmap"
     },
     {
@@ -12731,7 +12731,7 @@
       "town": "Pooley Bridge",
       "address": "Pooley Bridge",
       "website": "https://vereybooks.co.uk/",
-      "lat": 54.6123561,
+      "lat": 54.61235615,
       "lng": -2.8200987,
       "source": "openstreetmap"
     },
@@ -13271,8 +13271,8 @@
       "town": "Elgin",
       "address": "32 Commerce Street, Elgin",
       "website": "https://www.yeadons.co.uk/",
-      "lat": 57.6481098,
-      "lng": -3.3129773,
+      "lat": 57.64810985,
+      "lng": -3.3129772500000003,
       "source": "openstreetmap"
     },
     {

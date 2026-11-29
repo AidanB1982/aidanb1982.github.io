@@ -1,34 +1,25 @@
 {
-  "source": "OpenStreetMap / Overpass",
+  "source": "OpenStreetMap / Geofabrik",
   "region": "Scotland",
-  "generatedAt": "2026-11-22T09:22:08.833Z",
-  "count": 275,
+  "generatedAt": "2026-11-29T14:27:37.260Z",
+  "count": 248,
   "coverage": {
-    "totalTiles": 16,
-    "successfulTiles": 14,
-    "failedTiles": 2,
-    "complete": false,
+    "totalTiles": 1,
+    "successfulTiles": 1,
+    "failedTiles": 0,
+    "complete": true,
+    "method": "geofabrik-pbf",
     "succeeded": [
-      "Southern Scotland — southwest",
-      "Southern Scotland — northwest",
-      "Southern Scotland — northeast",
-      "Central Scotland — southwest",
-      "Central Scotland — southeast",
-      "Central Scotland — northwest",
-      "Central Scotland — northeast",
-      "Northern Scotland — southeast",
-      "Northern Scotland — northwest",
-      "Northern Scotland — northeast",
-      "Highlands and Islands — southwest",
-      "Highlands and Islands — southeast",
-      "Highlands and Islands — northwest",
-      "Highlands and Islands — northeast"
+      "Geofabrik scotland extract"
     ],
-    "failed": [
-      "Southern Scotland — southeast",
-      "Northern Scotland — southwest"
-    ]
+    "failed": []
   },
+  "provenance": {
+    "extractUrl": "https://download.geofabrik.de/europe/united-kingdom/scotland-latest.osm.pbf",
+    "method": "osmium tags-filter + GeoJSONSeq",
+    "note": "OSM bookshops are candidate listings, not independently verified stockists."
+  },
+  "parsedFeatures": 276,
   "shops": [
     {
       "osmId": "way/115664997",
@@ -36,9 +27,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.5982288,
-      "lng": -2.434407
+      "lng": -2.43440695,
+      "email": ""
     },
     {
       "osmId": "node/13686602687",
@@ -46,9 +37,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.0178057,
-      "lng": -3.6085553
+      "lng": -3.6085553,
+      "email": ""
     },
     {
       "osmId": "node/6473518201",
@@ -56,9 +47,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.0496193,
-      "lng": -3.0408736
+      "lng": -3.0408736,
+      "email": ""
     },
     {
       "osmId": "way/998026373",
@@ -66,9 +57,9 @@
       "town": "",
       "address": "10-12 Market Brae Steps",
       "website": "",
-      "email": "",
-      "lat": 57.4778434,
-      "lng": -4.2226764
+      "lat": 57.47784335,
+      "lng": -4.2226764,
+      "email": ""
     },
     {
       "osmId": "node/13568365100",
@@ -76,9 +67,9 @@
       "town": "Blairgowrie",
       "address": "12 Allan Street, Blairgowrie",
       "website": "",
-      "email": "",
       "lat": 56.5925227,
-      "lng": -3.3385721
+      "lng": -3.3385721,
+      "email": ""
     },
     {
       "osmId": "node/11081353334",
@@ -86,19 +77,9 @@
       "town": "Pitlochry",
       "address": "West Moulin Road, Pitlochry",
       "website": "",
-      "email": "",
       "lat": 56.7037776,
-      "lng": -3.7351035
-    },
-    {
-      "osmId": "node/1602086959",
-      "name": "Alnwick Lions Bookshop",
-      "town": "Alnwick",
-      "address": "Bondgate Within, Alnwick",
-      "website": "https://alnwick-lions.org.uk/bookshop/",
-      "email": "",
-      "lat": 55.413128,
-      "lng": -1.704743
+      "lng": -3.7351035,
+      "email": ""
     },
     {
       "osmId": "node/366192004",
@@ -106,9 +87,9 @@
       "town": "Edinburgh",
       "address": "12 Roseneath Street, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9382638,
-      "lng": -3.192592
+      "lng": -3.192592,
+      "email": ""
     },
     {
       "osmId": "node/2333922716",
@@ -116,9 +97,9 @@
       "town": "Edinburgh",
       "address": "15-17 Leith Walk, Edinburgh",
       "website": "https://www.argonautbooks.co.uk/",
-      "email": "info@argonautbooks.co.uk",
       "lat": 55.970096,
-      "lng": -3.1718798
+      "lng": -3.1718798,
+      "email": "info@argonautbooks.co.uk"
     },
     {
       "osmId": "node/9844672852",
@@ -126,9 +107,9 @@
       "town": "",
       "address": "Unit 2 Lorne Street",
       "website": "https://uk.bookshop.org/shop/argyllbookcentre",
-      "email": "",
       "lat": 56.0379035,
-      "lng": -5.4335156
+      "lng": -5.4335156,
+      "email": ""
     },
     {
       "osmId": "node/2594769123",
@@ -136,9 +117,9 @@
       "town": "Edinburgh",
       "address": "74 West Port, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9462803,
-      "lng": -3.2000712
+      "lng": -3.2000712,
+      "email": ""
     },
     {
       "osmId": "node/2625905451",
@@ -146,9 +127,9 @@
       "town": "",
       "address": "",
       "website": "https://www.atthesignofthedragon.co.uk/",
-      "email": "",
       "lat": 54.8710999,
-      "lng": -4.444237
+      "lng": -4.444237,
+      "email": ""
     },
     {
       "osmId": "node/6386834493",
@@ -156,9 +137,9 @@
       "town": "Biggar",
       "address": "27 High Street, Biggar",
       "website": "https://www.atkinson-pryce.co.uk/",
-      "email": "tomes@atkinson-pryce.co.uk",
       "lat": 55.6229094,
-      "lng": -3.5269165
+      "lng": -3.5269165,
+      "email": "tomes@atkinson-pryce.co.uk"
     },
     {
       "osmId": "node/13096845777",
@@ -166,9 +147,9 @@
       "town": "Glasgow",
       "address": "123 Allison Street, Glasgow",
       "website": "https://www.aye-ayebooks.com/",
-      "email": "",
       "lat": 55.8367977,
-      "lng": -4.2652074
+      "lng": -4.2652074,
+      "email": ""
     },
     {
       "osmId": "node/13723496170",
@@ -176,9 +157,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.6091384,
-      "lng": -4.4987846
+      "lng": -4.4987846,
+      "email": ""
     },
     {
       "osmId": "node/347396332",
@@ -186,29 +167,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9341419,
-      "lng": -4.2383537
-    },
-    {
-      "osmId": "node/11134760800",
-      "name": "Barnabas Christian Bookshop",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 56.4659631,
-      "lng": -2.9988559
-    },
-    {
-      "osmId": "node/1331323763",
-      "name": "Beckside Books",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 54.6647627,
-      "lng": -2.7508288
+      "lng": -4.2383537,
+      "email": ""
     },
     {
       "osmId": "node/3142057464",
@@ -216,9 +177,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.4450811,
-      "lng": -3.1286232
+      "lng": -3.1286232,
+      "email": ""
     },
     {
       "osmId": "node/4171774797",
@@ -226,9 +187,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.8172275,
-      "lng": -5.1115679
+      "lng": -5.1115679,
+      "email": ""
     },
     {
       "osmId": "node/357168452",
@@ -236,9 +197,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.3631777,
-      "lng": -2.0764397
+      "lng": -2.0764397,
+      "email": ""
     },
     {
       "osmId": "node/9757591406",
@@ -246,9 +207,9 @@
       "town": "Dunfermline",
       "address": "Queensferry Road, Dunfermline",
       "website": "https://www.betterworldbooks.co.uk/",
-      "email": "",
       "lat": 56.0553359,
-      "lng": -3.4396519
+      "lng": -3.4396519,
+      "email": ""
     },
     {
       "osmId": "node/1591177547",
@@ -256,9 +217,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8586601,
-      "lng": -4.2492478
+      "lng": -4.2492478,
+      "email": ""
     },
     {
       "osmId": "way/1189365688",
@@ -266,9 +227,9 @@
       "town": "",
       "address": "Station Road",
       "website": "",
-      "email": "",
-      "lat": 56.5579214,
-      "lng": -3.5770427
+      "lat": 56.557921449999995,
+      "lng": -3.5770427,
+      "email": ""
     },
     {
       "osmId": "node/1832724200",
@@ -276,9 +237,9 @@
       "town": "Aberdeen",
       "address": "99 High Street, Aberdeen",
       "website": "",
-      "email": "",
       "lat": 57.166617,
-      "lng": -2.1024225
+      "lng": -2.1024225,
+      "email": ""
     },
     {
       "osmId": "node/1437801318",
@@ -286,9 +247,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.910413,
-      "lng": -3.3218053
+      "lng": -3.3218053,
+      "email": ""
     },
     {
       "osmId": "node/2089424441",
@@ -296,19 +257,9 @@
       "town": "Edinburgh",
       "address": "53 South Bridge, Edinburgh",
       "website": "https://blackwells.co.uk/bookshop/shops",
-      "email": "",
       "lat": 55.947831,
-      "lng": -3.1861334
-    },
-    {
-      "osmId": "node/13764324240",
-      "name": "Boatshed Books",
-      "town": "Berwick Upon Tweed",
-      "address": "Lindisfarne Castle, Berwick Upon Tweed",
-      "website": "",
-      "email": "",
-      "lat": 55.6690721,
-      "lng": -1.7838866
+      "lng": -3.1861334,
+      "email": ""
     },
     {
       "osmId": "node/10049941925",
@@ -316,9 +267,9 @@
       "town": "Dundee",
       "address": "93 Perth Road, Dundee",
       "website": "",
-      "email": "",
       "lat": 56.4560644,
-      "lng": -2.9888093
+      "lng": -2.9888093,
+      "email": ""
     },
     {
       "osmId": "node/7036780506",
@@ -326,9 +277,9 @@
       "town": "Wigtown",
       "address": "High Street, Wigtown",
       "website": "",
-      "email": "",
       "lat": 54.8671882,
-      "lng": -4.4445724
+      "lng": -4.4445724,
+      "email": ""
     },
     {
       "osmId": "node/11741911021",
@@ -336,29 +287,19 @@
       "town": "Edinburgh",
       "address": "5 Melville Terrace, Edinburgh",
       "website": "https://www.bookloversbookshop.co.uk/",
-      "email": "",
       "lat": 55.9397539,
-      "lng": -3.1831934
+      "lng": -3.1831934,
+      "email": ""
     },
     {
-      "osmId": "node/3587467893",
-      "name": "Bookcase",
-      "town": "Carlisle",
-      "address": "17-19 Castle Street, Carlisle",
-      "website": "https://www.bookcasecarlisle.co.uk/",
-      "email": "",
-      "lat": 54.8955592,
-      "lng": -2.9392297
-    },
-    {
-      "osmId": "node/14087471859",
-      "name": "Bookends",
-      "town": "Keswick",
-      "address": "66 Main Street, Keswick",
+      "osmId": "node/13297027678",
+      "name": "Book Shed",
+      "town": "",
+      "address": "",
       "website": "",
-      "email": "",
-      "lat": 54.6019459,
-      "lng": -3.1394872
+      "lat": 56.3156121,
+      "lng": -6.2351052,
+      "email": ""
     },
     {
       "osmId": "node/12256439785",
@@ -366,9 +307,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9485491,
-      "lng": -4.9254534
+      "lng": -4.9254534,
+      "email": ""
     },
     {
       "osmId": "node/14052269069",
@@ -376,9 +317,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9486663,
-      "lng": -4.9251885
+      "lng": -4.9251885,
+      "email": ""
     },
     {
       "osmId": "node/4515783801",
@@ -386,9 +327,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.694783,
-      "lng": -4.8577423
+      "lng": -4.8577423,
+      "email": ""
     },
     {
       "osmId": "node/4298823430",
@@ -396,9 +337,9 @@
       "town": "Edinburgh",
       "address": "16 Salamander Yards, Edinburgh",
       "website": "https://www.bookspeed.com/",
-      "email": "sales@bookspeed.com",
       "lat": 55.9721528,
-      "lng": -3.1552656
+      "lng": -3.1552656,
+      "email": "sales@bookspeed.com"
     },
     {
       "osmId": "node/11101624089",
@@ -406,9 +347,9 @@
       "town": "St Andrews",
       "address": "31 Market Street, St Andrews",
       "website": "https://www.bouquinistebookshop.com/",
-      "email": "",
       "lat": 56.340337,
-      "lng": -2.7930768
+      "lng": -2.7930768,
+      "email": ""
     },
     {
       "osmId": "way/256957311",
@@ -416,9 +357,9 @@
       "town": "",
       "address": "",
       "website": "http://www.byrebooks.co.uk/",
-      "email": "",
-      "lat": 54.8673518,
-      "lng": -4.4429863
+      "lat": 54.867351850000006,
+      "lng": -4.44298635,
+      "email": ""
     },
     {
       "osmId": "node/1559470872",
@@ -426,9 +367,9 @@
       "town": "Kingussie",
       "address": "16 High Street, Kingussie",
       "website": "https://caberfeidhhorizons.com/",
-      "email": "",
       "lat": 57.0799554,
-      "lng": -4.0521151
+      "lng": -4.0521151,
+      "email": ""
     },
     {
       "osmId": "node/1998719826",
@@ -436,9 +377,9 @@
       "town": "Glasgow",
       "address": "483 Great Western Road, Glasgow",
       "website": "https://www.caledoniabooks.co.uk/",
-      "email": "",
       "lat": 55.8752924,
-      "lng": -4.2818928
+      "lng": -4.2818928,
+      "email": ""
     },
     {
       "osmId": "node/2260567798",
@@ -446,9 +387,9 @@
       "town": "Glasgow",
       "address": "159 London Road, Glasgow",
       "website": "https://calton-books.co.uk/",
-      "email": "",
       "lat": 55.8546249,
-      "lng": -4.2396627
+      "lng": -4.2396627,
+      "email": ""
     },
     {
       "osmId": "node/2478064806",
@@ -456,9 +397,9 @@
       "town": "Portree",
       "address": "Bank Street, Portree",
       "website": "http://www.aros.co.uk/plan-your-visit/gift-shop/carmina-gadelica/",
-      "email": "aroscarmina@aol.com",
       "lat": 57.4126751,
-      "lng": -6.1921261
+      "lng": -6.1921261,
+      "email": "aroscarmina@aol.com"
     },
     {
       "osmId": "node/3020379541",
@@ -466,9 +407,9 @@
       "town": "Portree",
       "address": "Bank Street, Portree",
       "website": "",
-      "email": "",
       "lat": 57.4125747,
-      "lng": -6.1921184
+      "lng": -6.1921184,
+      "email": ""
     },
     {
       "osmId": "node/13972085274",
@@ -476,9 +417,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.7606387,
-      "lng": -4.1761013
+      "lng": -4.1761013,
+      "email": ""
     },
     {
       "osmId": "node/7840355382",
@@ -486,9 +427,9 @@
       "town": "Glasgow",
       "address": "34 Allison Street, Glasgow",
       "website": "https://www.categoryisbooks.com/",
-      "email": "",
       "lat": 55.8368753,
-      "lng": -4.2682839
+      "lng": -4.2682839,
+      "email": ""
     },
     {
       "osmId": "node/3974215861",
@@ -496,19 +437,9 @@
       "town": "Edinburgh",
       "address": "126 Newhaven Road, Edinburgh",
       "website": "https://www.instagram.com/choosebooks_/",
-      "email": "",
       "lat": 55.9737549,
-      "lng": -3.1886567
-    },
-    {
-      "osmId": "node/1568917879",
-      "name": "Cogito Bookshop",
-      "town": "Hexham",
-      "address": "5 St Mary's Chare, Hexham",
-      "website": "https://www.cogitobooks.com/",
-      "email": "",
-      "lat": 54.9709137,
-      "lng": -2.1015032
+      "lng": -3.1886567,
+      "email": ""
     },
     {
       "osmId": "node/6063884712",
@@ -516,9 +447,9 @@
       "town": "Glasgow",
       "address": "32 Mansfield Street, Glasgow",
       "website": "",
-      "email": "",
       "lat": 55.8715293,
-      "lng": -4.3013282
+      "lng": -4.3013282,
+      "email": ""
     },
     {
       "osmId": "node/12919454153",
@@ -526,9 +457,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8644523,
-      "lng": -4.2626061
+      "lng": -4.2626061,
+      "email": ""
     },
     {
       "osmId": "node/5824366914",
@@ -536,9 +467,9 @@
       "town": "Edinburgh",
       "address": "Princes Street, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9499323,
-      "lng": -3.2063509
+      "lng": -3.2063509,
+      "email": ""
     },
     {
       "osmId": "node/13598063665",
@@ -546,9 +477,9 @@
       "town": "Hawick",
       "address": "Unit 4 Tower Dykeside, Hawick",
       "website": "",
-      "email": "",
       "lat": 55.4212559,
-      "lng": -2.7873672
+      "lng": -2.7873672,
+      "email": ""
     },
     {
       "osmId": "node/14245902602",
@@ -556,9 +487,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.6365212,
-      "lng": -5.1391147
+      "lng": -5.1391147,
+      "email": ""
     },
     {
       "osmId": "node/10178387301",
@@ -566,9 +497,9 @@
       "town": "Cupar",
       "address": "21 Lady Wynd, Cupar",
       "website": "",
-      "email": "",
       "lat": 56.3200367,
-      "lng": -3.0136477
+      "lng": -3.0136477,
+      "email": ""
     },
     {
       "osmId": "node/6612861910",
@@ -576,9 +507,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.6905749,
-      "lng": -2.8178416
+      "lng": -2.8178416,
+      "email": ""
     },
     {
       "osmId": "node/1392041212",
@@ -586,9 +517,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.3197786,
-      "lng": -3.0128986
+      "lng": -3.0128986,
+      "email": ""
     },
     {
       "osmId": "way/1318124146",
@@ -596,9 +527,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
-      "lat": 54.9319355,
-      "lng": -3.8204604
+      "lat": 54.931935499999994,
+      "lng": -3.8204603500000003,
+      "email": ""
     },
     {
       "osmId": "node/12200676351",
@@ -606,9 +537,9 @@
       "town": "Glasgow",
       "address": "38 Stewart Street, Glasgow",
       "website": "",
-      "email": "",
       "lat": 55.9401561,
-      "lng": -4.3187531
+      "lng": -4.3187531,
+      "email": ""
     },
     {
       "osmId": "node/6768803883",
@@ -616,9 +547,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.0482433,
-      "lng": -3.0388505
+      "lng": -3.0388505,
+      "email": ""
     },
     {
       "osmId": "node/9094853194",
@@ -626,19 +557,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.880748,
-      "lng": -4.0285519
-    },
-    {
-      "osmId": "node/3583637540",
-      "name": "Eden Valley Hospice Bookshop",
-      "town": "Carlisle",
-      "address": "79 Lowther Street, Carlisle",
-      "website": "",
-      "email": "",
-      "lat": 54.8948455,
-      "lng": -2.9337831
+      "lng": -4.0285519,
+      "email": ""
     },
     {
       "osmId": "node/634851819",
@@ -646,9 +567,9 @@
       "town": "Edinburgh",
       "address": "145-147 West Port, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9460448,
-      "lng": -3.2015976
+      "lng": -3.2015976,
+      "email": ""
     },
     {
       "osmId": "node/3950817288",
@@ -656,9 +577,9 @@
       "town": "Edinburgh",
       "address": "179-181 Great Junction Street, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9733754,
-      "lng": -3.1767114
+      "lng": -3.1767114,
+      "email": ""
     },
     {
       "osmId": "node/10302366587",
@@ -666,9 +587,9 @@
       "town": "",
       "address": "16 North Bank Street",
       "website": "https://www.evangelicalbooks.com/",
-      "email": "",
       "lat": 55.9496973,
-      "lng": -3.1945062
+      "lng": -3.1945062,
+      "email": ""
     },
     {
       "osmId": "node/4193388164",
@@ -676,9 +597,9 @@
       "town": "Edinburgh",
       "address": "288 Portobello High Street, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9515917,
-      "lng": -3.1093259
+      "lng": -3.1093259,
+      "email": ""
     },
     {
       "osmId": "way/635795948",
@@ -686,9 +607,9 @@
       "town": "Dunfermline",
       "address": "Canmore Street, Dunfermline",
       "website": "",
-      "email": "",
-      "lat": 56.0705852,
-      "lng": -3.4608742
+      "lat": 56.07058525,
+      "lng": -3.4608742,
+      "email": ""
     },
     {
       "osmId": "node/5126658389",
@@ -696,9 +617,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9768843,
-      "lng": -3.5969852
+      "lng": -3.5969852,
+      "email": ""
     },
     {
       "osmId": "node/3648950256",
@@ -706,9 +627,9 @@
       "town": "Ayr",
       "address": "36 Smith Street, Ayr",
       "website": "",
-      "email": "",
       "lat": 55.4584212,
-      "lng": -4.6272474
+      "lng": -4.6272474,
+      "email": ""
     },
     {
       "osmId": "node/14270451243",
@@ -716,9 +637,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9902768,
-      "lng": -3.3969762
+      "lng": -3.3969762,
+      "email": ""
     },
     {
       "osmId": "node/4225519963",
@@ -726,9 +647,9 @@
       "town": "",
       "address": "",
       "website": "http://www.fmbookshops.org/",
-      "email": "",
       "lat": 57.50536,
-      "lng": -1.7816379
+      "lng": -1.7816379,
+      "email": ""
     },
     {
       "osmId": "node/1312364772",
@@ -736,9 +657,9 @@
       "town": "",
       "address": "Sauchiehall Street",
       "website": "https://forbiddenplanet.co.uk/",
-      "email": "",
       "lat": 55.8648512,
-      "lng": -4.2575742
+      "lng": -4.2575742,
+      "email": ""
     },
     {
       "osmId": "node/2752294927",
@@ -746,9 +667,9 @@
       "town": "Edinburgh",
       "address": "40-41 South Bridge, Edinburgh",
       "website": "https://forbiddenplanet.co.uk/our-stores/edinburgh/",
-      "email": "",
       "lat": 55.9485279,
-      "lng": -3.1865203
+      "lng": -3.1865203,
+      "email": ""
     },
     {
       "osmId": "node/701201358",
@@ -756,29 +677,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.5471515,
-      "lng": -2.8412776
-    },
-    {
-      "osmId": "node/3556417006",
-      "name": "Forum Books",
-      "town": "Corbridge",
-      "address": "8 Market Place, Corbridge",
-      "website": "",
-      "email": "",
-      "lat": 54.9737983,
-      "lng": -2.0199597
-    },
-    {
-      "osmId": "node/14106005225",
-      "name": "Forum Bookshop",
-      "town": "Corbridge",
-      "address": "Corbridge",
-      "website": "https://www.forumbooksshop.com/",
-      "email": "",
-      "lat": 54.9742014,
-      "lng": -2.0192645
+      "lng": -2.8412776,
+      "email": ""
     },
     {
       "osmId": "node/842279847",
@@ -786,9 +687,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.6231123,
-      "lng": -2.4687996
+      "lng": -2.4687996,
+      "email": ""
     },
     {
       "osmId": "node/9652613202",
@@ -796,9 +697,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8760823,
-      "lng": -4.8890578
+      "lng": -4.8890578,
+      "email": ""
     },
     {
       "osmId": "node/9004838534",
@@ -806,9 +707,9 @@
       "town": "Edinburgh",
       "address": "45 Market Street, Edinburgh",
       "website": "https://fruitmarketbookshop.myshopify.com/",
-      "email": "",
       "lat": 55.9512543,
-      "lng": -3.189396
+      "lng": -3.189396,
+      "email": ""
     },
     {
       "osmId": "node/2862796860",
@@ -816,9 +717,9 @@
       "town": "Edinburgh",
       "address": "51 St Stephen Street, Edinburgh",
       "website": "https://www.gingerandpicklesbookshop.com/",
-      "email": "",
       "lat": 55.9580776,
-      "lng": -3.2065103
+      "lng": -3.2065103,
+      "email": ""
     },
     {
       "osmId": "node/1590552708",
@@ -826,9 +727,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8597473,
-      "lng": -4.2555295
+      "lng": -4.2555295,
+      "email": ""
     },
     {
       "osmId": "node/3878036241",
@@ -836,9 +737,9 @@
       "town": "Edinburgh",
       "address": "68 St Stephen Street, Edinburgh",
       "website": "https://goldenharebooks.com/",
-      "email": "",
       "lat": 55.9579063,
-      "lng": -3.2062917
+      "lng": -3.2062917,
+      "email": ""
     },
     {
       "osmId": "node/13273764801",
@@ -846,9 +747,9 @@
       "town": "",
       "address": "32 St Andrew's Street",
       "website": "https://goodpress.co.uk/",
-      "email": "",
       "lat": 55.8552384,
-      "lng": -4.2439869
+      "lng": -4.2439869,
+      "email": ""
     },
     {
       "osmId": "node/2408936520",
@@ -856,9 +757,9 @@
       "town": "St Andrews",
       "address": "Market Street, St Andrews",
       "website": "",
-      "email": "",
       "lat": 56.3403735,
-      "lng": -2.7934301
+      "lng": -2.7934301,
+      "email": ""
     },
     {
       "osmId": "node/3926713706",
@@ -866,9 +767,9 @@
       "town": "Burntisland",
       "address": "19 Kirkgate, Burntisland",
       "website": "http://www.hanselledbooks.co.uk/",
-      "email": "",
       "lat": 56.0585973,
-      "lng": -3.2333323
+      "lng": -3.2333323,
+      "email": ""
     },
     {
       "osmId": "node/9759267117",
@@ -876,9 +777,9 @@
       "town": "",
       "address": "",
       "website": "https://heronandwillow.scot/",
-      "email": "heronandwillow@gmail.com",
       "lat": 55.4777806,
-      "lng": -2.5548799
+      "lng": -2.5548799,
+      "email": "heronandwillow@gmail.com"
     },
     {
       "osmId": "node/4630871025",
@@ -886,9 +787,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.5952339,
-      "lng": -4.4260894
+      "lng": -4.4260894,
+      "email": ""
     },
     {
       "osmId": "node/4692643740",
@@ -896,9 +797,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.584252,
-      "lng": -3.8707367
+      "lng": -3.8707367,
+      "email": ""
     },
     {
       "osmId": "node/2874594753",
@@ -906,9 +807,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.7315828,
-      "lng": -5.7039022
+      "lng": -5.7039022,
+      "email": ""
     },
     {
       "osmId": "node/1887926915",
@@ -916,9 +817,9 @@
       "town": "",
       "address": "143 Hyndland Road",
       "website": "",
-      "email": "",
       "lat": 55.876788,
-      "lng": -4.3060238
+      "lng": -4.3060238,
+      "email": ""
     },
     {
       "osmId": "node/13042377302",
@@ -926,9 +827,9 @@
       "town": "Bo'ness",
       "address": "76 South Street, Bo'ness",
       "website": "",
-      "email": "",
       "lat": 56.0173367,
-      "lng": -3.6062655
+      "lng": -3.6062655,
+      "email": ""
     },
     {
       "osmId": "way/755021731",
@@ -936,9 +837,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
-      "lat": 55.5771214,
-      "lng": -5.1478882
+      "lat": 55.57712145,
+      "lng": -5.147888200000001,
+      "email": ""
     },
     {
       "osmId": "node/9515009907",
@@ -946,9 +847,9 @@
       "town": "Stromness",
       "address": "1 Graham Place, Stromness",
       "website": "",
-      "email": "",
       "lat": 58.9613313,
-      "lng": -3.2997645
+      "lng": -3.2997645,
+      "email": ""
     },
     {
       "osmId": "node/2992588552",
@@ -956,9 +857,9 @@
       "town": "Edinburgh",
       "address": "8 Victoria Street, Edinburgh",
       "website": "http://www.oldtownbookshop-edinburgh.co.uk/",
-      "email": "",
       "lat": 55.9487972,
-      "lng": -3.1931459
+      "lng": -3.1931459,
+      "email": ""
     },
     {
       "osmId": "node/12856081359",
@@ -966,9 +867,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 58.6435369,
-      "lng": -3.0700432
+      "lng": -3.0700432,
+      "email": ""
     },
     {
       "osmId": "node/1308343590",
@@ -976,9 +877,9 @@
       "town": "Callander",
       "address": "30 Main Street, Callander",
       "website": "https://karnakcomics.com/",
-      "email": "",
       "lat": 56.2440836,
-      "lng": -4.2167214
+      "lng": -4.2167214,
+      "email": ""
     },
     {
       "osmId": "node/12215849512",
@@ -986,19 +887,9 @@
       "town": "Haddington",
       "address": "Haddington",
       "website": "",
-      "email": "",
       "lat": 55.9556842,
-      "lng": -2.7770335
-    },
-    {
-      "osmId": "way/427689503",
-      "name": "Keswick Book Shop",
-      "town": "Keswick",
-      "address": "4 Station Street, Keswick",
-      "website": "",
-      "email": "",
-      "lat": 54.6003855,
-      "lng": -3.1360696
+      "lng": -2.7770335,
+      "email": ""
     },
     {
       "osmId": "node/1313005724",
@@ -1006,9 +897,9 @@
       "town": "Callander",
       "address": "91, 93 Main Street, Callander",
       "website": "",
-      "email": "",
       "lat": 56.2432986,
-      "lng": -4.2125237
+      "lng": -4.2125237,
+      "email": ""
     },
     {
       "osmId": "node/11217860845",
@@ -1016,9 +907,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8519983,
-      "lng": -4.1976233
+      "lng": -4.1976233,
+      "email": ""
     },
     {
       "osmId": "node/3214491854",
@@ -1026,9 +917,9 @@
       "town": "Edinburgh",
       "address": "225 Leith Walk, Edinburgh",
       "website": "https://labelleadventure.com/",
-      "email": "",
       "lat": 55.9667052,
-      "lng": -3.1747682
+      "lng": -3.1747682,
+      "email": ""
     },
     {
       "osmId": "way/64046230",
@@ -1036,9 +927,9 @@
       "town": "Inverness",
       "address": "Church Street, Inverness",
       "website": "https://leakeysbookshop.com/",
-      "email": "leakeysbookshop@gmail.com",
       "lat": 57.4802558,
-      "lng": -4.2286393
+      "lng": -4.22863935,
+      "email": "leakeysbookshop@gmail.com"
     },
     {
       "osmId": "node/5254256716",
@@ -1046,9 +937,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.6290638,
-      "lng": -2.7695166
+      "lng": -2.7695166,
+      "email": ""
     },
     {
       "osmId": "node/709308053",
@@ -1056,9 +947,9 @@
       "town": "Edinburgh",
       "address": "43 West Nicolson Street, Edinburgh",
       "website": "https://lighthousebookshop.com/",
-      "email": "",
       "lat": 55.9446069,
-      "lng": -3.1855056
+      "lng": -3.1855056,
+      "email": ""
     },
     {
       "osmId": "node/7193059695",
@@ -1066,19 +957,9 @@
       "town": "Dunfermline",
       "address": "8 Maygate, Dunfermline",
       "website": "https://www.littleshopofheroes.co.uk/",
-      "email": "",
       "lat": 56.0707961,
-      "lng": -3.4635171
-    },
-    {
-      "osmId": "node/9962214675",
-      "name": "Logos Books",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 55.5463888,
-      "lng": -2.0156251
+      "lng": -3.4635171,
+      "email": ""
     },
     {
       "osmId": "node/7036758340",
@@ -1086,9 +967,9 @@
       "town": "",
       "address": "",
       "website": "https://www.wigtown-booktown.co.uk/bookshop_info.asp?businessID=41",
-      "email": "",
       "lat": 54.868415,
-      "lng": -4.4429943
+      "lng": -4.4429943,
+      "email": ""
     },
     {
       "osmId": "node/6847957642",
@@ -1096,9 +977,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8562061,
-      "lng": -4.245383
+      "lng": -4.245383,
+      "email": ""
     },
     {
       "osmId": "node/3298301649",
@@ -1106,9 +987,9 @@
       "town": "Edinburgh",
       "address": "77 Bread Street, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9459189,
-      "lng": -3.2020308
+      "lng": -3.2020308,
+      "email": ""
     },
     {
       "osmId": "node/1374494880",
@@ -1116,9 +997,9 @@
       "town": "St Boswells",
       "address": "St Boswells",
       "website": "",
-      "email": "",
       "lat": 55.5718758,
-      "lng": -2.6444195
+      "lng": -2.6444195,
+      "email": ""
     },
     {
       "osmId": "way/318091906",
@@ -1126,9 +1007,9 @@
       "town": "Helensburgh",
       "address": "22 John Street, Helensburgh",
       "website": "https://www.mclarenbooks.com/",
-      "email": "",
       "lat": 56.0043771,
-      "lng": -4.7390772
+      "lng": -4.739077249999999,
+      "email": ""
     },
     {
       "osmId": "node/2949465926",
@@ -1136,9 +1017,9 @@
       "town": "Edinburgh",
       "address": "3A-4A, Edinburgh",
       "website": "http://www.mcnaughtansbookshop.com/",
-      "email": "",
       "lat": 55.959345,
-      "lng": -3.183892
+      "lng": -3.183892,
+      "email": ""
     },
     {
       "osmId": "node/3201606787",
@@ -1146,9 +1027,9 @@
       "town": "Aberdeen",
       "address": "45 Castle Street, Aberdeen",
       "website": "https://www.vsa.org.uk/mercat-bookshop",
-      "email": "",
       "lat": 57.147922,
-      "lng": -2.092823
+      "lng": -2.092823,
+      "email": ""
     },
     {
       "osmId": "node/1313715762",
@@ -1156,9 +1037,9 @@
       "town": "",
       "address": "",
       "website": "http://nairnbookshop.co.uk/",
-      "email": "",
       "lat": 57.5857088,
-      "lng": -3.8670332
+      "lng": -3.8670332,
+      "email": ""
     },
     {
       "osmId": "way/461119550",
@@ -1166,9 +1047,9 @@
       "town": "East Linton",
       "address": "1 Bridge Street, East Linton",
       "website": "https://nightowlbooks.co.uk/",
-      "email": "hello@nightowlbooks.co.uk",
       "lat": 55.9851925,
-      "lng": -2.656223
+      "lng": -2.65622295,
+      "email": "hello@nightowlbooks.co.uk"
     },
     {
       "osmId": "node/12943165778",
@@ -1176,9 +1057,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.6189855,
-      "lng": -3.8654892
+      "lng": -3.8654892,
+      "email": ""
     },
     {
       "osmId": "node/2525487032",
@@ -1186,9 +1067,9 @@
       "town": "Aberdeen",
       "address": "140 Spital, Aberdeen",
       "website": "http://www.oldaberdeen-bookshop.co.uk/",
-      "email": "oldaberdeenbookshop@gmail.com",
       "lat": 57.1604172,
-      "lng": -2.1003462
+      "lng": -2.1003462,
+      "email": "oldaberdeenbookshop@gmail.com"
     },
     {
       "osmId": "way/1023961096",
@@ -1196,9 +1077,9 @@
       "town": "Hawick",
       "address": "2 Bourtree Terrace, Hawick",
       "website": "",
-      "email": "",
       "lat": 55.4247729,
-      "lng": -2.7837739
+      "lng": -2.78377385,
+      "email": ""
     },
     {
       "osmId": "node/8835643248",
@@ -1206,9 +1087,9 @@
       "town": "Kirkwall, Orkney",
       "address": "14 Albert Street, Kirkwall, Orkney",
       "website": "",
-      "email": "",
       "lat": 58.9834831,
-      "lng": -2.9582477
+      "lng": -2.9582477,
+      "email": ""
     },
     {
       "osmId": "node/10560399235",
@@ -1216,9 +1097,9 @@
       "town": "Dundee",
       "address": "45 Reform Street, Dundee",
       "website": "https://www.oxfam.org.uk/shops/oxfam-books-music-dundee/",
-      "email": "",
       "lat": 56.4615333,
-      "lng": -2.9711135
+      "lng": -2.9711135,
+      "email": ""
     },
     {
       "osmId": "way/314091323",
@@ -1226,9 +1107,9 @@
       "town": "Aberdeen",
       "address": "5 Back Wynd, Aberdeen",
       "website": "https://www.oxfam.org.uk/shops/oxfam-books-music-aberdeen/",
-      "email": "",
-      "lat": 57.1466401,
-      "lng": -2.100011
+      "lat": 57.14664005,
+      "lng": -2.100011,
+      "email": ""
     },
     {
       "osmId": "node/1106080853",
@@ -1236,9 +1117,9 @@
       "town": "Edinburgh",
       "address": "25 Raeburn Place, Edinburgh",
       "website": "https://www.oxfam.org.uk/shops/oxfam-bookshop-raeburn-place/",
-      "email": "oxfamshopf5817@oxfam.org.uk",
       "lat": 55.9588659,
-      "lng": -3.2111897
+      "lng": -3.2111897,
+      "email": "oxfamshopf5817@oxfam.org.uk"
     },
     {
       "osmId": "node/1747065088",
@@ -1246,9 +1127,9 @@
       "town": "",
       "address": "79 Murray Place",
       "website": "https://www.oxfam.org.uk/shops/oxfam-bookshop-stirling/",
-      "email": "",
       "lat": 56.1194505,
-      "lng": -3.9375009
+      "lng": -3.9375009,
+      "email": ""
     },
     {
       "osmId": "node/2271894239",
@@ -1256,9 +1137,9 @@
       "town": "",
       "address": "5 Royal Exchange Square",
       "website": "https://www.oxfam.org.uk/shops/oxfam-bookshop-royal-exchange-square/",
-      "email": "",
       "lat": 55.859819,
-      "lng": -4.2523473
+      "lng": -4.2523473,
+      "email": ""
     },
     {
       "osmId": "node/3068497352",
@@ -1266,9 +1147,9 @@
       "town": "Edinburgh",
       "address": "116 Nicolson Street, Edinburgh",
       "website": "https://www.oxfam.org.uk/shops/oxfam-bookshop-nicolson-street/",
-      "email": "",
       "lat": 55.9443038,
-      "lng": -3.1834963
+      "lng": -3.1834963,
+      "email": ""
     },
     {
       "osmId": "node/549722187",
@@ -1276,19 +1157,9 @@
       "town": "Edinburgh",
       "address": "Morningside Road, Edinburgh",
       "website": "https://www.oxfam.org.uk/shops/oxfam-bookshop-morningside-road/",
-      "email": "",
       "lat": 55.9283372,
-      "lng": -3.2096631
-    },
-    {
-      "osmId": "way/362065936",
-      "name": "Oxfam Bookshop",
-      "town": "Hexham",
-      "address": "10 Battle Hill, Hexham",
-      "website": "https://www.oxfam.org.uk/shops/oxfam-bookshop-hexham/",
-      "email": "",
-      "lat": 54.9698393,
-      "lng": -2.1017627
+      "lng": -3.2096631,
+      "email": ""
     },
     {
       "osmId": "node/6867320700",
@@ -1296,9 +1167,9 @@
       "town": "",
       "address": "36 St Enoch Square",
       "website": "https://www.paulineuk.org/",
-      "email": "",
       "lat": 55.8574373,
-      "lng": -4.255664
+      "lng": -4.255664,
+      "email": ""
     },
     {
       "osmId": "node/2594769124",
@@ -1306,9 +1177,9 @@
       "town": "Edinburgh",
       "address": "68 West Port, Edinburgh",
       "website": "https://peterbell.net/",
-      "email": "",
       "lat": 55.9463119,
-      "lng": -3.1999342
+      "lng": -3.1999342,
+      "email": ""
     },
     {
       "osmId": "node/4710884028",
@@ -1316,9 +1187,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.5954022,
-      "lng": -4.4264357
+      "lng": -4.4264357,
+      "email": ""
     },
     {
       "osmId": "node/3473441445",
@@ -1326,9 +1197,9 @@
       "town": "",
       "address": "Station Road",
       "website": "https://www.pitlochrystationbookshop.co.uk/",
-      "email": "",
       "lat": 56.702477,
-      "lng": -3.7354956
+      "lng": -3.7354956,
+      "email": ""
     },
     {
       "osmId": "node/11922316218",
@@ -1336,9 +1207,9 @@
       "town": "Edinburgh",
       "address": "167-171 Portobello High Street, Edinburgh",
       "website": "https://www.tillsbookshop.co.uk/",
-      "email": "read@tillsandcompany.co.uk",
       "lat": 55.9526447,
-      "lng": -3.1141789
+      "lng": -3.1141789,
+      "email": "read@tillsandcompany.co.uk"
     },
     {
       "osmId": "node/7266851970",
@@ -1346,9 +1217,9 @@
       "town": "Peebles",
       "address": "11 Northgate, Peebles",
       "website": "https://www.priorsfordbooks.co.uk/",
-      "email": "",
       "lat": 55.6525756,
-      "lng": -3.1891749
+      "lng": -3.1891749,
+      "email": ""
     },
     {
       "osmId": "node/4380796422",
@@ -1356,9 +1227,9 @@
       "town": "Edinburgh",
       "address": "135 Comiston Road, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9216794,
-      "lng": -3.2112899
+      "lng": -3.2112899,
+      "email": ""
     },
     {
       "osmId": "node/727348499",
@@ -1366,9 +1237,9 @@
       "town": "Edinburgh",
       "address": "13 Raeburn Place, Edinburgh",
       "website": "https://rarebirdsbooks.com/pages/visit-us",
-      "email": "",
       "lat": 55.958828,
-      "lng": -3.2107233
+      "lng": -3.2107233,
+      "email": ""
     },
     {
       "osmId": "node/8865944919",
@@ -1376,9 +1247,9 @@
       "town": "Kinross",
       "address": "157 High Street, Kinross",
       "website": "https://www.readandrelax.co.uk/",
-      "email": "",
       "lat": 56.2025491,
-      "lng": -3.4210781
+      "lng": -3.4210781,
+      "email": ""
     },
     {
       "osmId": "node/7036758346",
@@ -1386,19 +1257,9 @@
       "town": "Wigtown",
       "address": "17 South Main Street, Wigtown",
       "website": "",
-      "email": "",
       "lat": 54.8679066,
-      "lng": -4.4423694
-    },
-    {
-      "osmId": "node/14101727146",
-      "name": "Renwick's",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 54.9233772,
-      "lng": -1.7225388
+      "lng": -4.4423694,
+      "email": ""
     },
     {
       "osmId": "node/10783733628",
@@ -1406,9 +1267,9 @@
       "town": "Edinburgh",
       "address": "15 Rutland Square, Edinburgh",
       "website": "https://bookshop.rias.org.uk/",
-      "email": "",
       "lat": 55.9482653,
-      "lng": -3.2092869
+      "lng": -3.2092869,
+      "email": ""
     },
     {
       "osmId": "node/11543882478",
@@ -1416,9 +1277,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.6463071,
-      "lng": -3.4037341
+      "lng": -3.4037341,
+      "email": ""
     },
     {
       "osmId": "node/1886752172",
@@ -1426,9 +1287,9 @@
       "town": "Edinburgh",
       "address": "5-6 Inverleith Gardens, Edinburgh",
       "website": "https://www.stamp-shop.com/",
-      "email": "",
       "lat": 55.9710379,
-      "lng": -3.2098421
+      "lng": -3.2098421,
+      "email": ""
     },
     {
       "osmId": "way/256184142",
@@ -1436,9 +1297,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.2894211,
-      "lng": -3.1873032
+      "lng": -3.1873031999999997,
+      "email": ""
     },
     {
       "osmId": "way/1001680683",
@@ -1446,9 +1307,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.5474313,
-      "lng": -2.8414397
+      "lng": -2.8414397,
+      "email": ""
     },
     {
       "osmId": "node/12580347717",
@@ -1456,9 +1317,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9996541,
-      "lng": -3.7863206
+      "lng": -3.7863206,
+      "email": ""
     },
     {
       "osmId": "node/9605608757",
@@ -1466,39 +1327,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.6392108,
-      "lng": -4.8159881
-    },
-    {
-      "osmId": "way/1097802824",
-      "name": "Second hand bookshop",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 54.9191067,
-      "lng": -1.7341279
-    },
-    {
-      "osmId": "node/9101844535",
-      "name": "Second Hand Bookshop",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 54.64759,
-      "lng": -2.5944203
-    },
-    {
-      "osmId": "node/13173245330",
-      "name": "Secondhand Book Shop",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 55.1525223,
-      "lng": -1.9579986
+      "lng": -4.8159881,
+      "email": ""
     },
     {
       "osmId": "node/10544458471",
@@ -1506,9 +1337,9 @@
       "town": "Edinburgh",
       "address": "106A Raeburn Place, Edinburgh",
       "website": "https://scotland.shelter.org.uk/shops/edinburgh_stockbridge_books_community_shop",
-      "email": "",
       "lat": 55.9593198,
-      "lng": -3.2141238
+      "lng": -3.2141238,
+      "email": ""
     },
     {
       "osmId": "node/13342323394",
@@ -1516,9 +1347,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.1482948,
-      "lng": -2.1086907
+      "lng": -2.1086907,
+      "email": ""
     },
     {
       "osmId": "node/1233912335",
@@ -1526,9 +1357,9 @@
       "town": "Edinburgh",
       "address": "14-15 Brandon Terrace, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9620766,
-      "lng": -3.2003138
+      "lng": -3.2003138,
+      "email": ""
     },
     {
       "osmId": "node/892118295",
@@ -1536,9 +1367,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9559943,
-      "lng": -3.1875949
+      "lng": -3.1875949,
+      "email": ""
     },
     {
       "osmId": "node/5310640336",
@@ -1546,19 +1377,19 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 58.2097374,
-      "lng": -6.3877022
+      "lng": -6.3877022,
+      "email": ""
     },
     {
-      "osmId": "node/6579709126",
-      "name": "Summerfield Books",
-      "town": "Penrith",
-      "address": "Skirsgill Business Park, Penrith",
-      "website": "https://www.summerfieldbooks.com/",
-      "email": "",
-      "lat": 54.6512724,
-      "lng": -2.7618975
+      "osmId": "node/1579616046",
+      "name": "Tackle & Books",
+      "town": "",
+      "address": "",
+      "website": "https://www.tackleandbooks.co.uk/",
+      "lat": 56.6230666,
+      "lng": -6.0661787,
+      "email": ""
     },
     {
       "osmId": "way/1280229124",
@@ -1566,9 +1397,9 @@
       "town": "Dundee",
       "address": "61-63 Murraygate, Dundee",
       "website": "https://www.tgjonesonline.co.uk/stores/murraygate-dundee",
-      "email": "",
-      "lat": 56.4630633,
-      "lng": -2.9683915
+      "lat": 56.463063250000005,
+      "lng": -2.9683915499999998,
+      "email": ""
     },
     {
       "osmId": "node/10778056918",
@@ -1576,9 +1407,9 @@
       "town": "Airdrie",
       "address": "60/62 Graham Street, Airdrie",
       "website": "https://www.tgjonesonline.co.uk/stores/graham-street-airdrie",
-      "email": "",
       "lat": 55.8659957,
-      "lng": -3.9788289
+      "lng": -3.9788289,
+      "email": ""
     },
     {
       "osmId": "node/12974495407",
@@ -1586,9 +1417,9 @@
       "town": "",
       "address": "",
       "website": "https://www.tgjonesonline.co.uk/stores/almondvale-shopping-centre-livingston",
-      "email": "",
       "lat": 55.8842054,
-      "lng": -3.5109368
+      "lng": -3.5109368,
+      "email": ""
     },
     {
       "osmId": "node/14143300618",
@@ -1596,9 +1427,9 @@
       "town": "Banchory",
       "address": "33 High Street, Banchory",
       "website": "https://www.tgjonesonline.co.uk/stores/high-street-banchory",
-      "email": "",
       "lat": 57.051482,
-      "lng": -2.5039378
+      "lng": -2.5039378,
+      "email": ""
     },
     {
       "osmId": "node/321209857",
@@ -1606,9 +1437,9 @@
       "town": "St Andrews",
       "address": "90-92 South Street, St Andrews",
       "website": "https://www.tgjonesonline.co.uk/stores/south-street-st-andrews",
-      "email": "",
       "lat": 56.339163,
-      "lng": -2.7959764
+      "lng": -2.7959764,
+      "email": ""
     },
     {
       "osmId": "node/7851246034",
@@ -1616,19 +1447,9 @@
       "town": "Largs",
       "address": "34 Main Street, Largs",
       "website": "https://www.tgjonesonline.co.uk/stores/main-street-largs",
-      "email": "",
       "lat": 55.7941612,
-      "lng": -4.8694201
-    },
-    {
-      "osmId": "node/3678477907",
-      "name": "The Accidental Bookshop",
-      "town": "Alnwick",
-      "address": "4 Narrowgate, Alnwick",
-      "website": "https://www.forumbooksshop.com/",
-      "email": "",
-      "lat": 55.4141683,
-      "lng": -1.7073979
+      "lng": -4.8694201,
+      "email": ""
     },
     {
       "osmId": "node/5310640545",
@@ -1636,9 +1457,9 @@
       "town": "Stornoway",
       "address": "8-10 Cromwell Street, Stornoway",
       "website": "",
-      "email": "balticbookshop@rsmiths.co.uk",
       "lat": 58.2086383,
-      "lng": -6.3883047
+      "lng": -6.3883047,
+      "email": "balticbookshop@rsmiths.co.uk"
     },
     {
       "osmId": "node/2920296538",
@@ -1646,9 +1467,9 @@
       "town": "Edinburgh",
       "address": "33A, Edinburgh",
       "website": "https://www.bethanychristiantrust.com/",
-      "email": "",
       "lat": 55.9606774,
-      "lng": -3.1820407
+      "lng": -3.1820407,
+      "email": ""
     },
     {
       "osmId": "way/1189365685",
@@ -1656,9 +1477,9 @@
       "town": "Dunkeld",
       "address": "Station Road, Dunkeld",
       "website": "https://www.facebook.com/thebirnamreader",
-      "email": "",
-      "lat": 56.5578407,
-      "lng": -3.5770795
+      "lat": 56.55784075,
+      "lng": -3.5770795,
+      "email": ""
     },
     {
       "osmId": "way/256952952",
@@ -1666,9 +1487,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 54.8678864,
-      "lng": -4.4439434
+      "lng": -4.4439434,
+      "email": ""
     },
     {
       "osmId": "node/8925087528",
@@ -1676,9 +1497,9 @@
       "town": "Stirling",
       "address": "24 Upper Craigs, Stirling",
       "website": "https://www.thebooknookstirling.co.uk/",
-      "email": "",
       "lat": 56.1159717,
-      "lng": -3.9357514
+      "lng": -3.9357514,
+      "email": ""
     },
     {
       "osmId": "node/13784661938",
@@ -1686,9 +1507,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.4658915,
-      "lng": -2.8737665
+      "lng": -2.8737665,
+      "email": ""
     },
     {
       "osmId": "node/7609355771",
@@ -1696,9 +1517,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.3299616,
-      "lng": -3.6090883
+      "lng": -3.6090883,
+      "email": ""
     },
     {
       "osmId": "way/256953524",
@@ -1706,9 +1527,9 @@
       "town": "Wigtown",
       "address": "17 North Main Street, Wigtown",
       "website": "https://www.the-bookshop.com/",
-      "email": "",
       "lat": 54.8682649,
-      "lng": -4.4434567
+      "lng": -4.443456749999999,
+      "email": ""
     },
     {
       "osmId": "way/1251687150",
@@ -1716,9 +1537,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9522921,
-      "lng": -3.189196
+      "lng": -3.1891959500000002,
+      "email": ""
     },
     {
       "osmId": "node/1374494885",
@@ -1726,9 +1547,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.5955562,
-      "lng": -2.6619528
+      "lng": -2.6619528,
+      "email": ""
     },
     {
       "osmId": "way/256953362",
@@ -1736,9 +1557,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 54.8681523,
-      "lng": -4.4434778
+      "lng": -4.4434778,
+      "email": ""
     },
     {
       "osmId": "node/472313037",
@@ -1746,9 +1567,9 @@
       "town": "",
       "address": "14 West Argyle Street",
       "website": "https://www.theceilidhplace.com/",
-      "email": "",
       "lat": 57.89578,
-      "lng": -5.1634582
+      "lng": -5.1634582,
+      "email": ""
     },
     {
       "osmId": "node/9401000086",
@@ -1756,9 +1577,19 @@
       "town": "",
       "address": "14 West Argyle Street",
       "website": "https://www.theceilidhplace.com/",
-      "email": "",
       "lat": 57.895761,
-      "lng": -5.1633871
+      "lng": -5.1633871,
+      "email": ""
+    },
+    {
+      "osmId": "node/1774660491",
+      "name": "The Celtic House",
+      "town": "",
+      "address": "",
+      "website": "",
+      "lat": 55.7572507,
+      "lng": -6.2879418,
+      "email": ""
     },
     {
       "osmId": "node/2920296541",
@@ -1766,9 +1597,9 @@
       "town": "Edinburgh",
       "address": "19A, Edinburgh",
       "website": "https://thecookbookshop.co.uk/",
-      "email": "",
       "lat": 55.9601726,
-      "lng": -3.1827803
+      "lng": -3.1827803,
+      "email": ""
     },
     {
       "osmId": "node/7036758339",
@@ -1776,9 +1607,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 54.868472,
-      "lng": -4.4428562
+      "lng": -4.4428562,
+      "email": ""
     },
     {
       "osmId": "node/1660995244",
@@ -1786,9 +1617,9 @@
       "town": "Edinburgh",
       "address": "176 Bruntsfield Place, Edinburgh",
       "website": "https://www.edinburghbookshop.com/",
-      "email": "",
       "lat": 55.9362033,
-      "lng": -3.2092761
+      "lng": -3.2092761,
+      "email": ""
     },
     {
       "osmId": "node/3322857380",
@@ -1796,19 +1627,9 @@
       "town": "Edinburgh",
       "address": "2, Edinburgh",
       "website": "https://www.thegentlymad.co.uk/",
-      "email": "",
       "lat": 55.9638923,
-      "lng": -3.2020449
-    },
-    {
-      "osmId": "node/4265339955",
-      "name": "The Hedgehog Bookshop",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 54.6643319,
-      "lng": -2.7530594
+      "lng": -3.2020449,
+      "email": ""
     },
     {
       "osmId": "node/5033046547",
@@ -1816,9 +1637,9 @@
       "town": "Fort William",
       "address": "60 High Street, Fort William",
       "website": "https://www.highlandbookshop.com/",
-      "email": "",
       "lat": 56.8174531,
-      "lng": -5.1118925
+      "lng": -5.1118925,
+      "email": ""
     },
     {
       "osmId": "node/6925498285",
@@ -1826,9 +1647,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.3194631,
-      "lng": -3.0144195
+      "lng": -3.0144195,
+      "email": ""
     },
     {
       "osmId": "node/12916958820",
@@ -1836,19 +1657,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.3328524,
-      "lng": -3.4433984
-    },
-    {
-      "osmId": "node/3589962448",
-      "name": "The New Bookshop",
-      "town": "Cockermouth",
-      "address": "42-44 Main Street, Cockermouth",
-      "website": "https://www.newbookshop.co.uk/",
-      "email": "",
-      "lat": 54.6638466,
-      "lng": -3.3644658
+      "lng": -3.4433984,
+      "email": ""
     },
     {
       "osmId": "node/2474675063",
@@ -1856,29 +1667,9 @@
       "town": "Edinburgh",
       "address": "10 William Street, Edinburgh",
       "website": "https://thenextchapter.org/",
-      "email": "",
       "lat": 55.9495077,
-      "lng": -3.2117645
-    },
-    {
-      "osmId": "way/178210982",
-      "name": "The Next Chapter",
-      "town": "Hexham",
-      "address": "1 King Street, Hexham",
-      "website": "",
-      "email": "",
-      "lat": 55.1443062,
-      "lng": -2.2545876
-    },
-    {
-      "osmId": "way/178210987",
-      "name": "The Next Chapter",
-      "town": "",
-      "address": "",
-      "website": "",
-      "email": "",
-      "lat": 55.1438772,
-      "lng": -2.254311
+      "lng": -3.2117645,
+      "email": ""
     },
     {
       "osmId": "way/256967155",
@@ -1886,9 +1677,19 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
-      "lat": 54.8682332,
-      "lng": -4.4410831
+      "lat": 54.868233200000006,
+      "lng": -4.44108315,
+      "email": ""
+    },
+    {
+      "osmId": "node/2909245157",
+      "name": "The Old Bookshelf",
+      "town": "Campbeltown",
+      "address": "8 Cross Street, Campbeltown",
+      "website": "",
+      "lat": 55.4240839,
+      "lng": -5.6058672,
+      "email": ""
     },
     {
       "osmId": "node/4167750078",
@@ -1896,9 +1697,9 @@
       "town": "Edinburgh",
       "address": "46 Portobello High Street, Edinburgh",
       "website": "https://www.theportobellobookshop.com/",
-      "email": "",
       "lat": 55.954997,
-      "lng": -3.1175411
+      "lng": -3.1175411,
+      "email": ""
     },
     {
       "osmId": "node/11382373499",
@@ -1906,9 +1707,9 @@
       "town": "",
       "address": "",
       "website": "https://www.thereadingroommelrose.com/",
-      "email": "",
       "lat": 55.5979004,
-      "lng": -2.7204193
+      "lng": -2.7204193,
+      "email": ""
     },
     {
       "osmId": "node/3820946382",
@@ -1916,9 +1717,9 @@
       "town": "Shetland",
       "address": "71-79 Commercial Street, Shetland",
       "website": "https://www.shetlandbookshop.co.uk/",
-      "email": "sales@shetlandbookshop.co.uk",
       "lat": 60.1530112,
-      "lng": -1.1413615
+      "lng": -1.1413615,
+      "email": "sales@shetlandbookshop.co.uk"
     },
     {
       "osmId": "node/12913481769",
@@ -1926,9 +1727,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.6194242,
-      "lng": -3.8672755
+      "lng": -3.8672755,
+      "email": ""
     },
     {
       "osmId": "node/318094121",
@@ -1936,9 +1737,9 @@
       "town": "Aberfeldy",
       "address": "Mill Street, Aberfeldy",
       "website": "https://www.aberfeldywatermill.com/",
-      "email": "",
       "lat": 56.6194855,
-      "lng": -3.8672684
+      "lng": -3.8672684,
+      "email": ""
     },
     {
       "osmId": "node/11784709290",
@@ -1946,9 +1747,9 @@
       "town": "Stow",
       "address": "231 Galashiels Road, Stow",
       "website": "https://wedalebooks.scot/",
-      "email": "",
       "lat": 55.6917966,
-      "lng": -2.8617043
+      "lng": -2.8617043,
+      "email": ""
     },
     {
       "osmId": "node/12731453166",
@@ -1956,9 +1757,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9616365,
-      "lng": -4.8206124
+      "lng": -4.8206124,
+      "email": ""
     },
     {
       "osmId": "node/10224086620",
@@ -1966,9 +1767,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=1123",
-      "email": "",
       "lat": 55.7730378,
-      "lng": -4.3341978
+      "lng": -4.3341978,
+      "email": ""
     },
     {
       "osmId": "node/10723638871",
@@ -1976,9 +1777,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=1124",
-      "email": "",
       "lat": 55.7748131,
-      "lng": -4.033243
+      "lng": -4.033243,
+      "email": ""
     },
     {
       "osmId": "node/10743496831",
@@ -1986,9 +1787,9 @@
       "town": "Motherwell",
       "address": "23 Brandon Parade South, Motherwell",
       "website": "https://www.theworks.co.uk/Store?storeId=0899",
-      "email": "",
       "lat": 55.7900071,
-      "lng": -3.9918508
+      "lng": -3.9918508,
+      "email": ""
     },
     {
       "osmId": "node/11212198412",
@@ -1996,9 +1797,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=0756",
-      "email": "",
       "lat": 55.8567534,
-      "lng": -4.2531019
+      "lng": -4.2531019,
+      "email": ""
     },
     {
       "osmId": "node/11357693210",
@@ -2006,9 +1807,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=0679",
-      "email": "",
       "lat": 57.4777199,
-      "lng": -4.2242144
+      "lng": -4.2242144,
+      "email": ""
     },
     {
       "osmId": "node/11951431307",
@@ -2016,19 +1817,9 @@
       "town": "Dundee",
       "address": "Dundee",
       "website": "https://www.theworks.co.uk/Store?storeId=0049",
-      "email": "",
       "lat": 56.4640378,
-      "lng": -2.9693121
-    },
-    {
-      "osmId": "node/12064747548",
-      "name": "The Works",
-      "town": "",
-      "address": "",
-      "website": "https://www.theworks.co.uk/Store?storeId=0354",
-      "email": "",
-      "lat": 54.6437209,
-      "lng": -3.5453558
+      "lng": -2.9693121,
+      "email": ""
     },
     {
       "osmId": "node/12076967247",
@@ -2036,9 +1827,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.1490029,
-      "lng": -3.7421427
+      "lng": -3.7421427,
+      "email": ""
     },
     {
       "osmId": "node/12151468405",
@@ -2046,9 +1837,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 57.4817006,
-      "lng": -4.1771674
+      "lng": -4.1771674,
+      "email": ""
     },
     {
       "osmId": "node/12333421566",
@@ -2056,9 +1847,9 @@
       "town": "Perth",
       "address": "Perth",
       "website": "https://www.theworks.co.uk/Store?storeId=0692",
-      "email": "",
       "lat": 56.3959442,
-      "lng": -3.4316842
+      "lng": -3.4316842,
+      "email": ""
     },
     {
       "osmId": "node/12709929702",
@@ -2066,9 +1857,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=1182",
-      "email": "",
       "lat": 56.1168109,
-      "lng": -3.9332179
+      "lng": -3.9332179,
+      "email": ""
     },
     {
       "osmId": "node/12750214644",
@@ -2076,9 +1867,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=1108",
-      "email": "",
       "lat": 55.8195323,
-      "lng": -4.3419864
+      "lng": -4.3419864,
+      "email": ""
     },
     {
       "osmId": "node/12973941915",
@@ -2086,9 +1877,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8832979,
-      "lng": -3.5212792
+      "lng": -3.5212792,
+      "email": ""
     },
     {
       "osmId": "node/12974468073",
@@ -2096,9 +1887,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8840564,
-      "lng": -3.5134825
+      "lng": -3.5134825,
+      "email": ""
     },
     {
       "osmId": "node/13972086401",
@@ -2106,9 +1897,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.7602997,
-      "lng": -4.1808443
+      "lng": -4.1808443,
+      "email": ""
     },
     {
       "osmId": "node/1977943207",
@@ -2116,9 +1907,9 @@
       "town": "Edinburgh",
       "address": "120 Princes Street, Edinburgh",
       "website": "https://www.theworks.co.uk/Store?storeId=1234",
-      "email": "",
       "lat": 55.9510165,
-      "lng": -3.2036026
+      "lng": -3.2036026,
+      "email": ""
     },
     {
       "osmId": "node/2421592665",
@@ -2126,9 +1917,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=1026",
-      "email": "",
       "lat": 55.9264986,
-      "lng": -3.1641082
+      "lng": -3.1641082,
+      "email": ""
     },
     {
       "osmId": "node/2696170109",
@@ -2136,9 +1927,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=0146",
-      "email": "",
       "lat": 56.1963225,
-      "lng": -3.1708687
+      "lng": -3.1708687,
+      "email": ""
     },
     {
       "osmId": "node/3639263288",
@@ -2146,9 +1937,9 @@
       "town": "Ayr",
       "address": "190-198 High Street, Ayr",
       "website": "https://www.theworks.co.uk/Store?storeId=1198",
-      "email": "",
       "lat": 55.4614548,
-      "lng": -4.6289237
+      "lng": -4.6289237,
+      "email": ""
     },
     {
       "osmId": "node/5107942407",
@@ -2156,9 +1947,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=1142",
-      "email": "",
       "lat": 56.1100436,
-      "lng": -3.1589597
+      "lng": -3.1589597,
+      "email": ""
     },
     {
       "osmId": "node/6236563167",
@@ -2166,19 +1957,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=0877",
-      "email": "",
       "lat": 56.0716851,
-      "lng": -3.459824
-    },
-    {
-      "osmId": "node/6833035241",
-      "name": "The Works",
-      "town": "Carlisle",
-      "address": "English Street, Carlisle",
-      "website": "https://www.theworks.co.uk/Store?storeId=1237",
-      "email": "",
-      "lat": 54.8941914,
-      "lng": -2.9352051
+      "lng": -3.459824,
+      "email": ""
     },
     {
       "osmId": "node/9250100886",
@@ -2186,9 +1967,9 @@
       "town": "Edinburgh",
       "address": "Edinburgh",
       "website": "https://www.theworks.co.uk/Store?storeId=1188",
-      "email": "",
       "lat": 55.8848993,
-      "lng": -3.1650039
+      "lng": -3.1650039,
+      "email": ""
     },
     {
       "osmId": "way/102144321",
@@ -2196,9 +1977,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=1241",
-      "email": "",
-      "lat": 55.9346736,
-      "lng": -3.1061769
+      "lat": 55.93467365,
+      "lng": -3.1061769,
+      "email": ""
     },
     {
       "osmId": "way/1207864615",
@@ -2206,9 +1987,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=0748",
-      "email": "",
-      "lat": 55.8538264,
-      "lng": -4.2001324
+      "lat": 55.85382645,
+      "lng": -4.2001324,
+      "email": ""
     },
     {
       "osmId": "way/505361011",
@@ -2216,9 +1997,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=1002",
-      "email": "",
       "lat": 55.9387192,
-      "lng": -3.3150491
+      "lng": -3.3150491,
+      "email": ""
     },
     {
       "osmId": "way/875514443",
@@ -2226,9 +2007,9 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=0174",
-      "email": "",
       "lat": 55.8462239,
-      "lng": -4.422734
+      "lng": -4.422734,
+      "email": ""
     },
     {
       "osmId": "node/5214149299",
@@ -2236,9 +2017,9 @@
       "town": "Glasgow",
       "address": "55 Otago Street, Glasgow",
       "website": "https://www.thistlebooks.co.uk/",
-      "email": "thistlebooks@gmail.com",
       "lat": 55.8735685,
-      "lng": -4.2819473
+      "lng": -4.2819473,
+      "email": "thistlebooks@gmail.com"
     },
     {
       "osmId": "node/13207378511",
@@ -2246,9 +2027,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 56.6200706,
-      "lng": -3.8649787
+      "lng": -3.8649787,
+      "email": ""
     },
     {
       "osmId": "node/440797698",
@@ -2256,9 +2037,9 @@
       "town": "Edinburgh",
       "address": "1 Hope Park Crescent, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9412214,
-      "lng": -3.1828584
+      "lng": -3.1828584,
+      "email": ""
     },
     {
       "osmId": "node/4524120938",
@@ -2266,9 +2047,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.6932615,
-      "lng": -4.8605671
+      "lng": -4.8605671,
+      "email": ""
     },
     {
       "osmId": "node/2106254362",
@@ -2276,9 +2057,9 @@
       "town": "Edinburgh",
       "address": "2 Blenheim Place, Edinburgh",
       "website": "https://www.toppingbooks.co.uk/",
-      "email": "edinburgh@toppingbooks.co.uk",
       "lat": 55.9576475,
-      "lng": -3.1842848
+      "lng": -3.1842848,
+      "email": "edinburgh@toppingbooks.co.uk"
     },
     {
       "osmId": "node/4033347631",
@@ -2286,9 +2067,9 @@
       "town": "St Andrews",
       "address": "Greyfriars Garden, St Andrews",
       "website": "",
-      "email": "",
       "lat": 56.3409625,
-      "lng": -2.7987451
+      "lng": -2.7987451,
+      "email": ""
     },
     {
       "osmId": "node/2907784260",
@@ -2296,9 +2077,9 @@
       "town": "Edinburgh",
       "address": "46 Candlemaker Row, Edinburgh",
       "website": "http://www.transreal.co.uk/",
-      "email": "",
       "lat": 55.9471125,
-      "lng": -3.1918096
+      "lng": -3.1918096,
+      "email": ""
     },
     {
       "osmId": "node/11192869974",
@@ -2306,9 +2087,9 @@
       "town": "Hawick",
       "address": "Buccleuch Street, Hawick",
       "website": "",
-      "email": "",
       "lat": 55.4212789,
-      "lng": -2.790007
+      "lng": -2.790007,
+      "email": ""
     },
     {
       "osmId": "node/4258387189",
@@ -2316,9 +2097,9 @@
       "town": "Edinburgh",
       "address": "22 Bruntsfield Place, Edinburgh",
       "website": "https://typewronger.com/",
-      "email": "info@typewronger.com",
       "lat": 55.93979,
-      "lng": -3.2046911
+      "lng": -3.2046911,
+      "email": "info@typewronger.com"
     },
     {
       "osmId": "node/4559846991",
@@ -2326,9 +2107,9 @@
       "town": "Ullapool",
       "address": "Quay Street, Ullapool",
       "website": "https://www.ullapoolbookshop.co.uk/",
-      "email": "",
       "lat": 57.895912,
-      "lng": -5.1599444
+      "lng": -5.1599444,
+      "email": ""
     },
     {
       "osmId": "node/12478317022",
@@ -2336,29 +2117,9 @@
       "town": "Glasgow",
       "address": "69 Dixon Road, Glasgow",
       "website": "https://unitybooks.co.uk/",
-      "email": "office@unitybooks.co.uk",
       "lat": 55.8333755,
-      "lng": -4.2528525
-    },
-    {
-      "osmId": "way/332101942",
-      "name": "Verey Books",
-      "town": "Pooley Bridge",
-      "address": "Pooley Bridge",
-      "website": "https://vereybooks.co.uk/",
-      "email": "",
-      "lat": 54.6123561,
-      "lng": -2.8200987
-    },
-    {
-      "osmId": "node/9875270739",
-      "name": "Village Bookshop",
-      "town": "Barnard Castle",
-      "address": "51 Market Place, Barnard Castle",
-      "website": "http://villagebookshop.co.uk/",
-      "email": "",
-      "lat": 54.6252173,
-      "lng": -2.0839101
+      "lng": -4.2528525,
+      "email": "office@unitybooks.co.uk"
     },
     {
       "osmId": "node/5053838161",
@@ -2366,9 +2127,9 @@
       "town": "Glasgow",
       "address": "12 Otago Lane, Glasgow",
       "website": "https://voltaireandrousseaubooks.com/",
-      "email": "vandrbooks@gmail.com",
       "lat": 55.8728343,
-      "lng": -4.2822065
+      "lng": -4.2822065,
+      "email": "vandrbooks@gmail.com"
     },
     {
       "osmId": "node/10790085109",
@@ -2376,9 +2137,9 @@
       "town": "",
       "address": "119-121 High Street",
       "website": "https://www.waterstones.com/bookshops/falkirk",
-      "email": "",
       "lat": 55.9990535,
-      "lng": -3.7842102
+      "lng": -3.7842102,
+      "email": ""
     },
     {
       "osmId": "node/12173790811",
@@ -2386,9 +2147,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.876203,
-      "lng": -4.3656024
+      "lng": -4.3656024,
+      "email": ""
     },
     {
       "osmId": "node/12191676770",
@@ -2396,9 +2157,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8198862,
-      "lng": -4.3424961
+      "lng": -4.3424961,
+      "email": ""
     },
     {
       "osmId": "node/12246842176",
@@ -2406,9 +2167,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8697061,
-      "lng": -4.1360168
+      "lng": -4.1360168,
+      "email": ""
     },
     {
       "osmId": "node/12559159032",
@@ -2416,9 +2177,9 @@
       "town": "Dumfries",
       "address": "79-83 High Street, Dumfries",
       "website": "https://www.waterstones.com/",
-      "email": "",
       "lat": 55.067907,
-      "lng": -3.6103856
+      "lng": -3.6103856,
+      "email": ""
     },
     {
       "osmId": "node/1468219484",
@@ -2426,19 +2187,9 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/glasgow-argyle-stree",
-      "email": "",
       "lat": 55.8584158,
-      "lng": -4.2563008
-    },
-    {
-      "osmId": "node/1739484808",
-      "name": "Waterstones",
-      "town": "Carlisle",
-      "address": "66-68 Scotch Street, Carlisle",
-      "website": "https://www.waterstones.com/bookshops/carlisle",
-      "email": "",
-      "lat": 54.8950372,
-      "lng": -2.935626
+      "lng": -4.2563008,
+      "email": ""
     },
     {
       "osmId": "node/1834245998",
@@ -2446,9 +2197,9 @@
       "town": "Oban",
       "address": "12 George Street, Oban",
       "website": "https://www.waterstones.com/bookshops/oban",
-      "email": "",
       "lat": 56.4133139,
-      "lng": -5.4719973
+      "lng": -5.4719973,
+      "email": ""
     },
     {
       "osmId": "node/2164036794",
@@ -2456,9 +2207,9 @@
       "town": "Edinburgh",
       "address": "Fort Kinnaird, Edinburgh",
       "website": "https://www.waterstones.com/bookshops/edinburgh-fort-kinnaird",
-      "email": "",
       "lat": 55.9339738,
-      "lng": -3.1041716
+      "lng": -3.1041716,
+      "email": ""
     },
     {
       "osmId": "node/2164585743",
@@ -2466,9 +2217,9 @@
       "town": "Aviemore",
       "address": "87 Grampian Road, Aviemore",
       "website": "https://www.waterstones.com/bookshops/aviemore",
-      "email": "",
       "lat": 57.1891991,
-      "lng": -3.8298124
+      "lng": -3.8298124,
+      "email": ""
     },
     {
       "osmId": "node/2331048461",
@@ -2476,9 +2227,9 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/newton-mearns",
-      "email": "",
       "lat": 55.7723187,
-      "lng": -4.334319
+      "lng": -4.334319,
+      "email": ""
     },
     {
       "osmId": "node/2421592679",
@@ -2486,9 +2237,9 @@
       "town": "Edinburgh",
       "address": "6 Lady Road, Edinburgh",
       "website": "https://www.waterstones.com/bookshops/edinburgh-cameron-to",
-      "email": "",
       "lat": 55.9273836,
-      "lng": -3.1644271
+      "lng": -3.1644271,
+      "email": ""
     },
     {
       "osmId": "node/2609829797",
@@ -2496,9 +2247,9 @@
       "town": "Dundee",
       "address": "35 Commercial Street, Dundee",
       "website": "https://www.waterstones.com/bookshops/dundee",
-      "email": "dundee@waterstones.com",
       "lat": 56.4613359,
-      "lng": -2.9674514
+      "lng": -2.9674514,
+      "email": "dundee@waterstones.com"
     },
     {
       "osmId": "node/2937853708",
@@ -2506,19 +2257,9 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/inverness",
-      "email": "",
       "lat": 57.479658,
-      "lng": -4.2203797
-    },
-    {
-      "osmId": "node/3553625052",
-      "name": "Waterstones",
-      "town": "Hexham",
-      "address": "33 Fore Street, Hexham",
-      "website": "https://www.waterstones.com/bookshops/hexham",
-      "email": "",
-      "lat": 54.9705126,
-      "lng": -2.1009304
+      "lng": -4.2203797,
+      "email": ""
     },
     {
       "osmId": "node/3640518693",
@@ -2526,9 +2267,9 @@
       "town": "Ayr",
       "address": "127-147 High Street, Ayr",
       "website": "https://www.waterstones.com/bookshops/ayr",
-      "email": "",
       "lat": 55.4620513,
-      "lng": -4.6299856
+      "lng": -4.6299856,
+      "email": ""
     },
     {
       "osmId": "node/3960021179",
@@ -2536,9 +2277,9 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/kirkcaldy",
-      "email": "",
       "lat": 56.1109347,
-      "lng": -3.1585267
+      "lng": -3.1585267,
+      "email": ""
     },
     {
       "osmId": "node/4527162981",
@@ -2546,9 +2287,9 @@
       "town": "Perth",
       "address": "Perth",
       "website": "https://www.waterstones.com/bookshops/perth",
-      "email": "",
       "lat": 56.396047,
-      "lng": -3.4301388
+      "lng": -3.4301388,
+      "email": ""
     },
     {
       "osmId": "node/4532789648",
@@ -2556,9 +2297,9 @@
       "town": "Glasgow",
       "address": "351-355 Byres Road, Glasgow",
       "website": "https://www.waterstones.com/bookshops/glasgow-byres-road",
-      "email": "",
       "lat": 55.8771651,
-      "lng": -4.2916954
+      "lng": -4.2916954,
+      "email": ""
     },
     {
       "osmId": "node/4576965000",
@@ -2566,9 +2307,9 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/livingston",
-      "email": "",
       "lat": 55.8837415,
-      "lng": -3.5165378
+      "lng": -3.5165378,
+      "email": ""
     },
     {
       "osmId": "node/4787047463",
@@ -2576,9 +2317,9 @@
       "town": "",
       "address": "153-157 Sauchiehall Street",
       "website": "https://www.waterstones.com/bookshops/glasgow-sauchiehall-",
-      "email": "",
       "lat": 55.8647259,
-      "lng": -4.2584339
+      "lng": -4.2584339,
+      "email": ""
     },
     {
       "osmId": "node/5265989222",
@@ -2586,9 +2327,9 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/stirling-thistle-cen",
-      "email": "",
       "lat": 56.1166951,
-      "lng": -3.9334498
+      "lng": -3.9334498,
+      "email": ""
     },
     {
       "osmId": "node/587958560",
@@ -2596,9 +2337,9 @@
       "town": "Edinburgh",
       "address": "128 Princes Street, Edinburgh",
       "website": "https://www.waterstones.com/bookshops/edinburgh-west-end",
-      "email": "",
       "lat": 55.9508088,
-      "lng": -3.2047963
+      "lng": -3.2047963,
+      "email": ""
     },
     {
       "osmId": "node/6236563790",
@@ -2606,9 +2347,9 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/dunfermline",
-      "email": "",
       "lat": 56.0725597,
-      "lng": -3.458798
+      "lng": -3.458798,
+      "email": ""
     },
     {
       "osmId": "node/6732213793",
@@ -2616,9 +2357,9 @@
       "town": "Aberdeen",
       "address": "Bon Accord Centre, Aberdeen",
       "website": "https://www.waterstones.com/bookshops/aberdeen",
-      "email": "",
       "lat": 57.1486589,
-      "lng": -2.1002445
+      "lng": -2.1002445,
+      "email": ""
     },
     {
       "osmId": "node/886194313",
@@ -2626,9 +2367,9 @@
       "town": "St Andrews",
       "address": "101-103 Market Street, St Andrews",
       "website": "https://www.waterstones.com/bookshops/st-andrews",
-      "email": "",
       "lat": 56.3405291,
-      "lng": -2.7963092
+      "lng": -2.7963092,
+      "email": ""
     },
     {
       "osmId": "way/296726607",
@@ -2636,9 +2377,9 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/edinburgh-gyle",
-      "email": "",
-      "lat": 55.9387995,
-      "lng": -3.31325
+      "lat": 55.93879945,
+      "lng": -3.3132499500000003,
+      "email": ""
     },
     {
       "osmId": "node/5197001292",
@@ -2646,9 +2387,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.6515908,
-      "lng": -3.188831
+      "lng": -3.188831,
+      "email": ""
     },
     {
       "osmId": "node/10233397501",
@@ -2656,9 +2397,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.9483159,
-      "lng": -3.3645896
+      "lng": -3.3645896,
+      "email": ""
     },
     {
       "osmId": "node/10266206239",
@@ -2666,9 +2407,9 @@
       "town": "Dyce",
       "address": "Brent Road, Dyce",
       "website": "",
-      "email": "",
       "lat": 57.2002181,
-      "lng": -2.2031385
+      "lng": -2.2031385,
+      "email": ""
     },
     {
       "osmId": "node/12096014386",
@@ -2676,29 +2417,9 @@
       "town": "Dyce",
       "address": "Brent Road, Dyce",
       "website": "",
-      "email": "",
       "lat": 57.2000722,
-      "lng": -2.2039555
-    },
-    {
-      "osmId": "node/12328922482",
-      "name": "WHSmith",
-      "town": "Newcastle upon Tyne",
-      "address": "Newcastle upon Tyne",
-      "website": "https://www.newcastleairport.com/shop-eat-drink/shopping/whsmith/",
-      "email": "",
-      "lat": 55.0370932,
-      "lng": -1.7097688
-    },
-    {
-      "osmId": "node/3469686850",
-      "name": "WHSmith",
-      "town": "Carlisle",
-      "address": "51-53 English Street, Carlisle",
-      "website": "https://www.tgjonesonline.co.uk/stores/english-street-carlisle",
-      "email": "",
-      "lat": 54.8932299,
-      "lng": -2.9347178
+      "lng": -2.2039555,
+      "email": ""
     },
     {
       "osmId": "node/8252434758",
@@ -2706,9 +2427,9 @@
       "town": "Edinburgh",
       "address": "51 Little France Crescent, Edinburgh",
       "website": "",
-      "email": "",
       "lat": 55.9218191,
-      "lng": -3.1354433
+      "lng": -3.1354433,
+      "email": ""
     },
     {
       "osmId": "node/8944805701",
@@ -2716,9 +2437,9 @@
       "town": "Stranraer",
       "address": "21 George Street, Stranraer",
       "website": "https://www.tgjonesonline.co.uk/stores/george-street-stranraer",
-      "email": "",
       "lat": 54.9045324,
-      "lng": -5.0267735
+      "lng": -5.0267735,
+      "email": ""
     },
     {
       "osmId": "way/115678537",
@@ -2726,9 +2447,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.5990164,
-      "lng": -2.4333946
+      "lng": -2.4333945999999997,
+      "email": ""
     },
     {
       "osmId": "node/2161252495",
@@ -2736,9 +2457,9 @@
       "town": "Edinburgh",
       "address": "13 Randolph Place, Edinburgh",
       "website": "https://www.wildfungarium.com/",
-      "email": "",
       "lat": 55.9512402,
-      "lng": -3.2100013
+      "lng": -3.2100013,
+      "email": ""
     },
     {
       "osmId": "node/10189476686",
@@ -2746,9 +2467,9 @@
       "town": "Banchory",
       "address": "20 Dee Street, Banchory",
       "website": "",
-      "email": "",
       "lat": 57.0504591,
-      "lng": -2.5021071
+      "lng": -2.5021071,
+      "email": ""
     },
     {
       "osmId": "way/1107823209",
@@ -2756,9 +2477,9 @@
       "town": "Elgin",
       "address": "32 Commerce Street, Elgin",
       "website": "https://www.yeadons.co.uk/",
-      "email": "",
-      "lat": 57.6481098,
-      "lng": -3.3129773
+      "lat": 57.64810985,
+      "lng": -3.3129772500000003,
+      "email": ""
     },
     {
       "osmId": "node/7255053413",
@@ -2766,9 +2487,9 @@
       "town": "",
       "address": "",
       "website": "",
-      "email": "",
       "lat": 55.8296925,
-      "lng": -4.2810121
+      "lng": -4.2810121,
+      "email": ""
     },
     {
       "osmId": "node/5107942379",
@@ -2776,9 +2497,9 @@
       "town": "Kirkcaldy",
       "address": "46 High Street, Kirkcaldy",
       "website": "",
-      "email": "",
       "lat": 56.1079588,
-      "lng": -3.1599133
+      "lng": -3.1599133,
+      "email": ""
     }
   ]
 }
