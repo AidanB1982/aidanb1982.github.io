@@ -1,0 +1,63 @@
+name: Verify Sgeul bundled synthetic reader
+
+on:
+  pull_request:
+    paths:
+      - "apps/sgeul/**"
+      - "pages/bp-reading.html"
+      - "js/bp-reading*"
+      - "css/bp-reading*"
+      - ".github/workflows/sgeul-synthetic-reader.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/sgeul/package-lock.json
+      - name: Restore locked application dependencies
+        working-directory: apps/sgeul
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Restore historically pinned browser tooling separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/sgeul-browser-tools"
+          npm install --prefix "$tools" --ignore-scripts --no-audit --no-fund --no-save --package-lock=false playwright@1.65.1
+          node -e 'const a=require(process.argv[1]+"/playwright/package.json"); const b=require(process.argv[1]+"/playwright-core/package.json"); if(a.version!=="1.65.1"||b.version!=="1.65.1") process.exit(1); console.log("Playwright and core "+a.version)' "$tools/node_modules"
+          node "$tools/node_modules/playwright/cli.js" install --with-deps chromium
+          echo "NODE_PATH=$tools/node_modules" >> "$GITHUB_ENV"
+      - name: Run original WP002 and WP003 bundled browser gates
+        working-directory: apps/sgeul
+        shell: bash
+        env:
+          SGEUL_WP002_SYNTHETIC: "1"
+          SGEUL_WP003_SYNTHETIC: "1"
+          SGEUL_UI_PREVIEW_DIR: ${{ runner.temp }}/sgeul-ui-preview
+        run: |
+          set -euo pipefail
+          test ! -e dist
+          log="$RUNNER_TEMP/sgeul-synthetic-reader.log"
+          node tests/wp002-browser.cjs 2>&1 | tee "$log"
+          test "$(grep -c '^PASS WP002 reader document contract$' "$log")" -eq 3
+          grep -q '^PASS WP002 bundled synthetic browser:' "$log"
+          grep -q '^PASS WP003 bundled typography:' "$log"
+          test ! -e dist
+      - name: Retain synthetic UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sgeul-code10-synthetic-ui-preview
+          path: ${{ runner.temp }}/sgeul-ui-preview/*.png
+          if-no-files-found: ignore
+          retention-days: 7

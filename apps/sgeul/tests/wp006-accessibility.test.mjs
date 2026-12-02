@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {integrateReader} from '../scripts/display-integration.mjs';
+import {integrateTypography} from '../scripts/typography-integration.mjs';
+import {integrateRefresh} from '../scripts/refresh-integration.mjs';
+import {integrateLifecycle} from '../scripts/lifecycle-integration.mjs';
+import {integrateAccessibility} from '../scripts/accessibility-integration.mjs';
+const source=integrateLifecycle(integrateRefresh(integrateTypography(integrateReader(fs.readFileSync(new URL('../../../js/BP-reading.js',import.meta.url),'utf8')))));
+const out=integrateAccessibility(source);
+test('dialog cancellation uses existing close route; security tail unchanged',()=>{assert.match(out,/addEventListener\('cancel',event=>\{event.preventDefault\(\);closePanel\(\);\}\)/);const tail=s=>s.slice(s.indexOf('setInterval(()=>{\n  if(navigator.onLine||!activeUser)return;'));assert.equal(tail(out),tail(source));});
+test('focus restored only to usable control; fallback to reading menu',()=>{const code=out.slice(out.indexOf('function closePanel()'),out.indexOf('function openPanel('));let focused=0,fallback=0;const panel={open:true,close(){this.open=false}};const menu={hidden:false,focus(){fallback++}};const trigger={isConnected:true,disabled:false,getClientRects:()=>[{}],focus(){focused++}};const ctx=vm.createContext({$:id=>id==='reader-panel'?panel:menu,state:{isOpen:true},panelTrigger:trigger});vm.runInContext(code+'\nclosePanel()',ctx);assert.equal(focused,1);assert.equal(ctx.panelTrigger,null);panel.open=true;ctx.panelTrigger={...trigger,isConnected:false};vm.runInContext('closePanel()',ctx);assert.equal(fallback,1);});

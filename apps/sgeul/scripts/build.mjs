@@ -1,13 +1,30 @@
 import { build } from "esbuild";
-import { readFile, writeFile, mkdir, rm, copyFile, cp } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, copyFile, cp, mkdtemp } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { isPublicExcerpt, projectPublicExcerpt } from "./public-excerpt.mjs";
+import { tmpdir } from "node:os";
+import { integrateReader, integrateShell, integrateHtml, syntheticSource, assertSyntheticBundle } from "./display-integration.mjs";
+import { integrateTypography, integrateTypographyHtml } from "./typography-integration.mjs";
+import { integrateRefresh } from "./refresh-integration.mjs";
+import { integrateLifecycle } from "./lifecycle-integration.mjs";
+import { integrateAccessibility } from "./accessibility-integration.mjs";
+const fixture = process.argv.includes("--wp002-fixture");
+if (fixture && process.env.SGEUL_WP002_SYNTHETIC !== "1") throw Error("Explicit WP002 synthetic activation required");
+if (process.argv.slice(2).some(arg => arg !== "--wp002-fixture")) throw Error("Unexpected build argument");
+const prepareSource = source => fixture ? syntheticSource(source) : source;
+const prepareHtml = source => {
+  const html = integrateHtml(source);
+  if (!fixture) return html;
+  const policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' https://wp002-api.invalid blob: data:; frame-src 'self' blob: data:; object-src 'none'; form-action 'none'; worker-src 'none'";
+  return html.replace("<head>", `<head><meta http-equiv="Content-Security-Policy" content="${policy}"><script src="/wp002-fixture-network.js"></script>`);
+};
+
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
   repo = path.resolve(app, "../.."),
-  out = path.join(app, "dist");
-await rm(out, { recursive: true, force: true });
+  out = fixture ? await mkdtemp(path.join(tmpdir(), "sgeul-wp002-fixture-")) : path.join(app, "dist");
+if (!fixture) await rm(out, { recursive: true, force: true });
 await mkdir(path.join(out, "pages"), { recursive: true });
 const read = (relative) => readFile(path.join(repo, relative), "utf8");
 function required(source, from, to) {
@@ -76,9 +93,16 @@ const plugin = {
     b.onResolve({ filter: /\.js\?v=/ }, (args) => ({
       path: path.resolve(args.resolveDir, args.path.split("?")[0]),
     }));
+    b.onLoad({ filter: /[\\/]src[\\/](app|client|shop|external-browser|external-links|indies)\.js$/ }, async (args) => {
+      const name = path.basename(args.path);
+      let contents = await readFile(args.path, "utf8");
+      if (name === "app.js") contents = integrateShell(contents);
+      if (fixture && name === "external-browser.js") contents = 'export async function openExternal(){throw Error("External navigation disabled in WP002 fixture");}';
+      return { contents: prepareSource(contents), resolveDir: path.dirname(args.path), loader: "js" };
+    });
     b.onLoad({ filter: /[\\/]js[\\/]BP-reading\.js$/ }, async (args) => ({
       contents: useNativeConnectivity(
-        nativeReader(await readFile(args.path, "utf8")),
+        prepareSource(integrateAccessibility(integrateLifecycle(integrateRefresh(integrateTypography(integrateReader(nativeReader(await readFile(args.path, "utf8")))))))),
       ),
       resolveDir: path.dirname(args.path),
       loader: "js",
@@ -93,7 +117,7 @@ const plugin = {
       loader: "js",
     }));
     b.onLoad({ filter: /[\\/]js[\\/]BP-reading[^\\/]*\.js$/ }, async (args) => ({
-      contents: useNativeConnectivity(await readFile(args.path, "utf8")),
+      contents: useNativeConnectivity(prepareSource(await readFile(args.path, "utf8"))),
       resolveDir: path.dirname(args.path),
       loader: "js",
     }));
@@ -103,7 +127,7 @@ await build({
   entryPoints: {
     app: path.join(app, "src/app.js"),
     reader: path.join(app, "src/reader-entry.js"),
-    "public-excerpt": path.join(app, "src/public-excerpt-entry.js"),
+    ...(!fixture ? {"public-excerpt": path.join(app, "src/public-excerpt-entry.js")} : {}),
   },
   outdir: out,
   bundle: true,
@@ -115,7 +139,8 @@ await build({
 const { version } = JSON.parse(await readFile(path.join(app, "package.json"), "utf8"));
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error("Invalid Sgeul release version");
 const appHtml = await readFile(path.join(app, "src/index.html"), "utf8");
-await writeFile(path.join(out, "index.html"), required(appHtml, "{{SGEUL_VERSION}}", version));
+await writeFile(path.join(out, "index.html"), prepareHtml(required(appHtml, "{{SGEUL_VERSION}}", version)));
+for (const file of ["display-mode.js", "eink.css"]) await copyFile(path.join(app, "src", file), path.join(out, file));
 await copyFile(path.join(app, "src/sgeul.css"), path.join(out, "sgeul.css"));
 await copyFile(path.join(app, "src/public-excerpt.css"), path.join(out, "public-excerpt.css"));
 await mkdir(path.join(out, "assets"), { recursive: true });
@@ -146,7 +171,7 @@ html = html
     "</body>",
     '<script src="/vendor/epub.js"></script><script type="module" src="/reader.js"></script></body>',
   );
-await writeFile(path.join(out, "pages/bp-reading.html"), html);
+await writeFile(path.join(out, "pages/bp-reading.html"), prepareHtml(integrateTypographyHtml(html)));
 await mkdir(path.join(out, "vendor"), { recursive: true });
 await build({
   entryPoints: [path.join(app, "src/epub-engine.js")],
@@ -164,20 +189,18 @@ await cp(path.join(leaflet, "dist/images"), path.join(leafletOut, "images"), { r
 await copyFile(path.join(leaflet, "LICENSE"), path.join(leafletOut, "LICENSE"));
 
 const files = [
-  "data/public-bookshops.json",
+  ...(!fixture ? ["data/public-bookshops.json"] : []),
   "css/BP-Reading.css",
   "css/auth-loading.css",
   "css/BP-reading-atmosphere.css",
-  "data/book-discovery.json",
-  "pages/the-third-night.html",
-  "pages/gatestein-log.html",
+  ...(!fixture ? ["data/book-discovery.json", "pages/the-third-night.html", "pages/gatestein-log.html"] : []),
 ];
-const metadata = await read("data/book-discovery.json"),
+const metadata = fixture ? "[]" : await read("data/book-discovery.json"),
   css = await read("css/BP-Reading.css"),
-  store = await read("js/store.js"),
+  store = fixture ? "" : await read("js/store.js"),
   literal = store.match(/const STORE_PRODUCTS = (\[[\s\S]*?\n    \]);/);
-if (!literal) throw Error("Store product metadata changed");
-const products = vm
+if (!fixture && !literal) throw Error("Store product metadata changed");
+const products = fixture ? [] : vm
   .runInNewContext("(" + literal[1] + ")")
   .filter(
     (item) =>
@@ -199,6 +222,16 @@ for (const relative of paths) {
   if (isPublicExcerpt(relative)) await writeFile(target, projectPublicExcerpt(relative, await read(relative)));
   else await copyFile(path.join(repo, relative), target);
 }
+if (fixture) {
+  await copyFile(path.join(app, "tests/wp002-fixture-network.js"), path.join(out, "wp002-fixture-network.js"));
+  await writeFile(path.join(out, "data/book-discovery.json"), "[]");
+  await writeFile(path.join(out, "data/public-bookshops.json"), JSON.stringify({shops:[],count:0}));
+  await writeFile(path.join(out, "assets/fixture-cover.svg"), '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="180"><rect width="120" height="180" fill="white" stroke="black"/><text x="10" y="50">Fixture</text></svg>');
+  await writeFile(path.join(out, "WP002-SYNTHETIC-ONLY"), "Never package or release this directory.\n");
+  const originalSources = await Promise.all(["apps/sgeul/src/client.js", "apps/sgeul/src/shop.js", "apps/sgeul/src/external-links.js", "js/BP-reading.js"].map(read));
+  for (const name of ["app.js", "reader.js"])
+    assertSyntheticBundle(await readFile(path.join(out, name), "utf8"), originalSources);
+}
 const reader = await readFile(path.join(out, "reader.js"), "utf8");
 if (
   reader.includes("bp-reading-create-checkout") ||
@@ -212,8 +245,11 @@ await writeFile(
     version,
     bundledReader: true,
     physicalShop: true,
+    ...(fixture ? { syntheticOnly: true } : {}),
   }),
 );
 console.log(
   "Built Sgeul: bundled protected reader, encrypted offline storage, physical-only bookshop.",
 );
+
+if (fixture) console.log("WP002_FIXTURE_DIR=" + out);
