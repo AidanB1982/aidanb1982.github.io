@@ -1,0 +1,7 @@
+# Sgeul's build-time integration anchors require stable text line endings.
+# Scope the policy to Android source and shared inputs; leave unrelated website files alone.
+apps/sgeul/** text=auto eol=lf
+apps/sgeul/**/*.bat text eol=crlf
+js/BP-reading*.js text eol=lf
+js/store.js text eol=lf
+pages/bp-reading.html text eol=lf

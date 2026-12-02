@@ -5,6 +5,8 @@ export function replaceExactly(source, from, to, expected = 1) {
   return source.replaceAll(from, to);
 }
 export function integrateReader(source) {
+  // Normalise checkout line endings before applying the exact, fail-closed anchors.
+  source = source.replace(/\r\n/g, '\n');
   const replace = (a,b,n) => { source = replaceExactly(source,a,b,n); };
   replace("const libraryAtmosphere = startAtmosphere($('library'));", "const libraryAtmosphere = window.sgeulDisplay.atmosphere(startAtmosphere, $('library'));");
   replace('$("reader").dataset.theme = state.theme;', '$("reader").dataset.theme = window.sgeulDisplay.effectiveTheme(state.theme);');
