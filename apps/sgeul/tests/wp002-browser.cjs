@@ -56,6 +56,11 @@ let stage='fixture build';
         const file=path.resolve(dir,'.'+relative);
         if(!file.startsWith(dir+path.sep)) {denied++;return route.abort();}
         if(relative==='/favicon.ico') return route.fulfill({status:204});
+        if(relative==='/data/public-bookshops.json')return route.fulfill({contentType:'application/json',body:JSON.stringify({shops:[
+          {name:'Fixture Bookshop A',town:'Fixture Town',address:'1 Synthetic Road',lat:55.846,lng:-4.424,website:'https://fixture-shop.invalid'},
+          {name:'Fixture Bookshop B',town:'Fixture Town',address:'2 Synthetic Road',lat:55.846,lng:-4.424},
+          {name:'Fixture Bookshop C',town:'Other Fixture Town',address:'3 Synthetic Road',lat:55.953,lng:-3.188}
+        ]})});
         if(!fs.existsSync(file)||!fs.statSync(file).isFile()) return route.fulfill({status:404,body:'Fixture asset unavailable'});
         return route.fulfill({path:file,contentType:mime[path.extname(file)]||'application/octet-stream',headers:{'Content-Security-Policy':csp,'Cache-Control':'no-store'}});
       }
@@ -110,6 +115,38 @@ let stage='fixture build';
     await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForFunction(()=>!document.getElementById('arc-entry').hidden);
     assert.equal(await page.locator('[data-reading-atmosphere]').count(),0);
     assert.equal(await page.locator('.auth-loading__mark img').evaluate(el=>getComputedStyle(el).animationName),'none');
+    stage='Indies offline map and premium shell';
+    if(process.env.SGEUL_UI_PREVIEW_DIR){
+      fs.mkdirSync(process.env.SGEUL_UI_PREVIEW_DIR,{recursive:true});
+      await select('.masthead').selectOption('standard');
+      await page.screenshot({path:path.join(process.env.SGEUL_UI_PREVIEW_DIR,'home-standard.png'),fullPage:true,animations:'disabled'});
+    }
+    await page.getByRole('button',{name:'Indies',exact:true}).click();
+    await page.locator('#indies-count').filter({hasText:'1–3 of 3 listings'}).waitFor();
+    await page.locator('#indies-map-panel summary').click();
+    await page.locator('#indies-map .indies-land').first().waitFor({state:'visible'});
+    await page.locator('#indies-map .indies-cluster').first().waitFor({state:'visible'});
+    await page.locator('#indies-search').fill('Fixture Town');
+    await page.getByRole('button',{name:'Find bookshops'}).click();
+    await page.getByText('1–2 of 2 listings',{exact:true}).waitFor();
+    const cluster=page.locator('#indies-map .indies-cluster');
+    await cluster.waitFor({state:'visible'});
+    // Coincident shops stay separately discoverable at maximum zoom.
+    await cluster.click();await cluster.click();await cluster.click();
+    await page.locator('#indies-map .leaflet-popup-content').getByText('Fixture Bookshop A',{exact:true}).waitFor();
+    await page.locator('#indies-map .leaflet-popup-content').getByText('Fixture Bookshop B',{exact:true}).waitFor();
+    await page.locator('#indies-reset').click();
+    await page.getByText('1–3 of 3 listings',{exact:true}).waitFor();
+    if(process.env.SGEUL_UI_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SGEUL_UI_PREVIEW_DIR,'indies-standard.png'),fullPage:true,animations:'disabled'});
+    await select('.masthead').selectOption('eink');
+    assert.equal(await mode(),'eink');
+    assert.equal(await page.locator('#indies-map').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
+    if(process.env.SGEUL_UI_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SGEUL_UI_PREVIEW_DIR,'indies-eink.png'),fullPage:true,animations:'disabled'});
+    await page.getByRole('button',{name:'Home',exact:true}).click();
+    await page.getByRole('button',{name:'Indies',exact:true}).click();
+    await page.locator('#indies-map .indies-land').first().waitFor({state:'visible'});
+    await page.getByRole('button',{name:'Home',exact:true}).click();
+    console.log('PASS Indies offline basemap, search, coincident shops, mode and reopening');
     if(wp003)await wp003.seedInvalid(page,stateKey);
     stage='library and purchase eligibility';
     await page.locator('a[href="/pages/bp-reading.html"]').click(); await waitForReaderLibrary(); await openShelves();
@@ -119,7 +156,15 @@ let stage='fixture build';
     await page.waitForFunction(()=>!document.getElementById('reader-menu-toggle').hidden,{},{timeout:30000});
     await page.evaluate(()=>{window.wp002Snapshots=0;const observer=new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1&&(node.matches?.('.turn-page-snapshot')||node.querySelector?.('.turn-page-snapshot')))window.wp002Snapshots++;});observer.observe(document.getElementById('page-turn-sheet'),{childList:true,subtree:true});});
     stage='EPUB navigation and snapshot suppression';
-    const initial=(await snapshot()).position; assert.match(initial,/^epubcfi\(/);
+    // Display completion can precede the renderer's asynchronous relocation event.
+    // Require a genuinely persisted complete CFI and idle layout before navigation.
+    await page.waitForFunction(key => {
+      const value=JSON.parse(localStorage.getItem(key)||'{}').position;
+      const viewer=document.getElementById('epub-viewer');
+      return typeof value==='string' && /^epubcfi\(.+\)$/.test(value) &&
+        viewer && !viewer.hasAttribute('aria-busy') && viewer.querySelector('iframe');
+    },stateKey,{timeout:30000});
+    const initial=(await snapshot()).position; assert.match(initial,/^epubcfi\(.+\)$/);
     await page.locator('#page-arrow-right').click(); await page.waitForFunction(({key,initial})=>JSON.parse(localStorage.getItem(key)).position!==initial,{key:stateKey,initial});
     const next=(await snapshot()).position; assert.notEqual(next,initial);
     await page.locator('#page-arrow-left').click(); await page.waitForFunction(({key,next})=>JSON.parse(localStorage.getItem(key)).position!==next,{key:stateKey,next});

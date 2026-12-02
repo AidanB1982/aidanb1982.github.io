@@ -43,6 +43,7 @@ jobs:
         env:
           SGEUL_WP002_SYNTHETIC: "1"
           SGEUL_WP003_SYNTHETIC: "1"
+          SGEUL_UI_PREVIEW_DIR: ${{ runner.temp }}/sgeul-ui-preview
         run: |
           set -euo pipefail
           test ! -e dist
@@ -52,3 +53,11 @@ jobs:
           grep -q '^PASS WP002 bundled synthetic browser:' "$log"
           grep -q '^PASS WP003 bundled typography:' "$log"
           test ! -e dist
+      - name: Retain synthetic UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sgeul-code10-synthetic-ui-preview
+          path: ${{ runner.temp }}/sgeul-ui-preview/*.png
+          if-no-files-found: ignore
+          retention-days: 7

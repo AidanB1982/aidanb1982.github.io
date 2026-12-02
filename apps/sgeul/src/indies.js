@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { indiesBasemap } from "./indies-basemap.js";
 import { Capacitor } from "@capacitor/core";
 import { Geolocation } from "@capacitor/geolocation";
 import "../../../js/bookshop-cluster-grid.js";
@@ -36,6 +37,7 @@ export function createIndies(root, openExternal) {
   const previous = select("previous");
   const next = select("next");
   let directory, loading, map, markers, locationStatus;
+  let fitRequested = true;
   let matches = [], filtered = [], page = 0, locationRequest = 0;
 
   function link(label, url) {
@@ -90,16 +92,27 @@ export function createIndies(root, openExternal) {
     markers.clearLayers();
     const clusters = window.BlackwoodBookshopGrid.groupShops(
       filtered, (lat, lng, zoom) => map.project([lat, lng], zoom), map.getZoom(),
+      { revealZoom: 19 },
     );
     for (const cluster of clusters) {
       const coordinates = [cluster.lat, cluster.lng];
       if (cluster.count > 1) {
         const marker = L.marker(coordinates, {
           icon: L.divIcon({ className: "indies-cluster", html: String(cluster.count), iconSize: [34, 34] }),
-          title: cluster.count + " listings. Zoom in",
-          alt: cluster.count + " listings. Zoom in",
+          title: cluster.count + " bookshops",
+          alt: cluster.count + " bookshops",
         }).addTo(markers);
-        marker.on("click", () => map.setView(coordinates, Math.min(map.getZoom() + 2, 15)));
+        const list = document.createElement("ul");
+        list.className = "indies-results";
+        list.append(...cluster.shops.map(profile));
+        marker.bindPopup(list, { maxHeight: 260, maxWidth: 280 });
+        marker.on("click", () => {
+          if (map.getZoom() < map.getMaxZoom()) {
+            marker.closePopup();
+            map.setView(coordinates, Math.min(map.getZoom() + 3, map.getMaxZoom()), { animate: false });
+          }
+        });
+        marker.getElement()?.setAttribute("aria-label", cluster.count + " bookshops");
       } else {
         const shop = cluster.shops[0];
         const detail = document.createElement("div");
@@ -107,8 +120,11 @@ export function createIndies(root, openExternal) {
         list.className = "indies-results";
         list.append(profile(shop));
         detail.append(list);
-        L.marker(coordinates, { title: shop.name, alt: shop.name })
-          .bindPopup(detail).addTo(markers);
+        const marker = L.marker(coordinates, {
+          title: shop.name, alt: shop.name,
+          icon: L.divIcon({className: "indies-pin", html: "", iconSize: [18,18], iconAnchor: [9,9]}),
+        }).bindPopup(detail, { maxHeight: 260, maxWidth: 280 }).addTo(markers);
+        marker.getElement()?.setAttribute("aria-label", shop.name);
       }
     }
   }
@@ -116,7 +132,20 @@ export function createIndies(root, openExternal) {
   function showMap() {
     if (!mapPanel.open || root.hidden) return;
     if (!map) {
-      map = L.map(select("map"), { minZoom: 4, maxZoom: 18 });
+      map = L.map(select("map"), {
+        minZoom: 4, maxZoom: 18, zoomAnimation: false, fadeAnimation: false,
+        maxBounds: [[44,-15],[64,12]], maxBoundsViscosity: 0.8,
+      });
+      L.geoJSON(indiesBasemap, { interactive: false,
+        style: { className: "indies-land", color: "#83917e", weight: 1,
+          fillColor: "#dce0ce", fillOpacity: 1 },
+      }).addTo(map);
+      map.attributionControl.addAttribution("Natural Earth · overview");
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(() => {
+          if (mapPanel.open && !root.hidden) map.invalidateSize({ pan: false, debounceMoveend: true });
+        }).observe(map.getContainer());
+      }
       map.attributionControl.addAttribution(
         '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
       );
@@ -127,10 +156,19 @@ export function createIndies(root, openExternal) {
         void openExternal(attribution.href).catch(() => { status.textContent = "This link could not open. Please try again."; });
       });
       markers = L.layerGroup().addTo(map);
-      map.fitBounds(UK_BOUNDS);
+      map.fitBounds(UK_BOUNDS, { animate: false });
       map.on("zoomend", drawMap);
     }
     map.invalidateSize({ pan: false });
+    if (fitRequested) {
+      fitRequested = false;
+      if (!filtered.length || matches === directory && !websites.checked) {
+        map.fitBounds(UK_BOUNDS, { animate: false });
+      } else {
+        map.fitBounds(L.latLngBounds(filtered.map(shop => [shop.lat, shop.lng])),
+          { padding: [24, 24], maxZoom: 13, animate: false });
+      }
+    }
     drawMap();
   }
 
@@ -144,11 +182,12 @@ export function createIndies(root, openExternal) {
     next.disabled = start + PAGE_SIZE >= filtered.length;
   }
 
-  function applyFilter() {
+  function applyFilter(refit = true) {
     filtered = filterWebsites(matches, websites.checked);
     page = 0;
     renderPage();
-    drawMap();
+    if (refit) fitRequested = true;
+    showMap();
   }
 
   function cancelLocation() {
@@ -158,10 +197,10 @@ export function createIndies(root, openExternal) {
     locate.disabled = !directory;
   }
 
-  function showMatches(shops, message) {
+  function showMatches(shops, message, refit = true) {
     matches = shops;
     status.textContent = message;
-    applyFilter();
+    applyFilter(refit);
   }
 
   select("form").addEventListener("submit", event => {
@@ -177,14 +216,14 @@ export function createIndies(root, openExternal) {
     websites.checked = false;
     showMatches(directory, "Showing all listings.");
   });
-  websites.addEventListener("change", applyFilter);
+  websites.addEventListener("change", () => applyFilter());
   mapPanel.addEventListener("toggle", showMap);
   mapArea.addEventListener("click", () => {
     if (!directory || !map) return;
     cancelLocation();
     const bounds = map.getBounds();
     search.value = "";
-    showMatches(directory.filter(shop => bounds.contains([shop.lat, shop.lng])), "Listings in this map area.");
+    showMatches(directory.filter(shop => bounds.contains([shop.lat, shop.lng])), "Listings in this map area.", false);
   });
   locate.addEventListener("click", async () => {
     if (!directory) return;

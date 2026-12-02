@@ -9,3 +9,11 @@ Executed on candidate subset: 35/35 focused Node tests (32 recovered E-Ink tests
 Code 9 post-sync verification correction: dist bytes must equal all copied native assets; the only extra files allowed are empty cordova.js and cordova_plugins.js. Reject other extras, modifications, missing assets, symlinks or synthetic fixture marker. Verify entire signed AAB against the post-sync native directory using existing JDK verifier (certificate, all entries, identity, SDKs, no shared native libraries). No relaxed signing check.
 
 Draft internal-test release notes: New selectable E-Ink display mode, high-contrast white reading pages and instant page turns. Improved typography, margins and reading controls; reduced decorative redraws and cosmetic timers, with Standard mode retained. Existing protected reader, ARC, offline library, Indies and link fixes retained. Physical device verification required. No automatic Play upload.
+
+## Premium shell and offline Indies overview — 2 December 2026
+
+Android-only editorial styling, existing system fonts, and local SVG navigation icons. No new runtime dependencies, fonts or public website changes. E-Ink remains monochrome; active reading viewport is not restyled.
+
+Indies previously had no geographical layer. The offline overview uses Natural Earth 1:50m Admin 0 countries v5.1.2 (public domain; upstream blob 9d99f26dc470fcdbd08b062c813005acbdf73ccb). Selected nearby country polygons bundled locally; no tile server, API key, location disclosure or live network request added. Country-scale overview, not street-level cartography; existing external Directions remains the street-navigation path. Search results refit the viewport; map-area search retains the extent; resize/reopen refreshes size; coincident markers open a list at maximum zoom. Prior reported symptom not independently confirmed on a device.
+
+Browser failure at WP002 line 122: controls visible before a complete persisted CFI observed. Require a complete CFI and idle layout within 30 seconds rather than assume display completion equals relocation. No navigation or sync assertions removed. If the new gate times out, diagnose application relocation/persistence rather than increase timeout. Synthetic map interaction and screenshots added; actual new CI and physical results pending. No signing or merge authority.
