@@ -16,6 +16,7 @@
   <body>
     <main id="app">
       <header class="masthead">
+        <div class="brand-lockup">
         <img
           class="sgeul-mark"
           src="/assets/sgeul-icon.png"
@@ -23,9 +24,10 @@
           width="72"
           height="72"
         />
-        <p class="publisher">BLACKWOOD PUBLISHING</p>
+        <div class="brand-copy"><p class="publisher">BLACKWOOD PUBLISHING</p>
         <h1>Sgeul</h1>
-        <p class="tagline">Every Story Begins Somewhere</p>
+        <p class="tagline">Every Story Begins Somewhere</p></div>
+        </div>
       </header>
       <p id="connection" class="connection" role="status" hidden>
         Offline · saved copies remain on this device.
@@ -162,10 +164,10 @@
         </template>
         <p id="indies-status" role="status">Opening the bookshop directory…</p>
         <details id="indies-map-panel">
-          <summary>Explore the map</summary>
-          <p>Explore shop locations on an offline geographical overview. Search or use Near me to centre the map. Open Directions for street-level navigation.</p>
-          <div id="indies-map" role="region" aria-label="Bookshop locations"></div>
-          <button id="indies-map-area" type="button">Search this map area</button>
+          <summary>Explore the map <span class="indies-map-kicker">Offline overview</span></summary>
+          <p>Explore shop locations with offline regional and city labels. Select a pin for details or Directions for street-level navigation.</p>
+          <div id="indies-map" role="region" aria-label="Bookshop locations" tabindex="-1"></div>
+          <div class="indies-map-actions"><button id="indies-map-area" type="button">Search this map area</button><button id="indies-overview" class="indies-secondary" type="button">UK overview</button></div>
         </details>
         <h3 id="indies-count" tabindex="-1" aria-live="polite">Bookshop listings</h3>
         <ul id="indies-results" class="indies-results"></ul>

@@ -42,7 +42,10 @@ let user = null,
   epoch = 0;
 export { openExternal };
 function showView(next) {
+  const changed = view !== next;
   view = next;
+  $("app").dataset.view = user ? next : "sign-in";
+  if (changed) window.scrollTo({ top: 0, behavior: "instant" });
   for (const name of ["home", "shop", "indies", "authors", "account"])
     $(name).hidden = !user || name !== next;
   $("sign-in").hidden = Boolean(user);
