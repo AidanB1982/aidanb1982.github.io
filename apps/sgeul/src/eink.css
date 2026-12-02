@@ -1,0 +1,56 @@
+/* Bundled Android only. No filter on EPUB artwork or book covers. */
+html[data-sgeul-display="eink"] { color-scheme: light; background: #fff; color: #000; --bg: #fff; --panel: #fff; --text: #000; --muted: #000; --border: #000; --copper: #000; --page: #fff; --ink: #000; --navy: #fff; --cream: #000; --gold: #000; accent-color: #000; }
+html[data-sgeul-display="eink"] *,
+html[data-sgeul-display="eink"] *::before,
+html[data-sgeul-display="eink"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  box-shadow: none !important; text-shadow: none !important;
+}
+html[data-sgeul-display="eink"] :is(body, #app, .panel, .app-nav, .masthead,
+  .sgeul-reader-bar, .library, .book-card, .continue-reading, .access-card,
+  .reader, .reading-column, .reader-controls, .reader-bottom, .reading-scrubber,
+  #reader-panel, .selection-tools, .auth-loading, .reading-offer, .membership-summary,
+  .shop-book, .reader-menu-toggle, .reader-page-arrow, .quiet-progress,
+  .reader-loading, input, select, textarea, button) {
+  --page: #fff; --ink: #000; --panel: #fff; --muted: #000;
+  --auth-loading-background: #fff; --auth-loading-ink: #000;
+  --auth-loading-muted: #000; --auth-loading-accent: #000;
+  background: #fff !important; color: #000 !important;
+  border-color: #000 !important; opacity: 1 !important;
+}
+html[data-sgeul-display="eink"] :is(h1,h2,h3,h4,p,small,label,a,summary,output,
+  .eyebrow,.device-note,.reader-progress,.brand,.brand-subtitle,.progress-label,
+  .reader-book-title,.panel-intro,.auth-loading__detail,.auth-loading__title,
+  .auth-loading__kicker,.reader-status) { color: #000 !important; opacity: 1 !important; }
+html[data-sgeul-display="eink"] :is(button,select,input,textarea) { outline: 1px solid #000; outline-offset: -1px; }
+html[data-sgeul-display="eink"] :is([aria-pressed="true"],[aria-current="page"],[aria-current="location"],:checked) {
+  outline: 2px solid #000; outline-offset: -3px; font-weight: bold;
+}
+html[data-sgeul-display="eink"] :is(button,a,input,select,textarea,summary):focus-visible {
+  outline: 3px solid #000 !important; outline-offset: 3px;
+}
+html[data-sgeul-display="eink"] :is(button,input,select):disabled { outline: 1px dashed #000; outline-offset: -1px; color: #555 !important; }
+html[data-sgeul-display="eink"] #reader-panel::backdrop { background: #fff !important; backdrop-filter: none !important; }
+html[data-sgeul-display="eink"] :is(.reading-atmosphere,.auth-loading__orbit,.page-turn-overlay) { display: none !important; }
+html[data-sgeul-display="eink"] .auth-loading__progress { background: #000 !important; }
+html[data-sgeul-display="eink"] .auth-loading__mark img { opacity: 1 !important; transform: none !important; }
+.sgeul-display-selector { display: block; margin: .75rem 0; font: inherit; }
+.sgeul-display-selector select { font: inherit; min-height: 44px; margin-inline: .4rem; }
+.sgeul-display-selector [role="status"] { display: block; }
+html[data-sgeul-display="eink"] .auth-loading__progress::after { display: none !important; }
+
+html[data-sgeul-display="eink"] :is(.destination,.saved-book,.library-tools,.library-header,.reading-collection,.book-details,.chapter-link,.theme-sample,.type-preview,.connection,.section-heading,.muted,.action,.publisher,.tagline) { background: #fff !important; color: #000 !important; border-color: #000 !important; opacity: 1 !important; }
+html[data-sgeul-display="eink"] :is(.reader-page-arrow,.reader-menu-toggle,.reader-controls .control,.reader-bottom button) { opacity: 1 !important; }
+html[data-sgeul-display="eink"] :is(.theme-previews button,#reading-theme,#reader-motion):disabled { color: #555 !important; }
+
+html[data-sgeul-display="eink"] .reader[data-chrome="quiet"] .reader-page-arrow:not(:focus-visible) { opacity: 1 !important; pointer-events: auto; }
+html[data-sgeul-display="eink"] :is(.book-badge,.reading-collection-heading,.author-studio,.shop-book,.arc-reading-terms,.reader-watermark) { color: #000 !important; border-color: #000 !important; background: #fff !important; opacity: 1 !important; }
+html[data-sgeul-display="eink"] .progress-track, html[data-sgeul-display="eink"] progress { background: #fff !important; outline: 1px solid #000; }
+html[data-sgeul-display="eink"] .progress-fill, html[data-sgeul-display="eink"] progress::-webkit-progress-value { background: #000 !important; }
+html[data-sgeul-display="eink"] progress::-webkit-progress-bar { background: #fff !important; }
+
+/* Code 9 Indies compatibility: readable cards and map controls in E-Ink mode. */
+html[data-sgeul-display="eink"] :is(.indies-results li,.indies-shop-icon,#indies-map,#indies-map .indies-cluster,#indies-map .leaflet-popup-content-wrapper,#indies-map .leaflet-popup-tip) {
+  background:#fff !important; color:#000 !important; border-color:#000 !important;
+}
+html[data-sgeul-display="eink"] #indies-map .indies-cluster { border:1px solid #000; }

@@ -548,3 +548,33 @@ html {
 #indies-map .leaflet-popup-content .indies-card-heading p {
   color: #304c60;
 }
+
+/* Android-only WP003 reading-area geometry. Keep safe areas and vertical chrome. */
+.sgeul-reader-page .reading-surface {
+  padding-left: max(env(safe-area-inset-left), min(var(--sgeul-page-margin, 24px), 20vw));
+  padding-right: max(env(safe-area-inset-right), min(var(--sgeul-page-margin, 24px), 20vw));
+}
+.sgeul-reader-page .reading-column { transition: none; }
+.sgeul-reader-page #reader-margin,
+.sgeul-reader-page #reader-typography-reset { min-height: 48px; }
+.sgeul-reader-page :is(#reader-margin,#reader-typography-reset):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* WP006: preserve the reading viewport, improve reachable chrome and dialog controls. */
+.sgeul-reader-page :is(.reader-page-arrow,.reader-menu-toggle,#reader-panel button,#reader-panel select,.reader-controls button,.reader-bottom button) { min-height:48px; }
+.sgeul-reader-page .reader-page-arrow { min-width:48px; }
+.sgeul-reader-page .reading-surface {
+  padding-left: max(calc(max(4px, env(safe-area-inset-left)) + 48px), min(var(--sgeul-page-margin, 52px), 20vw));
+  padding-right: max(calc(max(4px, env(safe-area-inset-right)) + 48px), min(var(--sgeul-page-margin, 52px), 20vw));
+}
+.sgeul-reader-page #reader-panel { overflow:auto; max-inline-size:calc(100% - 24px); overflow-wrap:anywhere; }
+.sgeul-reader-page #reader-panel :is(button,select,input,textarea) { max-inline-size:100%; }
+.sgeul-reader-page #reader-panel .setting select { min-width:0; }
+.sgeul-reader-page #reader-panel :is(button,select,input,textarea):focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+.sgeul-reader-page #reader-panel [aria-pressed="true"] { font-weight:bold; text-decoration:underline; text-underline-offset:3px; }
+.sgeul-reader-page .reader-controls { max-height:55dvh; overflow-y:auto; overscroll-behavior:contain; }
+@media(max-width:360px) {
+  .sgeul-reader-page #reader-panel { padding:16px; }
+  .sgeul-reader-page #reader-panel .setting { display:grid; gap:6px; }
+  .sgeul-reader-page #reader-panel .setting select { width:100%; max-width:100%; }
+  .sgeul-reader-page #reader-panel .theme-previews { gap:4px; }
+}

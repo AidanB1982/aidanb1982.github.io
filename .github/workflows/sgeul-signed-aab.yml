@@ -7,8 +7,8 @@ on:
         description: "Exact reviewed Git commit (40 lowercase hexadecimal characters)"
         required: true
         type: string
-      code_9_unused:
-        description: "I confirmed version code 9 has never been uploaded and authorise this signed build"
+      code_10_unused:
+        description: "I confirmed version code 10 has never been uploaded and authorise this signed build"
         required: true
         type: boolean
         default: false
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   signed-aab:
-    if: github.repository == 'AidanB1982/aidanb1982.github.io' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release/sgeul-0.2.3-code9') && inputs.code_9_unused == true
+    if: github.repository == 'AidanB1982/aidanb1982.github.io' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release/sgeul-0.2.4-code10') && inputs.code_10_unused == true
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment: sgeul-release
@@ -59,7 +59,7 @@ jobs:
           echo "$(dirname "$manager")" >> "$GITHUB_PATH"
       - name: Install required Android SDK components
         run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
-      - name: Validate 0.2.3 source and regression tests
+      - name: Validate 0.2.4 source and regression tests
         working-directory: apps/sgeul
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -99,7 +99,7 @@ jobs:
             exit 1
           fi
           echo "Public upload-certificate fingerprint verified."
-      - name: Build signed 0.2.3/code9 Play AAB
+      - name: Build signed 0.2.4/code10 Play AAB
         working-directory: apps/sgeul
         env:
           SGEUL_UPLOAD_KEYSTORE: ${{ runner.temp }}/sgeul-upload.p12
@@ -113,13 +113,14 @@ jobs:
           bundle="android/app/build/outputs/bundle/release/app-release.aab"
           test -s "$bundle"
           jarsigner -verify "$bundle" >/dev/null
-          java scripts/VerifyReleaseBundle.java "$bundle" 0.2.3 9 dist | tee release-identity.json
+          node scripts/verify-synced-assets.mjs
+          java scripts/VerifyReleaseBundle.java "$bundle" 0.2.4 10 android/app/src/main/assets/public | tee release-identity.json
           git rev-parse HEAD > release-commit.txt
           echo "All signed entries, upload certificate, compiled manifest and exact packaged web assets verified."
       - name: Save signed AAB for owner review (no Play upload)
         uses: actions/upload-artifact@v4
         with:
-          name: Sgeul-0.2.3-code9-owner-signed-AAB
+          name: Sgeul-0.2.4-code10-owner-signed-AAB
           path: |
             apps/sgeul/android/app/build/outputs/bundle/release/app-release.aab
             apps/sgeul/release-identity.json
