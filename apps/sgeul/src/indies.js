@@ -10,6 +10,9 @@ import {
 const PAGE_SIZE = 12;
 const METRES_PER_MILE = 1609.344;
 const UK_BOUNDS = [[49, -9], [61.5, 2.5]];
+// Approximate offline reference labels, not navigation coordinates.
+const REGIONS = [["Scotland",57.1,-4.4],["England",52.6,-1.6],["Wales",52.4,-3.8],["Northern Ireland",54.65,-6.7],["Ireland",53.35,-8.0]];
+const CITIES = [["Glasgow",55.864,-4.252],["Edinburgh",55.953,-3.188],["Aberdeen",57.149,-2.094],["Inverness",57.478,-4.224],["Belfast",54.597,-5.930],["Newcastle",54.978,-1.617],["Manchester",53.480,-2.242],["Leeds",53.800,-1.549],["Liverpool",53.408,-2.991],["Birmingham",52.486,-1.890],["Cardiff",51.481,-3.179],["Bristol",51.454,-2.588],["London",51.507,-0.128],["Norwich",52.630,1.297],["Exeter",50.718,-3.533],["Plymouth",50.376,-4.143],["Dundee",56.462,-2.970],["Dublin",53.349,-6.260]];
 
 async function foregroundLocation() {
   if (Capacitor.isNativePlatform()) {
@@ -36,7 +39,8 @@ export function createIndies(root, openExternal) {
   const locate = select("locate");
   const previous = select("previous");
   const next = select("next");
-  let directory, loading, map, markers, locationStatus;
+  let directory, loading, map, markers, labels, locationStatus;
+  const shopMarkers = new Map();
   let fitRequested = true;
   let matches = [], filtered = [], page = 0, locationRequest = 0;
 
@@ -55,7 +59,7 @@ export function createIndies(root, openExternal) {
     return anchor;
   }
 
-  function profile(shop) {
+  function profile(shop, inMap = false) {
     const card = document.createElement("li");
     const heading = document.createElement("div");
     heading.className = "indies-card-heading";
@@ -83,6 +87,15 @@ export function createIndies(root, openExternal) {
     const website = safeWebsite(shop.website);
     if (website) actions.append(link("Website", website));
     actions.append(link("Directions", directionsUrl(shop)));
+    if (!inMap) {
+      const reveal = document.createElement("button");
+      reveal.type = "button";
+      reveal.className = "indies-map-link";
+      reveal.textContent = "Show on map";
+      reveal.setAttribute("aria-label", "Show " + shop.name + " on map");
+      reveal.addEventListener("click", () => revealShop(shop));
+      actions.append(reveal);
+    }
     card.append(actions);
     return card;
   }
@@ -90,6 +103,7 @@ export function createIndies(root, openExternal) {
   function drawMap() {
     if (!map || !mapPanel.open || root.hidden) return;
     markers.clearLayers();
+    shopMarkers.clear();
     const clusters = window.BlackwoodBookshopGrid.groupShops(
       filtered, (lat, lng, zoom) => map.project([lat, lng], zoom), map.getZoom(),
       { revealZoom: 19 },
@@ -102,10 +116,13 @@ export function createIndies(root, openExternal) {
           title: cluster.count + " bookshops",
           alt: cluster.count + " bookshops",
         }).addTo(markers);
-        const list = document.createElement("ul");
-        list.className = "indies-results";
-        list.append(...cluster.shops.map(profile));
-        marker.bindPopup(list, { maxHeight: 260, maxWidth: 280 });
+        marker.bindPopup(() => {
+          const list = document.createElement("ul");
+          list.className = "indies-results";
+          list.append(...cluster.shops.map(shop => profile(shop, true)));
+          return list;
+        }, { maxHeight: 260, maxWidth: 280 });
+        for (const shop of cluster.shops) shopMarkers.set(shop, marker);
         marker.on("click", () => {
           if (map.getZoom() < map.getMaxZoom()) {
             marker.closePopup();
@@ -118,17 +135,47 @@ export function createIndies(root, openExternal) {
         const detail = document.createElement("div");
         const list = document.createElement("ul");
         list.className = "indies-results";
-        list.append(profile(shop));
+        list.append(profile(shop, true));
         detail.append(list);
         const marker = L.marker(coordinates, {
           title: shop.name, alt: shop.name,
           icon: L.divIcon({className: "indies-pin", html: "", iconSize: [18,18], iconAnchor: [9,9]}),
         }).bindPopup(detail, { maxHeight: 260, maxWidth: 280 }).addTo(markers);
+        shopMarkers.set(shop, marker);
         marker.getElement()?.setAttribute("aria-label", shop.name);
       }
     }
   }
 
+  function drawLabels() {
+    labels.clearLayers();
+    const zoom = map.getZoom();
+    const entries = zoom <= 6 ? REGIONS : zoom <= 11 ? CITIES : [];
+    const occupied = [];
+    for (const [name, lat, lng] of entries) {
+      const p = map.project([lat,lng],zoom);
+      if (occupied.some(q => Math.abs(p.x-q.x)<90 && Math.abs(p.y-q.y)<22)) continue;
+      occupied.push(p);
+      const text = document.createElement("span");
+      text.textContent = name;
+      L.marker([lat, lng], {
+        pane: "indiesLabels", interactive: false, keyboard: false,
+        icon: L.divIcon({className: "indies-reference-label", html: text, iconSize: [100,18], iconAnchor: [50,9]}),
+      }).addTo(labels);
+    }
+  }
+  function revealShop(shop) {
+    mapPanel.open = true;
+    showMap();
+    if (!map) return;
+    fitRequested = false;
+    map.setView([shop.lat, shop.lng], map.getMaxZoom(), { animate: false });
+    drawMap();
+    shopMarkers.get(shop)?.openPopup();
+    const container = map.getContainer();
+    container.focus({ preventScroll: true });
+    container.scrollIntoView({ block: "center", behavior: "instant" });
+  }
   function showMap() {
     if (!mapPanel.open || root.hidden) return;
     if (!map) {
@@ -155,9 +202,13 @@ export function createIndies(root, openExternal) {
         event.preventDefault();
         void openExternal(attribution.href).catch(() => { status.textContent = "This link could not open. Please try again."; });
       });
+      const labelPane = map.createPane("indiesLabels");
+      labelPane.style.zIndex = "425";
+      labelPane.style.pointerEvents = "none";
+      labels = L.layerGroup().addTo(map);
       markers = L.layerGroup().addTo(map);
       map.fitBounds(UK_BOUNDS, { animate: false });
-      map.on("zoomend", drawMap);
+      map.on("zoomend", () => { drawLabels(); drawMap(); });
     }
     map.invalidateSize({ pan: false });
     if (fitRequested) {
@@ -169,12 +220,13 @@ export function createIndies(root, openExternal) {
           { padding: [24, 24], maxZoom: 13, animate: false });
       }
     }
+    drawLabels();
     drawMap();
   }
 
   function renderPage() {
     const start = page * PAGE_SIZE;
-    results.replaceChildren(...filtered.slice(start, start + PAGE_SIZE).map(profile));
+    results.replaceChildren(...filtered.slice(start, start + PAGE_SIZE).map(shop => profile(shop)));
     select("count").textContent = filtered.length
       ? (start + 1) + "–" + Math.min(start + PAGE_SIZE, filtered.length) + " of " + filtered.length + " listings"
       : "No matching bookshops.";
@@ -217,7 +269,19 @@ export function createIndies(root, openExternal) {
     showMatches(directory, "Showing all listings.");
   });
   websites.addEventListener("change", () => applyFilter());
-  mapPanel.addEventListener("toggle", showMap);
+  mapPanel.addEventListener("toggle", () => {
+    if (mapPanel.open && map && !fitRequested && !root.hidden) {
+      map.invalidateSize({ pan: false });
+      return;
+    }
+    showMap();
+  });
+  select("overview").addEventListener("click", () => {
+    if (!map) return;
+    fitRequested = false;
+    map.closePopup();
+    map.fitBounds(UK_BOUNDS, { animate: false });
+  });
   mapArea.addEventListener("click", () => {
     if (!directory || !map) return;
     cancelLocation();
