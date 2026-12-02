@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir, rm, copyFile, cp } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { isPublicExcerpt, projectPublicExcerpt } from "./public-excerpt.mjs";
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
   repo = path.resolve(app, "../.."),
   out = path.join(app, "dist");
@@ -102,6 +103,7 @@ await build({
   entryPoints: {
     app: path.join(app, "src/app.js"),
     reader: path.join(app, "src/reader-entry.js"),
+    "public-excerpt": path.join(app, "src/public-excerpt-entry.js"),
   },
   outdir: out,
   bundle: true,
@@ -115,6 +117,7 @@ if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error("Invalid Sgeul release version
 const appHtml = await readFile(path.join(app, "src/index.html"), "utf8");
 await writeFile(path.join(out, "index.html"), required(appHtml, "{{SGEUL_VERSION}}", version));
 await copyFile(path.join(app, "src/sgeul.css"), path.join(out, "sgeul.css"));
+await copyFile(path.join(app, "src/public-excerpt.css"), path.join(out, "public-excerpt.css"));
 await mkdir(path.join(out, "assets"), { recursive: true });
 await copyFile(
   path.join(repo, "assets/Sgeul Icon Square.png"),
@@ -193,7 +196,8 @@ for (const value of (metadata + css + JSON.stringify(products)).matchAll(
 for (const relative of paths) {
   const target = path.join(out, relative);
   await mkdir(path.dirname(target), { recursive: true });
-  await copyFile(path.join(repo, relative), target);
+  if (isPublicExcerpt(relative)) await writeFile(target, projectPublicExcerpt(relative, await read(relative)));
+  else await copyFile(path.join(repo, relative), target);
 }
 const reader = await readFile(path.join(out, "reader.js"), "utf8");
 if (

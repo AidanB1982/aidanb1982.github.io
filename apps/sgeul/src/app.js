@@ -11,6 +11,7 @@ import { isOnline, initialiseConnectivity } from "./connectivity.js";
 import { createAuthorInduction } from "./author-induction.js";
 import { createIndies } from "./indies.js";
 import { safeWebsite } from "../../../js/bookshop-directory.mjs";
+import { openExternal } from "./external-browser.js";
 const $ = (id) => document.getElementById(id),
   offline = new OfflineLibrary();
 const loginLoading = createLoginLoading($("auth-loading"), [
@@ -39,22 +40,7 @@ let user = null,
   view = "home",
   busy = false,
   epoch = 0;
-export async function openExternal(value) {
-  const url = new URL(value);
-  if (
-    url.protocol !== "https:" ||
-    ![
-      "blackwoodpublishing.co.uk",
-      "vmbd0z-c6.myshopify.com",
-      "www.facebook.com",
-      "www.instagram.com",
-      "www.tiktok.com",
-    ].includes(url.hostname)
-  )
-    throw Error("This link is unavailable.");
-  if (Capacitor.isNativePlatform()) await Browser.open({ url: url.href });
-  else window.open(url.href, "_blank", "noopener,noreferrer");
-}
+export { openExternal };
 function showView(next) {
   view = next;
   for (const name of ["home", "shop", "indies", "authors", "account"])

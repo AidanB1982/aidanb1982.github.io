@@ -1,0 +1,7 @@
+/* Local standalone rendering for the already-public manuscript source pages. */
+.recovered-file-page { padding: 1.25rem; }
+.recovered-file-page .recovered-file-wrap,
+.recovered-file-page .about-hero-content { max-width: 44rem; margin: 0 auto; }
+.recovered-file-page .reader-page { padding: 1rem 0; line-height: 1.7; overflow-wrap: anywhere; }
+.recovered-file-page .reader-page a { text-decoration: underline; }
+.recovered-file-page .fade-in { opacity: 1; transform: none; }

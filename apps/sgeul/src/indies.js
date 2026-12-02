@@ -120,6 +120,12 @@ export function createIndies(root, openExternal) {
       map.attributionControl.addAttribution(
         '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
       );
+      map.getContainer().addEventListener("click", event => {
+        const attribution = event.target.closest?.('a[href="https://www.openstreetmap.org/copyright"]');
+        if (!attribution) return;
+        event.preventDefault();
+        void openExternal(attribution.href).catch(() => { status.textContent = "This link could not open. Please try again."; });
+      });
       markers = L.layerGroup().addTo(map);
       map.fitBounds(UK_BOUNDS);
       map.on("zoomend", drawMap);

@@ -7,10 +7,10 @@ test("candidate release metadata, Account label and closed induction gate", asyn
   const lock = JSON.parse(await file("package-lock.json"));
   const gradle = await file("android/app/build.gradle");
   const induction = await file("src/author-induction.js");
-  assert.equal(pkg.version, "0.2.2");
+  assert.equal(pkg.version, "0.2.3");
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[""].version, pkg.version);
-  assert.match(gradle, /versionCode\s+8\b/);
+  assert.match(gradle, /versionCode\s+9\b/);
   assert.equal(gradle.match(/versionName\s+"([^"]+)"/)?.[1], pkg.version);
   const html = await file("dist/index.html");
   assert.equal(html.match(/id="account-version">([^<]+)/)?.[1], pkg.version);

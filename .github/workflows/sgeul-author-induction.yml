@@ -40,7 +40,7 @@ jobs:
       - name: Build the existing native Sgeul bundle
         working-directory: apps/sgeul
         run: |
-          npm ci
+          npm ci --ignore-scripts --no-audit --no-fund
           npm run build
           npm test
       - name: Install pinned isolated PostgreSQL test engine
@@ -80,7 +80,7 @@ jobs:
       - name: Build local Android debug APK only
         working-directory: apps/sgeul
         run: |
-          npm ci
+          npm ci --ignore-scripts --no-audit --no-fund
           npm run android:debug
       - uses: actions/upload-artifact@v4
         with:
