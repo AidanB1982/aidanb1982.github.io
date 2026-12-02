@@ -28,3 +28,10 @@ test('synthetic build and browser gates remain explicit',()=>{
  assert.match(build,/fixture && process\.env\.SGEUL_WP002_SYNTHETIC !== "1"/);assert.match(build,/fixture \? await mkdtemp/);assert.match(build,/assertSyntheticBundle\(await readFile/);
  assert.match(browser,/serviceWorkers:'block'/);assert.match(browser,/routeWebSocket\('\*\*\/\*',ws=>ws\.close\(\)\)/);assert.match(browser,/assert\.deepEqual\(errors,\[\]\)/);assert.match(browser,/assert\.equal\(denied,0/);
 });
+
+test('complete reader integration is invariant to Windows CRLF checkouts and still rejects changed anchors',()=>{
+ const raw=read('../../../js/BP-reading.js').replace(/\r\n/g,'\n');
+ const transform=s=>integrateAccessibility(integrateLifecycle(integrateRefresh(integrateTypography(integrateReader(s)))));
+ assert.equal(transform(raw.replace(/\n/g,'\r\n')),transform(raw));
+ assert.throws(()=>transform(raw.replace('clearTimeout(chromeTimer);\n  chromeTimer = setTimeout','clearTimeout(chromeTimer);\n  chromeTimer=setTimeout').replace(/\n/g,'\r\n')),/anchor mismatch/);
+});

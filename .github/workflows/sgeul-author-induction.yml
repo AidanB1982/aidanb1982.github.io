@@ -6,7 +6,11 @@ on:
       - "apps/sgeul/src/**"
       - "apps/sgeul/tests/**"
       - "apps/sgeul/README.md"
-      - "apps/sgeul/scripts/build.mjs"
+      - "apps/sgeul/scripts/**"
+      - "js/BP-reading*.js"
+      - "js/store.js"
+      - "pages/bp-reading.html"
+      - ".gitattributes"
       - "apps/sgeul/package.json"
       - "apps/sgeul/package-lock.json"
       - "js/sgeul-author-induction-admin.js"
@@ -90,3 +94,33 @@ jobs:
           path: apps/sgeul/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
+
+  windows-bundle:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/sgeul/package-lock.json
+      - name: Verify the real Windows checkout and unsigned web bundle
+        working-directory: apps/sgeul
+        shell: pwsh
+        run: |
+          git config core.autocrlf true
+          git checkout-index --all --force
+          if ($LASTEXITCODE -ne 0) { throw 'Checkout failed' }
+          node -e "if(require('fs').readFileSync('../../js/BP-reading.js','utf8').includes(String.fromCharCode(13,10)))process.exit(1)"
+          if ($LASTEXITCODE -ne 0) { throw 'Shared reader line endings are not LF' }
+          npm.cmd ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed' }
+          npm.cmd run android:sync
+          if ($LASTEXITCODE -ne 0) { throw 'Windows bundle or native sync failed' }
+          node scripts/verify-synced-assets.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Windows synced asset verification failed' }
+          npm.cmd test
+          if ($LASTEXITCODE -ne 0) { throw 'Windows regression tests failed' }

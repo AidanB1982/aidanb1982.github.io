@@ -20,3 +20,8 @@ Browser failure at WP002 line 122: controls visible before a complete persisted 
 
 ### Follow-up mobile polish
 Compact brand lockup, mobile layout, labelled offline map, UK overview reset, direct shop-to-map interaction and lazily created cluster popups. Region/city labels are approximate orientation references; no street cartography, location transmission, new dependencies or production changes. Additional browser checks cover label visibility, direct shop reveal and narrow viewport overflow. Physical and visual acceptance still required.
+
+### Windows release-build compatibility
+The owner build of merged code 10 stopped before signing at a multiline WP002 integration anchor. The failure is consistent with CRLF checkout conversion. Preserve LF for Android source and exact shared inputs, normalise CRLF at the reader transformation boundary and text inputs, retain all strict anchor counts, and verify full transformed output equivalence plus rejection of modified anchors. Add a Windows unsigned bundle and regression job with core.autocrlf=true. No runtime feature, release identity, signing key or production service changes. Actual CI/owner retry evidence pending.
+
+First Windows CI run (46964706537, job 143762257543) built the application and passed the CRLF transform regression; 68/69 tests passed. The one failure was the exact public excerpt projection comparison, caused by normalising all text reads rather than only exact multiline integration inputs. Restore raw reads for public excerpt projection and other shared source, retain reader/store normalization, and extend Windows CI to execute native sync and synced-asset verification. No relaxation of manuscript, source boundary, signing or asset assertions. Fresh verification pending.

@@ -26,6 +26,8 @@ const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
   out = fixture ? await mkdtemp(path.join(tmpdir(), "sgeul-wp002-fixture-")) : path.join(app, "dist");
 if (!fixture) await rm(out, { recursive: true, force: true });
 await mkdir(path.join(out, "pages"), { recursive: true });
+const readText = async (file) => (await readFile(file, "utf8")).replace(/\r\n/g, "\n");
+// Preserve exact source text for public excerpt projection and raw asset checks.
 const read = (relative) => readFile(path.join(repo, relative), "utf8");
 function required(source, from, to) {
   if (!source.includes(from))
@@ -102,7 +104,7 @@ const plugin = {
     });
     b.onLoad({ filter: /[\\/]js[\\/]BP-reading\.js$/ }, async (args) => ({
       contents: useNativeConnectivity(
-        prepareSource(integrateAccessibility(integrateLifecycle(integrateRefresh(integrateTypography(integrateReader(nativeReader(await readFile(args.path, "utf8")))))))),
+        prepareSource(integrateAccessibility(integrateLifecycle(integrateRefresh(integrateTypography(integrateReader(nativeReader(await readText(args.path)))))))),
       ),
       resolveDir: path.dirname(args.path),
       loader: "js",
@@ -197,7 +199,7 @@ const files = [
 ];
 const metadata = fixture ? "[]" : await read("data/book-discovery.json"),
   css = await read("css/BP-Reading.css"),
-  store = fixture ? "" : await read("js/store.js"),
+  store = fixture ? "" : await readText(path.join(repo, "js/store.js")),
   literal = store.match(/const STORE_PRODUCTS = (\[[\s\S]*?\n    \]);/);
 if (!fixture && !literal) throw Error("Store product metadata changed");
 const products = fixture ? [] : vm
