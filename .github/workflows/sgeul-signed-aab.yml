@@ -2,6 +2,16 @@ name: Build Sgeul signed AAB (owner-approved manual run)
 
 on:
   workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: "Exact reviewed Git commit (40 lowercase hexadecimal characters)"
+        required: true
+        type: string
+      code_9_unused:
+        description: "I confirmed version code 9 has never been uploaded and authorise this signed build"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,12 +22,21 @@ concurrency:
 
 jobs:
   signed-aab:
-    if: github.ref == 'refs/heads/main' && github.repository == 'AidanB1982/aidanb1982.github.io'
+    if: github.repository == 'AidanB1982/aidanb1982.github.io' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release/sgeul-0.2.3-code9') && inputs.code_9_unused == true
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment: sgeul-release
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require exact reviewed source before any signing step
+        env:
+          REVIEWED_COMMIT: ${{ inputs.reviewed_commit }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$REVIEWED_COMMIT"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -40,10 +59,10 @@ jobs:
           echo "$(dirname "$manager")" >> "$GITHUB_PATH"
       - name: Install required Android SDK components
         run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
-      - name: Validate 0.2.1 source and regression tests
+      - name: Validate 0.2.3 source and regression tests
         working-directory: apps/sgeul
         run: |
-          npm ci
+          npm ci --ignore-scripts --no-audit --no-fund
           npm run build
           npm test
       - name: Restore owner's private upload key for this job only
@@ -80,7 +99,7 @@ jobs:
             exit 1
           fi
           echo "Public upload-certificate fingerprint verified."
-      - name: Build signed 0.2.1/code7 Play AAB
+      - name: Build signed 0.2.3/code9 Play AAB
         working-directory: apps/sgeul
         env:
           SGEUL_UPLOAD_KEYSTORE: ${{ runner.temp }}/sgeul-upload.p12
@@ -94,12 +113,17 @@ jobs:
           bundle="android/app/build/outputs/bundle/release/app-release.aab"
           test -s "$bundle"
           jarsigner -verify "$bundle" >/dev/null
-          echo "Release AAB exists and its JAR signature verifies."
+          java scripts/VerifyReleaseBundle.java "$bundle" 0.2.3 9 dist | tee release-identity.json
+          git rev-parse HEAD > release-commit.txt
+          echo "All signed entries, upload certificate, compiled manifest and exact packaged web assets verified."
       - name: Save signed AAB for owner review (no Play upload)
         uses: actions/upload-artifact@v4
         with:
-          name: Sgeul-0.2.1-code7-owner-signed-AAB
-          path: apps/sgeul/android/app/build/outputs/bundle/release/app-release.aab
+          name: Sgeul-0.2.3-code9-owner-signed-AAB
+          path: |
+            apps/sgeul/android/app/build/outputs/bundle/release/app-release.aab
+            apps/sgeul/release-identity.json
+            apps/sgeul/release-commit.txt
           if-no-files-found: error
           retention-days: 7
       - name: Remove temporary upload key

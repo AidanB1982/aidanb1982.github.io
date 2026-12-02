@@ -1,8 +1,9 @@
 import { build } from "esbuild";
-import { readFile, writeFile, mkdir, rm, copyFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, copyFile, cp } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { isPublicExcerpt, projectPublicExcerpt } from "./public-excerpt.mjs";
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
   repo = path.resolve(app, "../.."),
   out = path.join(app, "dist");
@@ -75,14 +76,14 @@ const plugin = {
     b.onResolve({ filter: /\.js\?v=/ }, (args) => ({
       path: path.resolve(args.resolveDir, args.path.split("?")[0]),
     }));
-    b.onLoad({ filter: /\/js\/BP-reading\.js$/ }, async (args) => ({
+    b.onLoad({ filter: /[\\/]js[\\/]BP-reading\.js$/ }, async (args) => ({
       contents: useNativeConnectivity(
         nativeReader(await readFile(args.path, "utf8")),
       ),
       resolveDir: path.dirname(args.path),
       loader: "js",
     }));
-    b.onLoad({ filter: /\/js\/BP-reading-offline\.js$/ }, async (args) => ({
+    b.onLoad({ filter: /[\\/]js[\\/]BP-reading-offline\.js$/ }, async (args) => ({
       contents:
         (await readFile(args.path, "utf8")).split(
           "export async function prepareOfflineShell()",
@@ -91,7 +92,7 @@ const plugin = {
       resolveDir: path.dirname(args.path),
       loader: "js",
     }));
-    b.onLoad({ filter: /\/js\/BP-reading[^/]*\.js$/ }, async (args) => ({
+    b.onLoad({ filter: /[\\/]js[\\/]BP-reading[^\\/]*\.js$/ }, async (args) => ({
       contents: useNativeConnectivity(await readFile(args.path, "utf8")),
       resolveDir: path.dirname(args.path),
       loader: "js",
@@ -102,6 +103,7 @@ await build({
   entryPoints: {
     app: path.join(app, "src/app.js"),
     reader: path.join(app, "src/reader-entry.js"),
+    "public-excerpt": path.join(app, "src/public-excerpt-entry.js"),
   },
   outdir: out,
   bundle: true,
@@ -110,8 +112,12 @@ await build({
   target: "es2022",
   plugins: [plugin],
 });
-await copyFile(path.join(app, "src/index.html"), path.join(out, "index.html"));
+const { version } = JSON.parse(await readFile(path.join(app, "package.json"), "utf8"));
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error("Invalid Sgeul release version");
+const appHtml = await readFile(path.join(app, "src/index.html"), "utf8");
+await writeFile(path.join(out, "index.html"), required(appHtml, "{{SGEUL_VERSION}}", version));
 await copyFile(path.join(app, "src/sgeul.css"), path.join(out, "sgeul.css"));
+await copyFile(path.join(app, "src/public-excerpt.css"), path.join(out, "public-excerpt.css"));
 await mkdir(path.join(out, "assets"), { recursive: true });
 await copyFile(
   path.join(repo, "assets/Sgeul Icon Square.png"),
@@ -150,7 +156,15 @@ await build({
   platform: "browser",
   target: "es2022",
 });
+const leaflet = path.join(app, "node_modules/leaflet");
+const leafletOut = path.join(out, "vendor/leaflet");
+await mkdir(leafletOut, { recursive: true });
+await copyFile(path.join(leaflet, "dist/leaflet.css"), path.join(leafletOut, "leaflet.css"));
+await cp(path.join(leaflet, "dist/images"), path.join(leafletOut, "images"), { recursive: true });
+await copyFile(path.join(leaflet, "LICENSE"), path.join(leafletOut, "LICENSE"));
+
 const files = [
+  "data/public-bookshops.json",
   "css/BP-Reading.css",
   "css/auth-loading.css",
   "css/BP-reading-atmosphere.css",
@@ -182,7 +196,8 @@ for (const value of (metadata + css + JSON.stringify(products)).matchAll(
 for (const relative of paths) {
   const target = path.join(out, relative);
   await mkdir(path.dirname(target), { recursive: true });
-  await copyFile(path.join(repo, relative), target);
+  if (isPublicExcerpt(relative)) await writeFile(target, projectPublicExcerpt(relative, await read(relative)));
+  else await copyFile(path.join(repo, relative), target);
 }
 const reader = await readFile(path.join(out, "reader.js"), "utf8");
 if (
@@ -194,8 +209,7 @@ await writeFile(
   path.join(out, "build-info.json"),
   JSON.stringify({
     app: "Sgeul",
-    version: JSON.parse(await readFile(path.join(app, "package.json"), "utf8"))
-      .version,
+    version,
     bundledReader: true,
     physicalShop: true,
   }),

@@ -9,14 +9,29 @@ import { OfflineLibrary } from "../../../js/BP-reading-offline.js";
 import { loadShop } from "./shop.js";
 import { isOnline, initialiseConnectivity } from "./connectivity.js";
 import { createAuthorInduction } from "./author-induction.js";
+import { createIndies } from "./indies.js";
+import { safeWebsite } from "../../../js/bookshop-directory.mjs";
+import { openExternal } from "./external-browser.js";
 const $ = (id) => document.getElementById(id),
   offline = new OfflineLibrary();
 const loginLoading = createLoginLoading($("auth-loading"), [
   $("app"),
   document.querySelector(".app-nav"),
 ]);
+const navigation = document.querySelector(".app-nav");
+if ("ResizeObserver" in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--app-nav-height", navigation.offsetHeight + "px");
+  }).observe(navigation);
+}
 const atmosphere = startAtmosphere($("home"));
 const authorInduction = createAuthorInduction({ client, isOnline, openExternal });
+const indies = createIndies($("indies"), async value => {
+  const url = safeWebsite(value);
+  if (!url) throw Error("This directory link is unavailable.");
+  if (Capacitor.isNativePlatform()) await Browser.open({ url });
+  else window.open(url, "_blank", "noopener,noreferrer");
+});
 window.addEventListener("pagehide", (event) => {
   if (!event.persisted) atmosphere.destroy();
 });
@@ -25,25 +40,10 @@ let user = null,
   view = "home",
   busy = false,
   epoch = 0;
-export async function openExternal(value) {
-  const url = new URL(value);
-  if (
-    url.protocol !== "https:" ||
-    ![
-      "blackwoodpublishing.co.uk",
-      "vmbd0z-c6.myshopify.com",
-      "www.facebook.com",
-      "www.instagram.com",
-      "www.tiktok.com",
-    ].includes(url.hostname)
-  )
-    throw Error("This link is unavailable.");
-  if (Capacitor.isNativePlatform()) await Browser.open({ url: url.href });
-  else window.open(url.href, "_blank", "noopener,noreferrer");
-}
+export { openExternal };
 function showView(next) {
   view = next;
-  for (const name of ["home", "shop", "authors", "account"])
+  for (const name of ["home", "shop", "indies", "authors", "account"])
     $(name).hidden = !user || name !== next;
   $("sign-in").hidden = Boolean(user);
   document.querySelectorAll("[data-view]").forEach((button) => {
@@ -51,6 +51,8 @@ function showView(next) {
       button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
+  if (user && next === "indies") void indies.open();
+  else indies.close();
   if (user && next === "shop") void loadShop(openExternal);
   if (user && next === "authors") void authorInduction.open(user);
 }

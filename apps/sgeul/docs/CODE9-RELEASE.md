@@ -1,0 +1,26 @@
+# Sgeul Android 0.2.3 / code 9 — controlled candidate
+
+**Not approved for signing or Google Play upload.** Version code 9 is proposed pending owner verification in Play Console. Review the exact commit and unsigned CI results before separately authorising the manual signed job. No main merge or deployment requested.
+
+## Provenance and boundary
+
+Historical code 8 recovery: 52b09e11f181ddc017cd2d2ab2a9f43cb38b2c3a. Original archive SHA-256 c205c05373f706f8549faa7b9c6716e500b5a83f62d146a6632b6476d7501162; 153/153 source members matched exact Git blobs. The original named commit is unavailable. See CODE8-RECOVERY.md. This candidate preserves the current website main 73199c498f98c7c295430cf6fc258714384e42a9, including the 29 November public bookshop feed (1,481 records, 588 website fields) rather than rolling back to the code 8 snapshot (1,483 records, 590 websites). No public website source or data changed relative to current main, except addition of the recovered shared directory helper used by Android. The existing Android lockfile is unchanged except the two version metadata fields. No new dependency, commercial digital checkout or author induction activation.
+
+## Changes
+
+- Preserve original native project, geolocation, offline Leaflet marker map, bookshop search/directions, physical-only shop, protected reader, ARC and account-specific storage.
+- Fix the two bundled public manuscript source pages by projecting out three missing website CSS references and two missing header/analytics scripts, using local styles, linking back to Sgeul rather than nonexistent local Recovered Files, retaining the existing public text and fixed related-book URLs. The external links open via the existing Capacitor Browser bridge rather than general WebView navigation. Preserve the manuscript content consumed by the public EPUB builder.
+- Validate fixed external destinations exactly, rejecting credentials, non-HTTPS, private Studio routes and arbitrary checkout routes. Existing physical cart action remains subject to requiresShipping in shop.js. Route OpenStreetMap attribution through the existing directory browser handler. Existing privacy/contact/charter/password reset and social destinations retained; repo page/anchor existence checked, password reset handled by existing members.js. External live reachability/redirects are not all independently verified, particularly retailer/social URLs and each third-party bookshop URL.
+- Version 0.2.3 / code 9 proposed. Application ID, SDK 24/36 and original upload certificate preserved. The new signed-bundle verification uses only the existing JDK: exact compiled manifest identity, every non-signature entry signed by pinned upload certificate, exact packaged dist bytes, no native library files, bundle SHA-256. No native shared libraries supports 16 KB compatibility; actual runtime/device check remains required.
+
+## Executed isolated development evidence
+
+28/28 original source tests passed with the verified signed code 8 public assets supplied as dist (not rebuilt). 32/32 candidate tests passed using a projection fixture: code 8 bundled JS and assets, changed index/build-info metadata and actual projected manuscript HTML, local stylesheet and a placeholder excerpt script solely for HTML-reference testing. This is not a fresh compiled candidate and cannot establish full browser/native acceptance. Actual new fixed-route/browser functions tested with injected launch hooks. Fresh CI must execute the real build, all tests and native debug compilation. Local JDK 21 verifier successfully inspected the signed code 8 reference (576 signed entries; 55 packaged assets; min24,target36,compile36; no .so; SHA-256 bb262ff6c452b39dfce792d1b76923066e1287104a699d9b3a21aa82bc5e5d92) and rejected it as code 9. No Android SDK/Gradle installation locally; no fresh AAB generated.
+
+## Release gate
+
+Existing PR 21 manual workflow remains owner-controlled and uses sgeul-release environment; the candidate allows the exact release branch (or reviewed main), requires an exact reviewed commit input and explicit code-9-unused confirmation, verifies the existing private upload key certificate before use and removes temporary key files. Do not relax existing environment protection. Historical CI signing attempt lacked SGEUL_UPLOAD_KEYSTORE_BASE64; verify environment secret presence without revealing values. If still unavailable, keep the original owner-side key and use the established owner-controlled signing process; no replacement key. Artifact name planned: Sgeul-0.2.3-code9-owner-signed-AAB (with exact commit and identity report); no actual artifact until separately authorised successful signing. No automatic Play publication. Review live external link destinations and upgrade on internal test device (reader, ARC, membership, offline account isolation, Indies/location and navigation; no new permission requests) before Play promotion. No production database or Author Studio changes.
+
+## Draft internal testing release notes
+
+Improved navigation and link handling throughout Sgeul. Updated the Indies directory with the latest available bookshop listings, while retaining local maps, search and directions. Corrected links in the bundled public reading pages and preserved the existing reading library, ARC and offline reading experience. Author induction remains closed.
