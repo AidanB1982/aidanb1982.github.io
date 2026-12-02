@@ -343,3 +343,208 @@ select:focus-visible {
   .app-nav button { padding: 13px 5px; font-size: 13px; }
   .author-studio { padding: 18px; }
 }
+
+/* Independent bookshop directory */
+.indies-controls,
+.indies-results {
+  display: grid;
+  gap: 10px;
+}
+.indies-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#indies .indies-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+#indies input[type="checkbox"],
+#indies select {
+  width: auto;
+  margin: 0;
+}
+#indies label {
+  margin: 0;
+}
+.indies-results {
+  list-style: none;
+  padding: 0;
+}
+.indies-results li {
+  padding: 14px;
+  border: 1px solid #40505a;
+  border-radius: 10px;
+}
+.indies-results h3 {
+  margin: 0;
+}
+.indies-actions a {
+  color: var(--gold, #d5b875);
+  padding: 8px 4px;
+}
+#indies-map {
+  isolation: isolate;
+  min-height: 300px;
+  margin: 12px 0;
+  background: #233540;
+}
+#indies-map .leaflet-popup-content {
+  color: #101820;
+}
+#indies-map .leaflet-popup-content a {
+  color: #304c60;
+}
+#indies-map .indies-cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d5b875;
+  color: #101820;
+  font-weight: bold;
+}
+@media (max-width: 440px) {
+  .app-nav {
+    gap: 2px;
+    padding-inline: 4px;
+  }
+  .app-nav button {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 2px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keep the final controls and directory credits reachable above the fixed tabs. */
+#app {
+  padding-bottom: calc(var(--app-nav-height, 100px) + 20px);
+}
+html {
+  scroll-padding-bottom: calc(var(--app-nav-height, 100px) + 12px);
+}
+
+.indies-intro h2 {
+  margin: 3px 0 0;
+  font-size: clamp(23px, 6vw, 30px);
+}
+.indies-intro p {
+  margin: 4px 0 12px;
+}
+.indies-intro .indies-feature {
+  margin: 0;
+  color: var(--gold);
+  font: 600 12px/1.4 system-ui, sans-serif;
+}
+.indies-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.indies-controls {
+  gap: 7px;
+}
+#indies-search {
+  margin: 0;
+  padding: 10px 12px;
+  min-height: 44px;
+}
+.indies-search-actions,
+.indies-options,
+.indies-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.indies-search-actions button:first-child {
+  flex: 1;
+}
+.indies-options {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.indies-location {
+  flex-wrap: wrap;
+}
+#indies button,
+#indies-radius {
+  min-height: 44px;
+  padding: 8px 11px;
+}
+#indies .indies-secondary {
+  color: var(--cream);
+  background: var(--navy);
+  border: 1px solid #8b795a;
+}
+#indies-status {
+  margin: 4px 0 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+#indies-count {
+  margin: 10px 0 6px;
+  font-size: 1.1rem;
+}
+.indies-results {
+  margin-block: 8px 12px;
+}
+.indies-results li {
+  background: #192e3a;
+  padding: 11px 12px 6px;
+}
+.indies-card-heading {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+}
+.indies-shop-icon {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  color: var(--gold);
+  background: #263d49;
+  border-radius: 8px;
+}
+.indies-results h3 {
+  font: 600 1rem/1.3 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.indies-card-heading p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font: 0.875rem/1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.indies-results .indies-actions {
+  margin-top: 8px;
+  border-top: 1px solid #40505a;
+}
+.indies-results a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font: 0.875rem system-ui, sans-serif;
+}
+.indies-coverage {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font: 0.8rem/1.5 system-ui, sans-serif;
+}
+#indies-map .indies-cluster {
+  place-items: center;
+  text-align: center;
+  line-height: 1;
+}
+#indies-map .leaflet-popup-content .indies-results li {
+  background: #fbeed1;
+}
+#indies-map .leaflet-popup-content .indies-card-heading p {
+  color: #304c60;
+}

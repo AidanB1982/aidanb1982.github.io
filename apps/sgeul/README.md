@@ -234,3 +234,17 @@ device/profile.
 See \`docs/sgeul-induction-privacy-pilot.md\` for the owner sign-offs
 and \`docs/sgeul-induction-security-review.md\` for the live read-only
 preflight and existing adviser warnings.
+
+### Indies directory
+
+The signed-in Indies view packages the generated public directory used by the
+website. The existing directory pipeline remains the sole producer. Search,
+profiles, result pages and the Leaflet marker map work offline. The app uses no
+tile or geocoding service. The Directions link sends the destination to the
+external maps site only when selected. Near me requests foreground location
+on demand and ranks listings locally without storing the device coordinates.
+
+Listings describe mapped candidate bookshops. Future spotlights and events can
+be added to the profile renderer from a curated public supplement once stable
+public listing IDs exist. Use approved photos and editorial metadata with
+their provenance, separate from the source directory and private outreach.

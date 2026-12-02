@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="/sgeul.css" />
     <link rel="stylesheet" href="/css/auth-loading.css" />
     <link rel="stylesheet" href="/css/BP-reading-atmosphere.css" />
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   </head>
   <body>
     <main id="app">
@@ -128,6 +129,52 @@
           <button type="submit" id="author-profile-save">Save private profile</button>
         </form>
       </section>
+      <section id="indies" class="panel" aria-labelledby="indies-title" hidden>
+        <header class="indies-intro">
+          <p class="indies-feature">Independent Bookshop Showcase</p>
+          <h2 id="indies-title">Your Local Indie Bookshop</h2>
+          <p>Discover bookshops across the UK.</p>
+        </header>
+        <form id="indies-form" class="indies-controls" role="search">
+          <label class="indies-sr-only" for="indies-search">Town, address or bookshop name</label>
+          <input id="indies-search" type="search" maxlength="120" placeholder="Town, address or bookshop">
+          <div class="indies-search-actions">
+            <button type="submit">Find bookshops</button>
+            <button id="indies-reset" class="indies-secondary" type="button">Show all</button>
+          </div>
+          <div class="indies-options">
+            <label class="indies-filter"><input id="indies-websites" type="checkbox"> Has website</label>
+            <div class="indies-location">
+              <button id="indies-locate" class="indies-secondary" type="button" disabled>Near me</button>
+              <label class="indies-sr-only" for="indies-radius">Near me radius</label>
+              <select id="indies-radius">
+                <option value="5">5 miles</option>
+                <option value="15" selected>15 miles</option>
+                <option value="30">30 miles</option>
+              </select>
+            </div>
+          </div>
+        </form>
+        <template id="indies-shop-icon">
+          <svg class="indies-shop-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10l2-5h14l2 5v2a2 2 0 0 1-4 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2 2 0 0 1-4 0v-2zM5 14v6h14v-6M10 20v-4h4v4M3 10h18"/>
+          </svg>
+        </template>
+        <p id="indies-status" role="status">Opening the bookshop directory…</p>
+        <details id="indies-map-panel">
+          <summary>Explore the map</summary>
+          <p>Shop locations are shown on a plain map. Open Directions for a street map.</p>
+          <div id="indies-map" role="region" aria-label="Bookshop locations"></div>
+          <button id="indies-map-area" type="button">Search this map area</button>
+        </details>
+        <h3 id="indies-count" tabindex="-1" aria-live="polite">Bookshop listings</h3>
+        <ul id="indies-results" class="indies-results"></ul>
+        <div class="indies-actions" role="group" aria-label="Bookshop result pages">
+          <button id="indies-previous" type="button" disabled>Previous page</button>
+          <button id="indies-next" type="button" disabled>Next page</button>
+        </div>
+        <p class="indies-coverage">Coverage varies by region. Check independence, opening hours and stock with the shop before visiting. Directory data includes OpenStreetMap contributors (ODbL).</p>
+      </section>
       <section id="account" class="panel" hidden>
         <h2>Your account</h2>
         <p id="account-email"></p>
@@ -181,7 +228,7 @@
           </div>
         </section>
         <p class="muted">
-          Sgeul · Android beta 0.2.0<br />By Blackwood Publishing
+          Sgeul · Android beta <span id="account-version">{{SGEUL_VERSION}}</span><br />By Blackwood Publishing
         </p>
       </section>
       <p id="startup-status" role="status">Preparing your reading room…</p>
@@ -189,7 +236,7 @@
     <nav class="app-nav" aria-label="Sgeul">
       <button data-view="home" aria-current="page">Home</button
       ><button data-view="shop">Bookshop</button
-      ><button data-view="authors">Authors</button><button data-view="account">Account</button>
+      ><button data-view="indies">Indies</button><button data-view="authors">Authors</button><button data-view="account">Account</button>
     </nav>
     <div
       id="auth-loading"
