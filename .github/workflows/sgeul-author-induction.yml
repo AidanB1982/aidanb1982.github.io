@@ -118,7 +118,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Shared reader line endings are not LF' }
           npm.cmd ci --ignore-scripts --no-audit --no-fund
           if ($LASTEXITCODE -ne 0) { throw 'Dependency restore failed' }
-          npm.cmd run build
-          if ($LASTEXITCODE -ne 0) { throw 'Windows bundle failed' }
+          npm.cmd run android:sync
+          if ($LASTEXITCODE -ne 0) { throw 'Windows bundle or native sync failed' }
+          node scripts/verify-synced-assets.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Windows synced asset verification failed' }
           npm.cmd test
           if ($LASTEXITCODE -ne 0) { throw 'Windows regression tests failed' }

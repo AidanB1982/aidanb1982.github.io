@@ -27,7 +27,8 @@ const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."),
 if (!fixture) await rm(out, { recursive: true, force: true });
 await mkdir(path.join(out, "pages"), { recursive: true });
 const readText = async (file) => (await readFile(file, "utf8")).replace(/\r\n/g, "\n");
-const read = (relative) => readText(path.join(repo, relative));
+// Preserve exact source text for public excerpt projection and raw asset checks.
+const read = (relative) => readFile(path.join(repo, relative), "utf8");
 function required(source, from, to) {
   if (!source.includes(from))
     throw Error("Shared integration changed: " + from.slice(0, 70));
@@ -198,7 +199,7 @@ const files = [
 ];
 const metadata = fixture ? "[]" : await read("data/book-discovery.json"),
   css = await read("css/BP-Reading.css"),
-  store = fixture ? "" : await read("js/store.js"),
+  store = fixture ? "" : await readText(path.join(repo, "js/store.js")),
   literal = store.match(/const STORE_PRODUCTS = (\[[\s\S]*?\n    \]);/);
 if (!fixture && !literal) throw Error("Store product metadata changed");
 const products = fixture ? [] : vm
