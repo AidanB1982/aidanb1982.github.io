@@ -2,7 +2,7 @@
   "title": "Blackwood Independent Bookshop Finder — Public Discovery Data",
   "scope": "UK-wide discovery in progress; coverage varies by region",
   "source": "OpenStreetMap (Geofabrik extracts and historical Overpass caches) and Blackwood curated public listings",
-  "sourceGeneratedAt": "2026-11-29T14:27:37.260Z",
+  "sourceGeneratedAt": "2026-12-06T14:37:29.868Z",
   "coverageComplete": true,
   "coverageFailedTiles": 0,
   "verification": "Bookshop listings are not independently verified as open, independent or stocking Blackwood titles.",
