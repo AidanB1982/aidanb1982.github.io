@@ -2,21 +2,21 @@
   "title": "Blackwood Independent Bookshop Finder — Public Discovery Data",
   "scope": "UK-wide discovery in progress; coverage varies by region",
   "source": "OpenStreetMap (Geofabrik extracts and historical Overpass caches) and Blackwood curated public listings",
-  "sourceGeneratedAt": "2026-12-06T14:37:29.868Z",
+  "sourceGeneratedAt": "2026-12-09T18:03:18.039Z",
   "coverageComplete": true,
   "coverageFailedTiles": 0,
   "verification": "Bookshop listings are not independently verified as open, independent or stocking Blackwood titles.",
-  "ukCount": 2332,
+  "ukCount": 2337,
   "scotlandCount": 248,
   "quality": {
-    "excludedMajorChains": 912,
+    "excludedMajorChains": 910,
     "mergedDuplicates": 188,
     "possibleDuplicatesForReview": 6,
     "invalidRecords": 0,
-    "withoutWebsite": 893,
-    "withoutTown": 605
+    "withoutWebsite": 896,
+    "withoutTown": 603
   },
-  "count": 1481,
+  "count": 1488,
   "shops": [
     {
       "name": "20 Storey",
@@ -799,15 +799,6 @@
       "website": "https://www.barnowlbooks.co.uk/",
       "lat": 51.5837855,
       "lng": -2.0975172,
-      "source": "openstreetmap"
-    },
-    {
-      "name": "Barnabas Christian Bookshop",
-      "town": "",
-      "address": "",
-      "website": "",
-      "lat": 56.4659631,
-      "lng": -2.9988559,
       "source": "openstreetmap"
     },
     {
@@ -2126,8 +2117,8 @@
     },
     {
       "name": "Bridge Street Books",
-      "town": "",
-      "address": "4a Bridge Street",
+      "town": "Morpeth",
+      "address": "4A Bridge Street, Morpeth",
       "website": "https://bridgestreetbooks.co.uk/",
       "lat": 55.3338466,
       "lng": -1.5826845,
@@ -2329,6 +2320,15 @@
       "website": "https://burleyfisherbooks.com/",
       "lat": 51.5414367,
       "lng": -0.07591015,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "Burning House Books",
+      "town": "Glasgow",
+      "address": "446 Cathcart Road, Glasgow",
+      "website": "https://burninghousebooks.com/",
+      "lat": 55.8381848,
+      "lng": -4.2571487,
       "source": "openstreetmap"
     },
     {
@@ -3026,8 +3026,8 @@
     },
     {
       "name": "Christian Resources Leicester",
-      "town": "",
-      "address": "Peacock Lane",
+      "town": "Leicester",
+      "address": "Peacock Lane, Leicester",
       "website": "https://www.christianresourcesleicester.com/",
       "lat": 52.6343631,
       "lng": -1.1379101,
@@ -3835,6 +3835,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "DAS Bookshop",
+      "town": "",
+      "address": "",
+      "website": "",
+      "lat": 52.0934558,
+      "lng": 0.1279266,
+      "source": "openstreetmap"
+    },
+    {
       "name": "Daunt Books",
       "town": "London",
       "address": "193 Haverstock Hill, London",
@@ -4430,8 +4439,8 @@
     },
     {
       "name": "Forbidden Planet",
-      "town": "",
-      "address": "23 Silver Street",
+      "town": "Leicester",
+      "address": "23 Silver Street, Leicester",
       "website": "https://forbiddenplanet.co.uk/",
       "lat": 52.6354645,
       "lng": -1.1352876,
@@ -4489,15 +4498,6 @@
       "website": "",
       "lat": 55.5471515,
       "lng": -2.8412776,
-      "source": "openstreetmap"
-    },
-    {
-      "name": "Forum Books",
-      "town": "Corbridge",
-      "address": "8 Market Place, Corbridge",
-      "website": "",
-      "lat": 54.9737983,
-      "lng": -2.0199597,
       "source": "openstreetmap"
     },
     {
@@ -6618,10 +6618,10 @@
     {
       "name": "Lucius Books",
       "town": "York",
-      "address": "Micklegate, York",
+      "address": "70 Micklegate, York",
       "website": "https://www.luciusbooks.com/",
-      "lat": 53.9562287,
-      "lng": -1.0906565,
+      "lat": 53.9572746,
+      "lng": -1.0885049,
       "source": "openstreetmap"
     },
     {
@@ -7345,6 +7345,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "Niche Comics Books",
+      "town": "",
+      "address": "",
+      "website": "",
+      "lat": 52.3282821,
+      "lng": -0.1795337,
+      "source": "openstreetmap"
+    },
+    {
       "name": "Nick Tozer Railway Books",
       "town": "Huddersfield",
       "address": "155 Church Street, Huddersfield",
@@ -7835,8 +7844,8 @@
       "town": "Matlock",
       "address": "39 Dale Road, Matlock",
       "website": "https://www.peakdragon.com/location",
-      "lat": 53.136924300000004,
-      "lng": -1.5558106999999999,
+      "lat": 53.136934800000006,
+      "lng": -1.5558334999999999,
       "source": "openstreetmap"
     },
     {
@@ -8584,6 +8593,15 @@
       "website": "",
       "lat": 54.4315144,
       "lng": -0.5333204,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "Rossiter Books",
+      "town": "",
+      "address": "",
+      "website": "",
+      "lat": 52.0556268,
+      "lng": -2.7160829,
       "source": "openstreetmap"
     },
     {
@@ -9415,6 +9433,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "Spellbound in Sandwich",
+      "town": "Sandwich",
+      "address": "3 Cattle Market, Sandwich",
+      "website": "",
+      "lat": 51.27507785,
+      "lng": 1.3389792,
+      "source": "openstreetmap"
+    },
+    {
       "name": "Spencer Thorn",
       "town": "",
       "address": "",
@@ -10055,6 +10082,15 @@
     },
     {
       "name": "TGJones",
+      "town": "Haverfordwest",
+      "address": "Haverfordwest",
+      "website": "",
+      "lat": 51.803288,
+      "lng": -4.9672321,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "TGJones",
       "town": "Royston",
       "address": "36 High Street, Royston",
       "website": "https://www.tgjonesonline.co.uk/stores/high-street-royston",
@@ -10094,8 +10130,8 @@
       "town": "",
       "address": "Princes Mead",
       "website": "https://www.tgjonesonline.co.uk/stores/princes-mead-centre-farnborough",
-      "lat": 51.2918012,
-      "lng": -0.7576995,
+      "lat": 51.2917316,
+      "lng": -0.7576968,
       "source": "openstreetmap"
     },
     {
@@ -10334,11 +10370,11 @@
     },
     {
       "name": "TGJones",
-      "town": "",
-      "address": "",
-      "website": "",
-      "lat": 51.80328455,
-      "lng": -4.967234700000001,
+      "town": "Hartlepool",
+      "address": "Hartlepool",
+      "website": "https://www.tgjonesonline.co.uk/stores/hartlepool",
+      "lat": 54.6836379,
+      "lng": -1.21371255,
       "source": "openstreetmap"
     },
     {
@@ -11171,8 +11207,8 @@
     },
     {
       "name": "The Children's Society Book Shop",
-      "town": "",
-      "address": "Heaton Moor Road",
+      "town": "Stockport",
+      "address": "212 Heaton Moor Road, Stockport",
       "website": "",
       "lat": 53.4173356,
       "lng": -2.18985115,
@@ -11815,6 +11851,15 @@
       "website": "https://thenextchapterbookshop.co.uk/",
       "lat": 53.8300602,
       "lng": -2.6003223,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "The Next Chapter",
+      "town": "",
+      "address": "",
+      "website": "",
+      "lat": 52.331081999999995,
+      "lng": -0.18498265,
       "source": "openstreetmap"
     },
     {
@@ -12817,6 +12862,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "Wall Heath Bookworms",
+      "town": "Kingswinford",
+      "address": "Townsend Place, Kingswinford",
+      "website": "https://bookwormsonline.co.uk/",
+      "lat": 52.497069999999994,
+      "lng": -2.16882875,
+      "source": "openstreetmap"
+    },
+    {
       "name": "Wallingford Bookshop",
       "town": "",
       "address": "",
@@ -13021,6 +13075,15 @@
       "website": "",
       "lat": 51.6405266,
       "lng": -1.6603265,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "Where Worlds Collide",
+      "town": "Plymouth",
+      "address": "11 Old Town Street, Plymouth",
+      "website": "https://www.facebook.com/p/Where-Worlds-Collide-Plymouth-61591439702268/",
+      "lat": 50.37101155,
+      "lng": -4.13931105,
       "source": "openstreetmap"
     },
     {
