@@ -44,7 +44,7 @@ body.home-page .sanare-apparition {
     background-position: 88% 64%;
     background-size: auto min(86%, 750px);
     background-repeat: no-repeat;
-    filter: grayscale(1) sepia(.8) brightness(.59) contrast(1.08);
+    filter: grayscale(1) sepia(.8) brightness(.46) contrast(1.02);
     -webkit-mask-image: radial-gradient(ellipse 43% 61% at 76% 53%, #000 35%, transparent 100%);
     mask-image: radial-gradient(ellipse 43% 61% at 76% 53%, #000 35%, transparent 100%);
     opacity: 0;
@@ -65,10 +65,10 @@ body.home-page .hero[data-sanare-motion="on"] .sanare-haze {
     animation: sanare-drift 28s ease-in-out infinite alternate;
 }
 body.home-page .hero[data-sanare-motion="on"] .sanare-apparition {
-    animation: sanare-presence 29s linear infinite;
+    animation: sanare-presence 45s linear infinite;
 }
 body.home-page .hero[data-sanare-motion="on"] .sanare-interference {
-    animation: sanare-tear 29s linear infinite;
+    animation: sanare-tear 45s linear infinite;
 }
 @keyframes sanare-drift {
     from { transform: translateX(-2%); }
@@ -76,13 +76,13 @@ body.home-page .hero[data-sanare-motion="on"] .sanare-interference {
 }
 /* One brief low-contrast dissolve per cycle. No strobe, full-screen flash or text movement. */
 @keyframes sanare-presence {
-    0%, 28%, 33%, 100% { opacity: 0; transform: translateX(0); }
-    29.5%, 30.5% { opacity: .40; transform: translateX(-3px); }
+    0%, 28%, 30.8%, 100% { opacity: 0; transform: translateX(0); }
+    29.1%, 29.5% { opacity: .27; transform: translateX(-2px); }
 }
 @keyframes sanare-tear {
-    0%, 28%, 33%, 100% { opacity: 0; transform: translateX(0); }
-    29.5% { opacity: .13; transform: translateX(-7px); }
-    30.5% { opacity: .13; transform: translateX(5px); }
+    0%, 28.8%, 30%, 100% { opacity: 0; transform: translateX(0); }
+    29.1% { opacity: .08; transform: translateX(-4px); }
+    29.5% { opacity: .08; transform: translateX(2px); }
 }
 body.home-page .sanare-campaign {
     position: relative;

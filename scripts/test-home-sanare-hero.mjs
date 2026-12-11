@@ -36,3 +36,13 @@ test("Motion is decorative, opt-out available, script syntax valid",()=>{
  assert.match(js,/enabled = !enabled/);
  assert.doesNotMatch(html,/autoplay/);
 });
+
+test("Apparition is restrained: synchronized 45-second cycle, dark grading and brief low-opacity peak",()=>{
+ assert.match(css,/sanare-presence 45s linear infinite/);
+ assert.match(css,/sanare-tear 45s linear infinite/);
+ assert.match(css,/brightness\(\.46\) contrast\(1\.02\)/);
+ assert.match(css,/29\.1%, 29\.5% \{ opacity: \.27;/);
+ assert.match(css,/28%, 30\.8%, 100% \{ opacity: 0;/);
+ assert.match(css,/29\.1% \{ opacity: \.08; transform: translateX\(-4px\)/);
+ assert.match(html,/home-sanare-hero\.css\?v=20261211-quiet/);
+});
