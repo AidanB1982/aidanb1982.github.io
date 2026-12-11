@@ -37,14 +37,14 @@ test("Motion is decorative, opt-out available, script syntax valid",()=>{
  assert.doesNotMatch(html,/autoplay/);
 });
 
-test("Apparition is restrained: synchronized 45-second cycle, dark grading and approximately two-second reveal",()=>{
+test("Apparition is restrained: synchronized 45-second cycle, recognisable dark grading and steady reveal",()=>{
  assert.match(css,/sanare-presence 45s linear infinite/);
  assert.match(css,/sanare-tear 45s linear infinite/);
- assert.match(css,/brightness\(\.34\) contrast\(1\.02\)/);
- assert.match(css,/28\.7%, 31\.7% \{ opacity: \.23;/);
- assert.match(css,/28%, 32\.4%, 100% \{ opacity: 0;/);
+ assert.match(css,/brightness\(\.68\) contrast\(1\.12\)/);
+ assert.match(css,/29%, 33% \{ opacity: \.56;/);
+ assert.match(css,/28%, 34%, 100% \{ opacity: 0;/);
  assert.match(css,/29\.1% \{ opacity: \.08; transform: translateX\(-4px\)/);
- assert.match(html,/home-sanare-hero\.css\?v=20261211-hold/);
+ assert.match(html,/home-sanare-hero\.css\?v=20261211-visible/);
 });
 
 test("Composition keeps the control outside the hero, title balanced and apparition lower",()=>{
@@ -58,14 +58,22 @@ test("Composition keeps the control outside the hero, title balanced and apparit
  assert.match(css,/flex-direction: column; align-items: center/);
 });
 
-test("The doctor holds for around two seconds without extending the glitch",()=>{
+test("The doctor holds at a recognisable opacity for 1.8 seconds without extending the glitch",()=>{
  const presence=css.match(/@keyframes sanare-presence \{([\s\S]*?)\n\}/)[1];
  const fade=presence.match(/0%, ([\d.]+)%, ([\d.]+)%, 100%/);
- const peak=presence.match(/([\d.]+)%, ([\d.]+)% \{ opacity: \.23;/);
+ const peak=presence.match(/([\d.]+)%, ([\d.]+)% \{ opacity: \.56;/);
  const duration=Number(css.match(/animation: sanare-presence (\d+)s/)[1]);
  const visible=(Number(fade[2])-Number(fade[1]))*duration/100;
  const hold=(Number(peak[2])-Number(peak[1]))*duration/100;
- assert.ok(visible>=1.9 && visible<=2.1);
- assert.ok(hold>=1 && hold<=1.5);
+ assert.ok(Math.abs(visible-2.7)<.001);
+ assert.ok(Math.abs(hold-1.8)<.001);
  assert.match(css,/0%, 28\.8%, 30%, 100% \{ opacity: 0;/);
+});
+
+test("The doctor is not displaced, face mask stays readable and the shared header does not restart on window load",()=>{
+ const presence=css.match(/@keyframes sanare-presence \{([\s\S]*?)\n\}/)[1];
+ assert.doesNotMatch(presence,/transform|filter/);
+ assert.match(css,/76% 74% at 66% 40%, #000 55%, transparent 100%/);
+ assert.match(css,/72% 72% at 50% 42%, #000 55%, transparent 100%/);
+ assert.doesNotMatch(html,/await loadHeader\("hero"\)/);
 });

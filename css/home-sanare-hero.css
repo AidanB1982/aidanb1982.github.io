@@ -44,9 +44,9 @@ body.home-page .sanare-apparition {
     background-position: right 6% bottom 0;
     background-size: auto 100%;
     background-repeat: no-repeat;
-    filter: grayscale(1) sepia(.75) brightness(.34) contrast(1.02);
-    -webkit-mask-image: radial-gradient(ellipse 68% 64% at 66% 47%, #000 32%, transparent 100%);
-    mask-image: radial-gradient(ellipse 68% 64% at 66% 47%, #000 32%, transparent 100%);
+    filter: grayscale(1) sepia(.75) brightness(.68) contrast(1.12);
+    -webkit-mask-image: radial-gradient(ellipse 76% 74% at 66% 40%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 76% 74% at 66% 40%, #000 55%, transparent 100%);
     opacity: 0;
 }
 /* Only motion-enabled, visible heroes request the original full-resolution PNG. */
@@ -74,10 +74,11 @@ body.home-page .hero[data-sanare-motion="on"] .sanare-interference {
     from { transform: translateX(-2%); }
     to { transform: translateX(3%); }
 }
-/* One brief low-contrast dissolve per cycle. No strobe, full-screen flash or text movement. */
+/* A readable, steady apparition: 450ms rise, 1.8s hold, 450ms fall.
+   The separate map tear remains brief; the doctor never flickers or jumps. */
 @keyframes sanare-presence {
-    0%, 28%, 32.4%, 100% { opacity: 0; transform: translateX(0); }
-    28.7%, 31.7% { opacity: .23; transform: translateX(-2px); }
+    0%, 28%, 34%, 100% { opacity: 0; }
+    29%, 33% { opacity: .56; }
 }
 @keyframes sanare-tear {
     0%, 28.8%, 30%, 100% { opacity: 0; transform: translateX(0); }
@@ -169,8 +170,8 @@ body.home-page .sanare-motion-toggle[hidden] { display: none; }
         inset: 38% 0 -6%;
         background-position: center bottom;
         background-size: contain;
-        -webkit-mask-image: radial-gradient(ellipse 64% 64% at 50% 48%, #000 30%, transparent 100%);
-        mask-image: radial-gradient(ellipse 64% 64% at 50% 48%, #000 30%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 42%, #000 55%, transparent 100%);
+        mask-image: radial-gradient(ellipse 72% 72% at 50% 42%, #000 55%, transparent 100%);
     }
     body.home-page .sanare-campaign { margin-top: 10px; padding-inline: 10px; }
     body.home-page .sanare-actions .button { flex: 1 1 190px; max-width: 280px; }
