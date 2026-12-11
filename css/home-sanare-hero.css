@@ -5,7 +5,9 @@ body.home-page #header-placeholder .hero {
     background:#100d09;
 }
 body.home-page #header-placeholder .hero::after {
-    background:linear-gradient(180deg,#09080683 0%,transparent 23%,transparent 65%,#090806b0 89%,#080706 100%);
+    background:
+        linear-gradient(90deg,#09080670 0%,#09080645 30%,transparent 58%),
+        linear-gradient(180deg,#090806a8 0%,transparent 22%,transparent 61%,#090806b0 88%,#080706 100%);
 }
 body.home-page .sanare-atmosphere {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
 body.home-page .sanare-atmosphere::before {
@@ -23,8 +25,8 @@ body.home-page .sanare-apparition {
     position:absolute;inset:13% -1% -8% 40%;
     background:url("/assets/PlagueDoctor.png") right 12% bottom/auto 100% no-repeat;
     filter:grayscale(1) sepia(.65) brightness(.82) contrast(1.08);
-    -webkit-mask-image:radial-gradient(ellipse 79% 80% at 63% 43%,#000 48%,transparent 100%);
-    mask-image:radial-gradient(ellipse 79% 80% at 63% 43%,#000 48%,transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 79% 80% at 63% 39%,#000 43%,#000d 58%,#0005 80%,transparent 100%);
+    mask-image:radial-gradient(ellipse 79% 80% at 63% 39%,#000 43%,#000d 58%,#0005 80%,transparent 100%);
     opacity:.78;
     animation:sanare-presence 120s ease-in-out infinite alternate paused;
 }
@@ -55,12 +57,18 @@ body.home-page #header-placeholder .hero-logo {width:clamp(112px,12vw,168px);max
 body.home-page .sanare-masthead .blackwood-circle-access {
     position:static;grid-column:3;justify-self:end;min-height:44px;max-width:100%;margin:0;
     display:inline-flex;align-items:center;justify-content:center;transform:none;
+    background:linear-gradient(180deg,#251d14ed,#100d0bed);border:1px solid #a88a59b3;
+    box-shadow:inset 0 1px 0 #e8c78e14,0 4px 14px #0003;
 }
 body.home-page .sanare-masthead .blackwood-mobile-toggle {
     display:none;grid-column:1;grid-row:1;justify-self:start;align-items:center;gap:8px;
-    min-width:44px;min-height:44px;padding:8px 10px;background:#100d0bd9;color:#e8d6b8;
-    border:1px solid #a98d5c70;border-radius:3px;cursor:pointer;
+    min-width:44px;min-height:44px;padding:8px 12px;
+    appearance:none;-webkit-appearance:none;background:linear-gradient(180deg,#251d14ed,#100d0bed);color:#f1dfc0;
+    border:1px solid #a88a59b3;border-radius:3px;cursor:pointer;
+    box-shadow:inset 0 1px 0 #e8c78e14,0 4px 14px #0003;
+    opacity:1;justify-content:center;
 }
+body.home-page .sanare-masthead .blackwood-mobile-toggle:is(:hover,:focus-visible,[aria-expanded="true"]) {background:linear-gradient(180deg,#36291a,#17110c);border-color:#d4b88b;color:#fff0d6;}
 body.home-page .blackwood-mobile-toggle-lines {display:flex;flex-direction:column;gap:4px;width:18px;}
 body.home-page .blackwood-mobile-toggle-lines span {display:block;width:18px;height:1px;background:currentColor;}
 body.home-page .sanare-menu-label {font:600 10px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;}
@@ -74,24 +82,30 @@ body.home-page #header-placeholder .hero .blackwood-nav-link {opacity:1;color:#e
 body.home-page .sanare-campaign {
     position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
     flex:1;width:min(100%,760px);margin:0;padding:clamp(50px,8vh,110px) 0 clamp(32px,5vh,60px);
-    color:#f3eadb;text-align:left;text-shadow:0 2px 14px #080604,0 1px 3px #080604;
+    color:#f3eadb;text-align:left;text-shadow:0 2px 12px #080604,0 1px 3px #080604,0 0 2px #080604;
 }
 body.home-page .sanare-campaign p {margin:0;}
-body.home-page .sanare-campaign .sanare-eyebrow {font:600 .72rem/1.6 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#e4c79e;}
+body.home-page .sanare-campaign .sanare-eyebrow {font:600 .72rem/1.6 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:#f0d5a8;}
 body.home-page .sanare-campaign .sanare-eyebrow::before {content:"";display:block;width:48px;height:1px;background:#b99b69;margin-bottom:20px;}
 body.home-page .sanare-campaign .sanare-title {
     display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:0 .24em;
     margin:22px 0 10px;font:400 clamp(46px,5.5vw,86px)/1.04 Georgia,"Times New Roman",serif;
     letter-spacing:.045em;text-transform:uppercase;color:#f2e5cd;
 }
-body.home-page .sanare-title small {font-size:.39em;letter-spacing:.12em;color:#d9bd90;}
-body.home-page .sanare-campaign .sanare-translation {font:italic 400 clamp(18px,2vw,24px)/1.5 Georgia,serif;color:#e4c79e;}
+body.home-page .sanare-title small {font-size:.39em;letter-spacing:.12em;color:#f0d5a8;}
+body.home-page .sanare-campaign .sanare-translation {font:italic 400 clamp(18px,2vw,24px)/1.5 Georgia,serif;color:#efd3a6;}
 body.home-page .sanare-campaign .sanare-tagline {margin:26px 0 8px;max-width:26ch;font:400 clamp(24px,3vw,38px)/1.2 Georgia,serif;text-wrap:balance;}
 body.home-page .sanare-campaign .sanare-byline {color:#eee2cf;font:400 .9rem/1.6 system-ui,sans-serif;}
 body.home-page .sanare-actions {display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:12px;margin-top:28px;}
 body.home-page .sanare-actions .button {margin:0;min-height:48px;border:1px solid #ae9470;border-radius:3px;background:#120f0ded;color:#f3e5cb;padding:13px 20px;}
-body.home-page .sanare-actions .sanare-primary,body.home-page .sanare-actions .sanare-primary:visited {background:#d4b88b;color:#1b140d;text-shadow:none;}
+body.home-page #header-placeholder .hero .sanare-actions a.sanare-primary,
+body.home-page #header-placeholder .hero .sanare-actions a.sanare-primary:visited {
+    background:linear-gradient(175deg,#70502b 0%,#59401f 45%,#3d2815 100%);
+    border-color:#c3a16d;color:#fff2dc;opacity:1;text-shadow:0 1px 2px #211408;
+    box-shadow:inset 0 1px 0 #f6d5a53d,0 8px 22px #0004;
+}
 body.home-page .sanare-actions .button:hover {border-color:#f3e5cb;background:#3c2c1e;color:#fff1dc;}
+body.home-page #header-placeholder .hero .sanare-actions a.sanare-primary:is(:hover,:focus-visible) {background:linear-gradient(175deg,#805c32,#49311a);border-color:#e6c692;color:#fff6e5;}
 body.home-page .sanare-scroll {align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#e0c9a4;font:500 10px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;text-decoration:none;z-index:2;}
 body.home-page .sanare-scroll span {font-size:18px;}
 body.home-page .sanare-motion-controls {display:flex;justify-content:flex-end;max-width:1140px;margin:0 auto;padding:0 20px 12px;}
@@ -100,7 +114,7 @@ body.home-page .sanare-motion-controls[hidden],body.home-page .sanare-motion-tog
 /* A desktop-scale masthead at wide widths; a real menu below 1180px. */
 @media(max-width:1180px) {
     body.home-page #header-placeholder .hero-inner {padding-inline:clamp(16px,4vw,42px)!important;}
-    body.home-page .sanare-masthead .blackwood-mobile-toggle:not([hidden]) {display:inline-flex;}
+    body.home-page #header-placeholder .hero .sanare-masthead .blackwood-mobile-toggle:not([hidden]) {display:inline-flex!important;}
     body.home-page #header-placeholder .hero .blackwood-nav {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;border:1px solid #b59b703d;padding:8px 14px;background:#15110df5;max-width:640px;}
     body.home-page #header-placeholder .hero.home-menu-ready:not(.mobile-menu-open) .blackwood-nav {display:none!important;}
     body.home-page #header-placeholder .hero .blackwood-nav-item {display:block!important;width:100%!important;}
@@ -113,18 +127,26 @@ body.home-page .sanare-motion-controls[hidden],body.home-page .sanare-motion-tog
 }
 @media(max-width:760px) {
     body.home-page #header-placeholder .hero-inner {min-height:100svh;padding:12px 18px 8px!important;}
-    body.home-page .sanare-masthead {padding-bottom:10px;gap:8px;}
+    body.home-page .sanare-masthead {padding-bottom:14px;gap:8px;}
+    body.home-page #header-placeholder .hero::after {
+        background:linear-gradient(180deg,#090806a0 0%,#09080620 13%,transparent 28%,#09080614 38%,#09080680 49%,#090806ad 59%,#090806d9 76%,#080706 100%);
+    }
     body.home-page #header-placeholder .hero-logo {width:104px;}
     body.home-page .sanare-masthead .blackwood-circle-access {width:auto;height:auto;min-width:44px;max-width:100%;padding:8px 9px;white-space:nowrap;}
     body.home-page .sanare-atmosphere::before {background:linear-gradient(180deg,#0b0906ab 0%,#15100a27 22%,#100d0970 54%,#0b0906ed 92%),url("/assets/OldEdinburgh.jpg") 56% 45%/cover no-repeat;}
-    body.home-page .sanare-apparition {inset:8% -12% 27% 5%;background-position:center top;background-size:contain;-webkit-mask-image:radial-gradient(ellipse 74% 74% at 52% 36%,#000 48%,transparent 100%);mask-image:radial-gradient(ellipse 74% 74% at 52% 36%,#000 48%,transparent 100%);}
+    body.home-page .sanare-apparition {inset:11% -12% 27% 5%;background-position:center top;background-size:contain;
+        -webkit-mask-image:radial-gradient(ellipse 76% 69% at 52% 32%,#000 40%,#000e 52%,#0008 68%,#0002 88%,transparent 100%);
+        mask-image:radial-gradient(ellipse 76% 69% at 52% 32%,#000 40%,#000e 52%,#0008 68%,#0002 88%,transparent 100%);}
     body.home-page .sanare-campaign {width:100%;align-items:center;justify-content:flex-end;text-align:center;padding:clamp(135px,23svh,245px) 0 18px;}
-    body.home-page .sanare-campaign .sanare-eyebrow {font-size:.63rem;letter-spacing:.14em;}
+    body.home-page .sanare-campaign .sanare-eyebrow {font-size:.68rem;letter-spacing:.13em;max-width:36ch;text-wrap:balance;}
     body.home-page .sanare-campaign .sanare-eyebrow::before {margin:0 auto 12px;width:32px;}
     body.home-page .sanare-campaign .sanare-title {flex-direction:column;align-items:center;gap:.02em;font-size:clamp(43px,10.8vw,70px);margin:12px 0 8px;letter-spacing:.07em;}
-    body.home-page .sanare-title small {display:flex;align-items:center;gap:12px;line-height:1.2;font-size:.32em;}
-    body.home-page .sanare-title small::before,body.home-page .sanare-title small::after {content:"";display:block;width:27px;height:1px;background:#a98c61;}
-    body.home-page .sanare-campaign .sanare-translation {font-size:17px;}
+    body.home-page .sanare-title small {display:flex;align-items:center;gap:12px;line-height:1.2;font-size:.35em;}
+    body.home-page .sanare-title small::before,body.home-page .sanare-title small::after {content:"";display:block;width:27px;height:1px;background:#d2b17e;}
+    body.home-page .sanare-campaign .sanare-translation {font-size:18px;}
+    body.home-page .sanare-campaign .sanare-title small,
+    body.home-page .sanare-campaign .sanare-translation,
+    body.home-page .sanare-campaign .sanare-eyebrow {text-shadow:0 1px 3px #080604,0 0 10px #080604;}
     body.home-page .sanare-campaign .sanare-tagline {margin:15px 0 7px;font-size:clamp(22px,5.7vw,30px);}
     body.home-page .sanare-campaign .sanare-byline {font-size:.8rem;}
     body.home-page .sanare-actions {width:min(100%,340px);flex-direction:column;gap:5px;margin-top:18px;}
