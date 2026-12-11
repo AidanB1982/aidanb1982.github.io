@@ -552,6 +552,7 @@
         // Progressive enhancement: the control becomes usable once handlers exist.
         // The desktop media query keeps it out of the desktop layout.
         toggle.hidden = false;
+        if (header.matches("[data-home-static]")) header.classList.add("home-menu-ready");
 
         const mobileQuery =
             window.matchMedia(header.matches("[data-home-static]") ? "(max-width: 1180px)" : "(max-width: 1024px)");
