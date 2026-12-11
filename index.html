@@ -24,42 +24,70 @@
     <link rel="stylesheet" href="/css/home-indie-bookshops.css?v=20261122">
     <link rel="stylesheet" href="/css/home-sale-banner.css?v=20261127">
     <link rel="preload" as="image" href="/assets/OldEdinburgh.jpg">
-    <link rel="stylesheet" href="/css/home-sanare-hero.css?v=20261211-footer">
+    <link rel="stylesheet" href="/css/home-sanare-hero.css?v=20261211-cinematic">
+    <link rel="stylesheet" href="/css/home-editorial.css?v=20261211-cinematic">
 </head>
 
 <body class="home-page">
 
 <a class="skip-link" href="#main-content">Skip to content</a>
 
-<!-- HEADER -->
-<div id="header-placeholder"></div>
-
-<!-- Home-only forthcoming-book campaign; no manuscript material. -->
-<template id="sanare-hero-template">
-    <div class="sanare-atmosphere" aria-hidden="true">
-        <div class="sanare-haze"></div>
-        <div class="sanare-apparition"></div>
-        <div class="sanare-interference"></div>
-    </div>
-    <div class="sanare-campaign">
+<!-- Static homepage hero: visible before JavaScript; shared navigation enhances it. -->
+<div id="header-placeholder">
+    <header class="hero" data-home-static>
+        <div class="sanare-atmosphere" aria-hidden="true">
+            <div class="sanare-haze"></div>
+            <div class="sanare-apparition"></div>
+            <div class="sanare-interference"></div>
+        </div>
+        <div class="hero-inner">
+            <div class="sanare-masthead">
+                <button class="blackwood-mobile-toggle" type="button" aria-label="Open navigation menu"
+                    aria-controls="blackwood-main-navigation" aria-expanded="false" hidden>
+                    <span class="blackwood-mobile-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="sanare-menu-label">Menu</span>
+                </button>
+                <a class="sanare-brand" href="/" aria-label="Blackwood Publishing home">
+                    <img src="/assets/logo1.png" alt="Blackwood Publishing" class="hero-logo">
+                </a>
+                <a class="blackwood-circle-access" href="/pages/members.html" aria-label="Open The Archivists reader area">
+                    <span class="blackwood-circle-access-mark" aria-hidden="true">◎</span>
+                    <span class="blackwood-circle-access-text">The Archivists</span>
+                </a>
+            </div>
+            <nav id="blackwood-main-navigation" class="nav-inline" aria-label="Main navigation">
+            <a href="/index.html">Home</a>
+            <a href="/pages/start-here.html">Start Here</a>
+            <a href="/pages/holdfast.html">New Releases</a>
+            <a href="/pages/publications.html">The Books</a>
+            <a href="/pages/store.html">Blackwood Desk</a>
+            <a href="/pages/bp-reading.html">Sgeul — Read Online</a>
+            <a href="/pages/reading-lists.html">Recommended Reads</a>
+            <a href="/pages/recovered-files.html">Short Reads</a>
+            <a href="/pages/reader-records.html">Reader Records</a>
+            <a href="/pages/appearances.html">Appearances</a>
+            <a href="/pages/about.html">About</a>
+            <a href="/pages/author-charter.html">Our Author Charter</a>
+            <a href="/pages/submissions.html">Submissions</a>
+            <a href="/pages/arc-team.html">ARC Team</a>
+            <a href="/pages/CommunitySpotlight.html">Community</a>
+            <a href="/pages/members.html" class="blackwood-account-link">My account</a>
+        </nav>
+            <div class="sanare-campaign" aria-labelledby="sanare-title">
         <p class="sanare-eyebrow">A forthcoming novel from Blackwood Publishing</p>
-        <p class="sanare-title"><span>Sanare</span> <small>per</small> <span>Mortem</span></p>
+        <h1 class="sanare-title" id="sanare-title"><span>Sanare</span> <small>per</small> <span>Mortem</span></h1>
         <p class="sanare-translation">To Heal Through Death</p>
         <p class="sanare-tagline">Some things were buried for a reason.</p>
         <p class="sanare-byline">Historical supernatural horror by Aidan Blackwood</p>
         <div class="sanare-actions">
             <a href="/pages/newsletter.html" class="button sanare-primary">Follow the first signs</a>
-            <a href="/pages/start-here.html" class="button">Explore Blackwood's books</a>
+            <a href="/pages/start-here.html" class="button sanare-secondary">Explore Blackwood's books</a>
         </div>
     </div>
-</template>
-<noscript><section class="sanare-campaign" aria-label="Forthcoming novel">
-    <p class="sanare-title"><span>Sanare</span> <small>per</small> <span>Mortem</span></p>
-    <p class="sanare-translation">To Heal Through Death</p>
-    <p class="sanare-tagline">Some things were buried for a reason.</p>
-    <p class="sanare-byline">A forthcoming novel by Aidan Blackwood</p>
-    <div class="sanare-actions"><a class="button sanare-primary" href="/pages/newsletter.html">Follow the first signs</a></div>
-</section></noscript>
+            <a href="#main-content" class="sanare-scroll">Discover Blackwood <span aria-hidden="true">↓</span></a>
+        </div>
+    </header>
+</div>
 
 <!-- BLACK FRIDAY / CYBER MONDAY OFFER -->
 <section
@@ -103,26 +131,15 @@
 </section>
 -->
 
-<!-- INDEPENDENT BOOKSHOP TRAIL -->
-<section class="home-indie-bookshops" aria-labelledby="home-indie-bookshops-heading">
-    <div class="home-indie-bookshops-inner">
-        <div class="home-indie-bookshops-copy">
-            <p class="home-indie-bookshops-kicker">The UK Bookshop Trail</p>
-            <h2 id="home-indie-bookshops-heading">Explore bookshops across the UK.</h2>
-            <p>Explore our UK-wide bookshop discovery map and find places to browse, with links to shop websites where available. Listings are candidates, not verified independents or confirmed Blackwood stockists.</p>
-        </div>
-        <a class="home-indie-bookshops-link" href="/pages/find-bookshops.html">
-            Explore the bookshop map <span aria-hidden="true">↗</span>
-        </a>
-    </div>
-</section>
+<main id="main-content">
 
 <!-- HERO STATEMENT -->
 <section class="hero-statement">
 
-    <h1>
+    <p class="home-chapter-kicker">The publishing house</p>
+    <h2>
         Some places do not let you leave unchanged.
-    </h1>
+    </h2>
 
     <p class="sub">
         Fiction shaped by place, memory, and unease.
@@ -147,38 +164,7 @@
 
 </section>
 
-<main id="main-content">
 
-<section class="home-dispatches is-open" id="home-dispatches" aria-labelledby="home-dispatches-title">
-    <h2 class="home-dispatches__header" aria-labelledby="home-dispatches-title">
-        <button type="button" class="home-dispatches__toggle" data-dispatch-toggle
-            aria-expanded="true" aria-controls="home-dispatch-content" aria-labelledby="home-dispatches-title">
-            <span class="home-dispatches__heading">
-                <small class="home-dispatches__kicker">Public Dispatches</small>
-                <span class="home-dispatches__title" id="home-dispatches-title">Behind the Files</span>
-                <span class="home-dispatches__summary" data-dispatch-summary>News and updates from Blackwood Publishing.</span>
-            </span>
-            <span class="home-dispatches__side">
-                <span class="home-dispatches__count" data-dispatch-count>…</span>
-                <span class="home-dispatches__chevron" aria-hidden="true">↑</span>
-            </span>
-        </button>
-    </h2>
-    <div class="home-dispatches__content" id="home-dispatch-content">
-        <p class="home-dispatches__status" role="status" aria-live="polite" data-dispatch-status>Checking the latest public updates…</p>
-        <div class="home-dispatches__grid" data-dispatch-grid role="region" aria-roledescription="carousel" aria-label="Public dispatches"></div>
-        <button class="button home-dispatches__retry" type="button" data-dispatch-retry hidden>Try updates again</button>
-        <p class="home-dispatches__member-note">For members-only dispatches, <a href="/pages/members.html#circle-panel-behindFiles">Read member dispatches</a> in the Archivists area.</p>
-        <noscript><p class="home-dispatches__intro">Enable JavaScript to load public updates, or visit <a href="/pages/members.html#circle-panel-behindFiles">the Archivists member area</a>.</p></noscript>
-    </div>
-</section>
-
-<dialog class="home-dispatch-dialog" id="home-dispatch-dialog" aria-labelledby="home-dispatch-dialog-title">
-    <div class="home-dispatch-dialog__bar"><button class="button" type="button" data-dispatch-close>Close update</button></div>
-    <p class="home-dispatch-dialog__meta" data-dispatch-meta></p>
-    <h2 id="home-dispatch-dialog-title" data-dispatch-title></h2>
-    <div class="home-dispatch-dialog__body" data-dispatch-body></div>
-</dialog>
 
 <!-- FEATURED / BOOK ONE -->
 <section class="featured">
@@ -290,57 +276,16 @@
 
 </section>
 
-<!-- DIRECT EDITIONS -->
-<section class="bookshop-home-feature fade-in">
-
-    <p class="bookshop-home-kicker">
-        Direct Editions
-    </p>
-
-    <h2>The Direct Editions Desk</h2>
-
-    <p>
-        Signed, direct, and limited Blackwood editions are now filed inside the Archive.
-        Browse physical copies, Archive Files, limited objects, and selected direct stock.
-    </p>
-
-    <a href="/pages/store.html" class="button copper">
-        Enter the Direct Editions Desk
-    </a>
-
-</section>
-
-<!-- BLACKWOOD BOOKSHOP -->
-<section class="bookshop-home-feature fade-in">
-
-    <p class="bookshop-home-kicker">
-        Blackwood Bookshop
-    </p>
-
-    <h2>Reading Lists</h2>
-
-    <p>
-        Curated shelves for unsettling fiction, haunted landscapes, psychological unease,
-    crime, isolation, and books that leave a mark.
-    </p>
-
-    <a href="/pages/reading-lists.html" class="button copper">
-        Browse Reading Lists
-    </a>
-
-</section>
-
 <!-- WORKS / ARCHIVE FILES -->
 <section id="works" class="works">
 
     <div class="works-inner">
 
         <div class="works-header fade-in">
-            <p>
-                Continue Through The Archive Files
-            </p>
+            <p class="home-chapter-kicker">The complete sequence</p>
+            <h2>Continue Through The Archive Files</h2>
 
-            <p style="font-size:13px; opacity:0.6; margin-top:10px;">
+            <p class="home-works-intro">
                 Begin with Book One, then follow the records deeper into the Archive.
             </p>
         </div>
@@ -437,6 +382,103 @@
 
 </section>
 
+<section class="home-discovery" aria-labelledby="home-discovery-title">
+    <div class="home-section-heading">
+        <p class="home-chapter-kicker">Beyond the books</p>
+        <h2 id="home-discovery-title">Find your way through Blackwood.</h2>
+    </div>
+    <div class="home-discovery-grid">
+<!-- DIRECT EDITIONS -->
+<section class="bookshop-home-feature fade-in">
+
+    <p class="bookshop-home-kicker">
+        Direct Editions
+    </p>
+
+    <h2>The Direct Editions Desk</h2>
+
+    <p>
+        Signed, direct, and limited Blackwood editions are now filed inside the Archive.
+        Browse physical copies, Archive Files, limited objects, and selected direct stock.
+    </p>
+
+    <a href="/pages/store.html" class="button copper">
+        Enter the Direct Editions Desk
+    </a>
+
+</section>
+
+<!-- BLACKWOOD BOOKSHOP -->
+<section class="bookshop-home-feature fade-in">
+
+    <p class="bookshop-home-kicker">
+        Blackwood Bookshop
+    </p>
+
+    <h2>Reading Lists</h2>
+
+    <p>
+        Curated shelves for unsettling fiction, haunted landscapes, psychological unease,
+    crime, isolation, and books that leave a mark.
+    </p>
+
+    <a href="/pages/reading-lists.html" class="button copper">
+        Browse Reading Lists
+    </a>
+
+</section>
+
+
+    </div>
+</section>
+
+<!-- INDEPENDENT BOOKSHOP TRAIL -->
+<section class="home-indie-bookshops" aria-labelledby="home-indie-bookshops-heading">
+    <div class="home-indie-bookshops-inner">
+        <div class="home-indie-bookshops-copy">
+            <p class="home-indie-bookshops-kicker">The UK Bookshop Trail</p>
+            <h2 id="home-indie-bookshops-heading">Explore bookshops across the UK.</h2>
+            <p>Explore our UK-wide bookshop discovery map and find places to browse, with links to shop websites where available. Listings are candidates, not verified independents or confirmed Blackwood stockists.</p>
+        </div>
+        <a class="home-indie-bookshops-link" href="/pages/find-bookshops.html">
+            Explore the bookshop map <span aria-hidden="true">↗</span>
+        </a>
+    </div>
+</section>
+
+
+<section class="home-dispatches is-open" id="home-dispatches" aria-labelledby="home-dispatches-title">
+    <h2 class="home-dispatches__header" aria-labelledby="home-dispatches-title">
+        <button type="button" class="home-dispatches__toggle" data-dispatch-toggle
+            aria-expanded="true" aria-controls="home-dispatch-content" aria-labelledby="home-dispatches-title">
+            <span class="home-dispatches__heading">
+                <small class="home-dispatches__kicker">Public Dispatches</small>
+                <span class="home-dispatches__title" id="home-dispatches-title">Behind the Files</span>
+                <span class="home-dispatches__summary" data-dispatch-summary>News and updates from Blackwood Publishing.</span>
+            </span>
+            <span class="home-dispatches__side">
+                <span class="home-dispatches__count" data-dispatch-count>…</span>
+                <span class="home-dispatches__chevron" aria-hidden="true">↑</span>
+            </span>
+        </button>
+    </h2>
+    <div class="home-dispatches__content" id="home-dispatch-content">
+        <p class="home-dispatches__status" role="status" aria-live="polite" data-dispatch-status>Checking the latest public updates…</p>
+        <div class="home-dispatches__grid" data-dispatch-grid role="region" aria-roledescription="carousel" aria-label="Public dispatches"></div>
+        <button class="button home-dispatches__retry" type="button" data-dispatch-retry hidden>Try updates again</button>
+        <p class="home-dispatches__member-note">For members-only dispatches, <a href="/pages/members.html#circle-panel-behindFiles">Read member dispatches</a> in the Archivists area.</p>
+        <noscript><p class="home-dispatches__intro">Enable JavaScript to load public updates, or visit <a href="/pages/members.html#circle-panel-behindFiles">the Archivists member area</a>.</p></noscript>
+    </div>
+</section>
+
+<dialog class="home-dispatch-dialog" id="home-dispatch-dialog" aria-labelledby="home-dispatch-dialog-title">
+    <div class="home-dispatch-dialog__bar"><button class="button" type="button" data-dispatch-close>Close update</button></div>
+    <p class="home-dispatch-dialog__meta" data-dispatch-meta></p>
+    <h2 id="home-dispatch-dialog-title" data-dispatch-title></h2>
+    <div class="home-dispatch-dialog__body" data-dispatch-body></div>
+</dialog>
+
+
 <!-- ARCHIVE PARTNERS -->
 <section class="archive-partners fade-in">
 
@@ -461,7 +503,7 @@
 </section>
 
 <!-- CLOSING -->
-<section class="closing-line fade-in" style="margin-top:120px;">
+<section class="closing-line fade-in">
 
     <p style="font-style:italic;">
         Some places remember who you were.
@@ -480,19 +522,18 @@
 </main>
 
 <!-- FOOTER -->
-<div style="height:40px;"></div>
 <div id="footer-placeholder"></div>
 <div class="sanare-motion-controls" hidden>
     <button class="sanare-motion-toggle" type="button" aria-pressed="false" hidden>Pause animation</button>
 </div>
 
 <!-- JS -->
-<script src="/js/header.js?v=20261122-author-charter-nav" defer></script>
+<script src="/js/header.js?v=20261211-cinematic" defer></script>
 <script src="/js/dispatches.js?v=20261107a" defer></script>
 <script src="/js/home-dispatches.js?v=20261107-panel" defer></script>
 <script src="/js/home-sale-banner.js?v=20261127" defer></script>
 
 <!-- header.js initializes the shared layout once; avoid resetting the hero on window load. -->
-<script src="/js/home-sanare-hero.js?v=20261211-footer" defer></script>
+<script src="/js/home-sanare-hero.js?v=20261211-cinematic" defer></script>
 </body>
 </html>
