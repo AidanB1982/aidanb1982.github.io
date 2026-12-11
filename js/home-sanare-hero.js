@@ -5,6 +5,8 @@
     const template = document.getElementById("sanare-hero-template");
     if (!host || !template || !document.body.classList.contains("home-page")) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const controls = document.querySelector(".sanare-motion-controls");
+    const button = controls?.querySelector(".sanare-motion-toggle");
     let enabled = true;
     let inView = true;
     let observed = null;
@@ -18,13 +20,13 @@
     function update() {
         const hero = host.querySelector(".hero[data-sanare-ready]");
         if (!hero) return;
-        const button = hero.querySelector(".sanare-motion-toggle");
         const allowed = enabled && !preference.matches;
         hero.dataset.sanareMotion = allowed && inView && !document.hidden ? "on" : "off";
         if (button) {
             button.hidden = preference.matches;
-            button.setAttribute("aria-pressed", String(allowed));
-            button.textContent = allowed ? "Atmospheric effects: on" : "Atmospheric effects: off";
+            controls.hidden = preference.matches;
+            button.setAttribute("aria-pressed", String(!allowed));
+            button.textContent = allowed ? "Pause atmospheric motion" : "Resume atmospheric motion";
         }
     }
     function attach() {
@@ -50,8 +52,8 @@
         }
         update();
     }
-    host.addEventListener("click", event => {
-        if (!event.target.closest(".sanare-motion-toggle") || preference.matches) return;
+    button?.addEventListener("click", () => {
+        if (preference.matches) return;
         enabled = !enabled;
         update();
     });
