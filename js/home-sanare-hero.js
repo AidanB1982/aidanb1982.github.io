@@ -26,7 +26,7 @@
             button.hidden = preference.matches;
             controls.hidden = preference.matches;
             button.setAttribute("aria-pressed", String(!allowed));
-            button.textContent = allowed ? "Pause atmospheric motion" : "Resume atmospheric motion";
+            button.textContent = allowed ? "Pause animation" : "Resume animation";
         }
     }
     function attach() {

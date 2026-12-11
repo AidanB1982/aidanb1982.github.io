@@ -44,7 +44,7 @@ test("Doctor fades slowly in both directions while the independent map glitch re
  assert.match(css,/from \{ opacity: \.56; \}/);
  assert.match(css,/to \{ opacity: \.035; \}/);
  assert.match(css,/29\.1% \{ opacity: \.08; transform: translateX\(-4px\)/);
- assert.match(html,/home-sanare-hero\.css\?v=20261211-slowfade/);
+ assert.match(html,/home-sanare-hero\.css\?v=20261211-footer/);
 });
 
 test("Composition keeps the control outside the hero, title balanced and apparition lower",()=>{
@@ -76,4 +76,14 @@ test("The doctor is not displaced, face mask stays readable and the shared heade
  assert.match(css,/76% 74% at 66% 40%, #000 55%, transparent 100%/);
  assert.match(css,/72% 72% at 50% 42%, #000 55%, transparent 100%/);
  assert.doesNotMatch(html,/await loadHeader\("hero"\)/);
+});
+
+test("Motion preference is at the page footer, never in the header or campaign",()=>{
+ const footer=html.indexOf('<div id="footer-placeholder"></div>');
+ const control=html.indexOf('<div class="sanare-motion-controls" hidden>');
+ assert.ok(footer>=0 && control>footer);
+ assert.equal((html.match(/class="sanare-motion-controls"/g)||[]).length,1);
+ assert.match(js,/button\.textContent = allowed \? "Pause animation" : "Resume animation"/);
+ assert.doesNotMatch(html,/Resume atmospheric motion|Pause atmospheric motion/);
+ assert.doesNotMatch(js,/Resume atmospheric motion|Pause atmospheric motion/);
 });

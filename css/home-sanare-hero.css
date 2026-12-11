@@ -136,10 +136,10 @@ body.home-page .sanare-actions .button {
 }
 body.home-page .sanare-actions .sanare-primary { background: #d4b88b; color: #1b140d; text-shadow: none; }
 body.home-page .sanare-actions .button:hover { border-color: #f3e5cb; background: #3c2c1e; color: #fff1dc; }
-/* Keep the motion preference outside the promotional composition. */
+/* Homepage-only motion preference in the footer, outside the promotional composition. */
 body.home-page .sanare-motion-controls {
     display: flex; justify-content: flex-end;
-    max-width: 1140px; margin: 0 auto; padding: 0 20px;
+    max-width: 1140px; margin: 0 auto; padding: 0 20px 12px;
 }
 body.home-page .sanare-motion-toggle {
     display: inline-flex; align-items: center; min-height: 44px;
