@@ -28,7 +28,7 @@ test("Existing public journeys remain present",()=>{
 test("Motion is decorative, opt-out available, script syntax valid",()=>{
  assert.doesNotThrow(()=>new vm.Script(js));
  assert.match(html,/sanare-atmosphere" aria-hidden="true"/);
- assert.match(html,/sanare-motion-toggle" type="button" aria-pressed="true" hidden/);
+ assert.match(html,/sanare-motion-toggle" type="button" aria-pressed="false" hidden/);
  assert.match(css,/prefers-reduced-motion: reduce/);
  assert.match(css,/animation: none !important/);
  assert.match(js,/document\.hidden/);
@@ -40,9 +40,20 @@ test("Motion is decorative, opt-out available, script syntax valid",()=>{
 test("Apparition is restrained: synchronized 45-second cycle, dark grading and brief low-opacity peak",()=>{
  assert.match(css,/sanare-presence 45s linear infinite/);
  assert.match(css,/sanare-tear 45s linear infinite/);
- assert.match(css,/brightness\(\.46\) contrast\(1\.02\)/);
- assert.match(css,/29\.1%, 29\.5% \{ opacity: \.27;/);
+ assert.match(css,/brightness\(\.34\) contrast\(1\.02\)/);
+ assert.match(css,/29\.1%, 29\.5% \{ opacity: \.23;/);
  assert.match(css,/28%, 30\.8%, 100% \{ opacity: 0;/);
  assert.match(css,/29\.1% \{ opacity: \.08; transform: translateX\(-4px\)/);
- assert.match(html,/home-sanare-hero\.css\?v=20261211-quiet/);
+ assert.match(html,/home-sanare-hero\.css\?v=20261211-composition/);
+});
+
+test("Composition keeps the control outside the hero, title balanced and apparition lower",()=>{
+ const template=html.match(/<template id="sanare-hero-template">([\s\S]*?)<\/template>/)[1];
+ assert.doesNotMatch(template,/sanare-motion-toggle/);
+ assert.match(html,/<div class="sanare-motion-controls" hidden>/);
+ assert.match(js,/button\?\.addEventListener\("click"/);
+ assert.match(css,/inset: 30% 3% -9% 48%/);
+ assert.match(css,/inset: 38% 0 -6%/);
+ assert.match(css,/flex-wrap: nowrap; justify-content: center; align-items: baseline/);
+ assert.match(css,/flex-direction: column; align-items: center/);
 });
