@@ -37,14 +37,14 @@ test("Motion is decorative, opt-out available, script syntax valid",()=>{
  assert.doesNotMatch(html,/autoplay/);
 });
 
-test("Apparition is restrained: synchronized 45-second cycle, recognisable dark grading and steady reveal",()=>{
- assert.match(css,/sanare-presence 45s linear infinite/);
+test("Doctor fades slowly in both directions while the independent map glitch remains brief",()=>{
+ assert.match(css,/sanare-presence 120s ease-in-out infinite alternate/);
  assert.match(css,/sanare-tear 45s linear infinite/);
  assert.match(css,/brightness\(\.68\) contrast\(1\.12\)/);
- assert.match(css,/29%, 33% \{ opacity: \.56;/);
- assert.match(css,/28%, 34%, 100% \{ opacity: 0;/);
+ assert.match(css,/from \{ opacity: \.56; \}/);
+ assert.match(css,/to \{ opacity: \.035; \}/);
  assert.match(css,/29\.1% \{ opacity: \.08; transform: translateX\(-4px\)/);
- assert.match(html,/home-sanare-hero\.css\?v=20261211-visible/);
+ assert.match(html,/home-sanare-hero\.css\?v=20261211-slowfade/);
 });
 
 test("Composition keeps the control outside the hero, title balanced and apparition lower",()=>{
@@ -58,15 +58,15 @@ test("Composition keeps the control outside the hero, title balanced and apparit
  assert.match(css,/flex-direction: column; align-items: center/);
 });
 
-test("The doctor holds at a recognisable opacity for 1.8 seconds without extending the glitch",()=>{
- const presence=css.match(/@keyframes sanare-presence \{([\s\S]*?)\n\}/)[1];
- const fade=presence.match(/0%, ([\d.]+)%, ([\d.]+)%, 100%/);
- const peak=presence.match(/([\d.]+)%, ([\d.]+)% \{ opacity: \.56;/);
- const duration=Number(css.match(/animation: sanare-presence (\d+)s/)[1]);
- const visible=(Number(fade[2])-Number(fade[1]))*duration/100;
- const hold=(Number(peak[2])-Number(peak[1]))*duration/100;
- assert.ok(Math.abs(visible-2.7)<.001);
- assert.ok(Math.abs(hold-1.8)<.001);
+test("The permanent doctor starts visible, pauses without resetting and remains static in reduced motion",()=>{
+ const rule=css.match(/body\.home-page \.sanare-apparition \{([\s\S]*?)\n\}/)[1];
+ assert.match(rule,/background-image: url\("\/assets\/PlagueDoctor\.png"\)/);
+ assert.match(rule,/opacity: \.56;/);
+ assert.match(rule,/animation-play-state: paused;/);
+ assert.match(css,/\.hero\[data-sanare-motion="on"\] \.sanare-apparition \{\s*animation-play-state: running;/);
+ const reduced=css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+ assert.match(reduced,/\.sanare-apparition \{ opacity: \.56; \}/);
+ assert.doesNotMatch(reduced,/\.sanare-apparition[^{}]*\{[^}]*display: none/);
  assert.match(css,/0%, 28\.8%, 30%, 100% \{ opacity: 0;/);
 });
 

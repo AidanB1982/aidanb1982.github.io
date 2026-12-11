@@ -47,11 +47,10 @@ body.home-page .sanare-apparition {
     filter: grayscale(1) sepia(.75) brightness(.68) contrast(1.12);
     -webkit-mask-image: radial-gradient(ellipse 76% 74% at 66% 40%, #000 55%, transparent 100%);
     mask-image: radial-gradient(ellipse 76% 74% at 66% 40%, #000 55%, transparent 100%);
-    opacity: 0;
-}
-/* Only motion-enabled, visible heroes request the original full-resolution PNG. */
-body.home-page .hero[data-sanare-motion="on"] .sanare-apparition {
     background-image: url("/assets/PlagueDoctor.png");
+    opacity: .56;
+    animation: sanare-presence 120s ease-in-out infinite alternate;
+    animation-play-state: paused;
 }
 body.home-page .sanare-interference {
     position: absolute; inset: 0;
@@ -65,7 +64,7 @@ body.home-page .hero[data-sanare-motion="on"] .sanare-haze {
     animation: sanare-drift 28s ease-in-out infinite alternate;
 }
 body.home-page .hero[data-sanare-motion="on"] .sanare-apparition {
-    animation: sanare-presence 45s linear infinite;
+    animation-play-state: running;
 }
 body.home-page .hero[data-sanare-motion="on"] .sanare-interference {
     animation: sanare-tear 45s linear infinite;
@@ -74,11 +73,11 @@ body.home-page .hero[data-sanare-motion="on"] .sanare-interference {
     from { transform: translateX(-2%); }
     to { transform: translateX(3%); }
 }
-/* A readable, steady apparition: 450ms rise, 1.8s hold, 450ms fall.
-   The separate map tear remains brief; the doctor never flickers or jumps. */
+/* Begin with the established hero composition. Fade almost away over two
+   minutes, then return over the next two. Never blink or disappear fully. */
 @keyframes sanare-presence {
-    0%, 28%, 34%, 100% { opacity: 0; }
-    29%, 33% { opacity: .56; }
+    from { opacity: .56; }
+    to { opacity: .035; }
 }
 @keyframes sanare-tear {
     0%, 28.8%, 30%, 100% { opacity: 0; transform: translateX(0); }
@@ -181,5 +180,6 @@ body.home-page .sanare-motion-toggle[hidden] { display: none; }
     body.home-page .hero[data-sanare-motion="on"] .sanare-atmosphere * {
         animation: none !important; transition: none !important;
     }
-    body.home-page .sanare-apparition, body.home-page .sanare-interference { display: none; }
+    body.home-page .sanare-apparition { opacity: .56; }
+    body.home-page .sanare-interference { display: none; }
 }
