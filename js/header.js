@@ -219,6 +219,10 @@
                     role="menu"
                     aria-label="New releases"
                 >
+                    <a href="/pages/sanare-per-mortem.html" role="menuitem" class="blackwood-dropdown-feature" aria-label="Sanare per Mortem, forthcoming novel by Aidan Blackwood">
+                        <span class="blackwood-dropdown-title">SANARE PER MORTEM</span>
+                        <span class="blackwood-dropdown-subtitle">Forthcoming · To Heal Through Death</span>
+                    </a>
                     <a
                         href="/pages/holdfast.html"
                         role="menuitem"

@@ -1,0 +1,35 @@
+/* Dedicated Sanare campaign content. Shared hero is intentionally unchanged. */
+body.sanare-page {--sanare-ink:#eee3d0;--sanare-muted:#c7bcaa;--sanare-gold:#d4b88b;--sanare-line:#b89a6552;}
+body.sanare-page .sanare-story {position:relative;background:radial-gradient(ellipse at 50% 0%,#251e155e,transparent 36rem),#080706;color:var(--sanare-ink);padding:0 clamp(18px,5vw,64px) clamp(36px,6vw,80px);}
+body.sanare-page .sanare-story section {scroll-margin-top:24px;}
+body.sanare-page .sanare-motion-controls {max-width:1100px;padding:0 0 8px;}
+body.sanare-page .sanare-introduction {max-width:760px;margin:auto;padding:clamp(40px,7vw,90px) 0 clamp(52px,8vw,100px);}
+body.sanare-page .sanare-section-kicker {font:600 11px/1.7 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--sanare-gold);margin:0 0 18px;text-align:center;}
+body.sanare-page .sanare-section-kicker::before {content:"";display:block;width:44px;height:1px;background:var(--sanare-gold);margin:0 auto 22px;}
+body.sanare-page .sanare-story h2 {font:400 clamp(30px,4.5vw,54px)/1.16 Georgia,"Times New Roman",serif;color:var(--sanare-ink);text-wrap:balance;letter-spacing:-.02em;text-transform:none;text-align:center;margin:0 auto 30px;}
+body.sanare-page .sanare-copy {max-width:65ch;margin:0 auto;font:400 clamp(17px,1.65vw,20px)/1.8 Georgia,"Times New Roman",serif;color:var(--sanare-muted);}
+body.sanare-page .sanare-copy p {margin:0 0 1.25em;}
+body.sanare-page .sanare-copy p:last-child {margin-bottom:0;}
+body.sanare-page .sanare-copy .sanare-inscription {border-block:1px solid var(--sanare-line);padding:22px 0;margin:30px 0;text-align:center;font:italic 400 clamp(21px,3vw,29px)/1.5 Georgia,serif;color:var(--sanare-gold);}
+body.sanare-page .sanare-inscription span {display:block;font-size:.7em;}
+body.sanare-page .sanare-future {max-width:1100px;margin:0 auto;padding:clamp(30px,5vw,64px) clamp(18px,4vw,44px);border:1px solid var(--sanare-line);background:linear-gradient(135deg,#19150f,#100e0b);}
+body.sanare-page .sanare-future > p:not(.sanare-section-kicker),body.sanare-page .sanare-letters > p:not(.sanare-section-kicker) {max-width:60ch;margin:0 auto 24px;font:400 17px/1.7 Georgia,serif;color:var(--sanare-muted);text-align:center;}
+body.sanare-page .sanare-future-topics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:32px 0 22px;}
+body.sanare-page .sanare-future-topics > div {min-width:0;border-top:1px solid var(--sanare-line);padding:20px 8px 8px;text-align:center;}
+body.sanare-page .sanare-future-topics span {display:block;font:400 14px/1.5 Georgia,serif;color:var(--sanare-gold);letter-spacing:.13em;}
+body.sanare-page .sanare-future-topics h3 {font:400 26px/1.2 Georgia,serif;color:var(--sanare-ink);margin:12px 0 8px;letter-spacing:0;}
+body.sanare-page .sanare-future-topics p {font:400 14px/1.6 system-ui,sans-serif;color:var(--sanare-muted);margin:0;}
+body.sanare-page .sanare-story p.sanare-future-note {font:400 13px/1.6 system-ui,sans-serif;color:var(--sanare-muted);margin:16px auto 0;}
+body.sanare-page .sanare-letters {max-width:760px;margin:0 auto;text-align:center;padding:clamp(52px,8vw,100px) 0;}
+body.sanare-page .sanare-letters a.sanare-letter-button,body.sanare-page .sanare-letters a.sanare-letter-button:visited {background:linear-gradient(175deg,#70502b,#3d2815);border:1px solid #c3a16d;color:#fff2dc;border-radius:3px;min-height:48px;padding:12px 24px;opacity:1;}
+body.sanare-page .sanare-letters a.sanare-letter-button:is(:hover,:focus-visible) {background:linear-gradient(175deg,#805c32,#49311a);border-color:#e6c692;color:#fff6e5;}
+body.sanare-page .sanare-return {max-width:760px;margin:auto;border-top:1px solid var(--sanare-line);padding-top:32px;text-align:center;}
+body.sanare-page .sanare-return p {font:italic 400 clamp(20px,3vw,30px)/1.4 Georgia,serif;color:var(--sanare-ink);margin:0 0 12px;text-wrap:balance;}
+body.sanare-page .sanare-return a {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--sanare-gold);font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;}
+@media(max-width:620px) {
+    body.sanare-page .sanare-future-topics {grid-template-columns:1fr;gap:0;}
+    body.sanare-page .sanare-future-topics > div {padding:18px 0;}
+    body.sanare-page .sanare-copy {line-height:1.75;}
+    body.sanare-page .sanare-inscription span {margin-top:4px;}
+    body.sanare-page .sanare-letters a.sanare-letter-button {width:min(100%,340px);}
+}
