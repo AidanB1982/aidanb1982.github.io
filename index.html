@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="/css/home-indie-bookshops.css?v=20261122">
     <link rel="stylesheet" href="/css/home-sale-banner.css?v=20261127">
     <link rel="preload" as="image" href="/assets/OldEdinburgh.jpg">
-    <link rel="stylesheet" href="/css/home-sanare-hero.css?v=20261211-hold">
+    <link rel="stylesheet" href="/css/home-sanare-hero.css?v=20261211-visible">
 </head>
 
 <body class="home-page">
@@ -492,31 +492,7 @@
 <script src="/js/home-dispatches.js?v=20261107-panel" defer></script>
 <script src="/js/home-sale-banner.js?v=20261127" defer></script>
 
-<script>
-window.addEventListener("load", async () => {
-
-    if (typeof loadHeader !== "function") {
-        console.error("Header failed to load");
-        return;
-    }
-
-    await loadHeader("hero");
-
-    if (typeof initFadeIn === "function") {
-        initFadeIn();
-    }
-
-    if (typeof initReviewRotator === "function") {
-        initReviewRotator();
-    }
-
-    if (typeof initQuotes === "function") {
-        initQuotes();
-    }
-
-});
-</script>
-
+<!-- header.js initializes the shared layout once; avoid resetting the hero on window load. -->
 <script src="/js/home-sanare-hero.js?v=20261211-composition" defer></script>
 </body>
 </html>
