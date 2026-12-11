@@ -76,8 +76,8 @@ body.home-page .hero[data-sanare-motion="on"] .sanare-interference {
 }
 /* One brief low-contrast dissolve per cycle. No strobe, full-screen flash or text movement. */
 @keyframes sanare-presence {
-    0%, 28%, 30.8%, 100% { opacity: 0; transform: translateX(0); }
-    29.1%, 29.5% { opacity: .23; transform: translateX(-2px); }
+    0%, 28%, 32.4%, 100% { opacity: 0; transform: translateX(0); }
+    28.7%, 31.7% { opacity: .23; transform: translateX(-2px); }
 }
 @keyframes sanare-tear {
     0%, 28.8%, 30%, 100% { opacity: 0; transform: translateX(0); }
