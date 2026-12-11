@@ -12,10 +12,10 @@ body.home-page .sanare-atmosphere::before {
     content:"";position:absolute;inset:-2%;
     background:linear-gradient(90deg,#100d09db 0%,#17120c9c 42%,#15100a5e 75%,#100d09a8 100%),
       url("/assets/OldEdinburgh.jpg") center 48%/cover no-repeat;
-    transform:scale(1.02);
+    transform:scale(1.02);animation:sanare-map 95s ease-in-out infinite alternate paused;
 }
 body.home-page .sanare-haze {
-    position:absolute;inset:-10%;opacity:.65;
+    position:absolute;inset:-10%;opacity:.65;animation:sanare-drift 28s ease-in-out infinite alternate paused;
     background:radial-gradient(ellipse at 68% 45%,#a78d6338,transparent 46%),
       radial-gradient(ellipse at 13% 75%,#82705b26,transparent 37%);
 }
@@ -29,13 +29,13 @@ body.home-page .sanare-apparition {
     animation:sanare-presence 120s ease-in-out infinite alternate paused;
 }
 body.home-page .sanare-interference {
-    position:absolute;inset:0;opacity:0;clip-path:inset(42% 0 47% 0);
+    position:absolute;inset:0;opacity:0;clip-path:inset(42% 0 47% 0);animation:sanare-tear 45s linear infinite paused;
     background:linear-gradient(#100d0b99,#100d0b99),url("/assets/OldEdinburgh.jpg") center 48%/cover;
 }
-body.home-page .hero[data-sanare-motion="on"] .sanare-atmosphere::before {animation:sanare-map 95s ease-in-out infinite alternate;}
-body.home-page .hero[data-sanare-motion="on"] .sanare-haze {animation:sanare-drift 28s ease-in-out infinite alternate;}
+body.home-page .hero[data-sanare-motion="on"] .sanare-atmosphere::before {animation-play-state:running;}
+body.home-page .hero[data-sanare-motion="on"] .sanare-haze {animation-play-state:running;}
 body.home-page .hero[data-sanare-motion="on"] .sanare-apparition {animation-play-state:running;}
-body.home-page .hero[data-sanare-motion="on"] .sanare-interference {animation:sanare-tear 45s linear infinite;}
+body.home-page .hero[data-sanare-motion="on"] .sanare-interference {animation-play-state:running;}
 @keyframes sanare-map {from{transform:scale(1.02)}to{transform:scale(1.06) translate(-.6%,.4%)}}
 @keyframes sanare-drift {from{transform:translateX(-2%)}to{transform:translateX(3%)}}
 @keyframes sanare-presence {from{opacity:.78}to{opacity:.045}}
@@ -102,7 +102,7 @@ body.home-page .sanare-motion-controls[hidden],body.home-page .sanare-motion-tog
     body.home-page #header-placeholder .hero-inner {padding-inline:clamp(16px,4vw,42px)!important;}
     body.home-page .sanare-masthead .blackwood-mobile-toggle:not([hidden]) {display:inline-flex;}
     body.home-page #header-placeholder .hero .blackwood-nav {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;border:1px solid #b59b703d;padding:8px 14px;background:#15110df5;max-width:640px;}
-    body.home-page #header-placeholder .hero:has(.blackwood-mobile-toggle:not([hidden])):not(.mobile-menu-open) .blackwood-nav {display:none!important;}
+    body.home-page #header-placeholder .hero.home-menu-ready:not(.mobile-menu-open) .blackwood-nav {display:none!important;}
     body.home-page #header-placeholder .hero .blackwood-nav-item {display:block!important;width:100%!important;}
     body.home-page #header-placeholder .hero .blackwood-nav-link {display:flex!important;justify-content:space-between;width:100%!important;padding:8px 10px;text-align:left;font-size:12px!important;letter-spacing:.11em!important;}
     body.home-page #header-placeholder .hero .blackwood-nav-link::after {display:none;}
