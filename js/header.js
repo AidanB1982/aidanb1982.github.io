@@ -91,9 +91,11 @@
                 document.getElementById("footer-placeholder");
 
             if (headerContainer) {
-                const headerHTML = await fetchSharedHtml(`/${file}`);
-
-                headerContainer.innerHTML = headerHTML;
+                // The homepage renders its campaign and fallback nav directly in HTML.
+                if (!headerContainer.querySelector("[data-home-static]")) {
+                    const headerHTML = await fetchSharedHtml(`/${file}`);
+                    headerContainer.innerHTML = headerHTML;
+                }
 
                 initBlackwoodDropdownNav(headerContainer);
                 initBlackwoodMobileNav(headerContainer);
@@ -537,7 +539,7 @@
         if (!headerContainer) return;
 
         const header =
-            headerContainer.querySelector(".simple-header");
+            headerContainer.querySelector(".simple-header, .hero[data-home-static]");
 
         const toggle =
             headerContainer.querySelector(".blackwood-mobile-toggle");
@@ -550,9 +552,10 @@
         // Progressive enhancement: the control becomes usable once handlers exist.
         // The desktop media query keeps it out of the desktop layout.
         toggle.hidden = false;
+        if (header.matches("[data-home-static]")) header.classList.add("home-menu-ready");
 
         const mobileQuery =
-            window.matchMedia("(max-width: 1024px)");
+            window.matchMedia(header.matches("[data-home-static]") ? "(max-width: 1180px)" : "(max-width: 1024px)");
 
         function closeDropdowns() {
             nav.querySelectorAll(
@@ -627,7 +630,7 @@
             if (
                 mobileQuery.matches &&
                 header.classList.contains("mobile-menu-open") &&
-                !header.contains(event.target)
+                !(header.matches("[data-home-static]") ? nav.contains(event.target) || toggle.contains(event.target) : header.contains(event.target))
             ) {
                 setMenuOpen(false);
             }
