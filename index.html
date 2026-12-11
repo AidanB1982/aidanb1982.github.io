@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="/css/home-dispatches.css?v=20261107-panel">
     <link rel="stylesheet" href="/css/home-indie-bookshops.css?v=20261122">
     <link rel="stylesheet" href="/css/home-sale-banner.css?v=20261127">
+    <link rel="preload" as="image" href="/assets/OldEdinburgh.jpg">
+    <link rel="stylesheet" href="/css/home-sanare-hero.css?v=20261211-doctor">
 </head>
 
 <body class="home-page">
@@ -31,6 +33,34 @@
 
 <!-- HEADER -->
 <div id="header-placeholder"></div>
+
+<!-- Home-only forthcoming-book campaign; no manuscript material. -->
+<template id="sanare-hero-template">
+    <div class="sanare-atmosphere" aria-hidden="true">
+        <div class="sanare-haze"></div>
+        <div class="sanare-apparition"></div>
+        <div class="sanare-interference"></div>
+    </div>
+    <div class="sanare-campaign">
+        <p class="sanare-eyebrow">A forthcoming novel from Blackwood Publishing</p>
+        <p class="sanare-title"><span>Sanare</span> <small>per</small> <span>Mortem</span></p>
+        <p class="sanare-translation">To Heal Through Death</p>
+        <p class="sanare-tagline">Some things were buried for a reason.</p>
+        <p class="sanare-byline">Historical supernatural horror by Aidan Blackwood</p>
+        <div class="sanare-actions">
+            <a href="/pages/newsletter.html" class="button sanare-primary">Follow the first signs</a>
+            <a href="/pages/start-here.html" class="button">Explore Blackwood's books</a>
+        </div>
+        <button class="sanare-motion-toggle" type="button" aria-pressed="true" hidden>Atmospheric effects: on</button>
+    </div>
+</template>
+<noscript><section class="sanare-campaign" aria-label="Forthcoming novel">
+    <p class="sanare-title">Sanare per Mortem</p>
+    <p class="sanare-translation">To Heal Through Death</p>
+    <p class="sanare-tagline">Some things were buried for a reason.</p>
+    <p class="sanare-byline">A forthcoming novel by Aidan Blackwood</p>
+    <div class="sanare-actions"><a class="button sanare-primary" href="/pages/newsletter.html">Follow the first signs</a></div>
+</section></noscript>
 
 <!-- BLACK FRIDAY / CYBER MONDAY OFFER -->
 <section
@@ -485,5 +515,6 @@ window.addEventListener("load", async () => {
 });
 </script>
 
+<script src="/js/home-sanare-hero.js?v=20261211" defer></script>
 </body>
 </html>
