@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 640">
+<title>Decorative plague doctor silhouette</title>
+<defs>
+  <linearGradient id="coat" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#2a211a"/><stop offset="1" stop-color="#080706"/></linearGradient>
+  <linearGradient id="mask" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#8b7a60"/><stop offset=".6" stop-color="#4b4033"/><stop offset="1" stop-color="#191511"/></linearGradient>
+  <radialGradient id="fade" cx=".5" cy=".4" r=".66"><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+  <mask id="edge"><rect width="420" height="640" fill="url(#fade)"/></mask>
+</defs>
+<g mask="url(#edge)" transform="translate(420 0) scale(-1 1)">
+  <path d="M59 640C71 506 80 354 148 303L182 263 276 273 326 331C385 392 397 519 418 640Z" fill="url(#coat)" stroke="#584735" stroke-width="2"/>
+  <path d="M155 303L207 376 187 640H107L141 353M276 289L230 379 286 640H372L320 343" fill="#100e0c" stroke="#40352b" stroke-width="3"/>
+  <path d="M142 184C129 104 162 67 226 66 290 64 320 112 301 193L296 265 257 306 191 295 156 260Z" fill="#191511"/>
+  <path d="M144 188C130 158 104 155 72 150 48 146 57 127 100 120L142 115 156 49Q222 23 288 53L308 122Q355 124 377 143 391 158 342 170L306 177Q215 156 144 188Z" fill="#100d0b" stroke="#4c3b2d" stroke-width="3"/>
+  <path d="M153 111Q222 93 305 120L306 135Q220 110 147 130Z" fill="#423328"/>
+  <path d="M156 180Q183 165 220 183L259 207 292 233 353 254 326 269 253 276 197 253 164 229Z" fill="url(#mask)" stroke="#65533e" stroke-width="3"/>
+  <path d="M213 184Q247 187 263 209L284 230 336 250 303 260 253 253 218 230Z" fill="#8c795c" opacity=".35"/>
+  <ellipse cx="205" cy="206" rx="23" ry="25" fill="#110e0b" stroke="#a08b68" stroke-width="5"/>
+  <ellipse cx="205" cy="206" rx="14" ry="16" fill="#090807" stroke="#46392c" stroke-width="2"/>
+  <path d="M175 180L156 175 145 216 168 226M234 239L259 254 310 260" fill="none" stroke="#241d16" stroke-width="3"/>
+  <path d="M155 270L179 307 217 329 271 299 286 269 253 288 208 279Z" fill="#16120e"/>
+  <path d="M208 378L218 640M145 359L115 586M314 354L360 590" stroke="#574535" stroke-width="2" opacity=".45" fill="none"/>
+  <g fill="#867053" opacity=".5"><circle cx="222" cy="415" r="4"/><circle cx="220" cy="450" r="4"/><circle cx="219" cy="485" r="4"/></g>
+</g>
+</svg>
