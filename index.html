@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="/css/home-indie-bookshops.css?v=20261122">
     <link rel="stylesheet" href="/css/home-sale-banner.css?v=20261127">
     <link rel="preload" as="image" href="/assets/OldEdinburgh.jpg">
-    <link rel="stylesheet" href="/css/home-sanare-hero.css?v=20261211-slowfade">
+    <link rel="stylesheet" href="/css/home-sanare-hero.css?v=20261211-footer">
 </head>
 
 <body class="home-page">
@@ -33,9 +33,6 @@
 
 <!-- HEADER -->
 <div id="header-placeholder"></div>
-<div class="sanare-motion-controls" hidden>
-    <button class="sanare-motion-toggle" type="button" aria-pressed="false" hidden>Pause atmospheric motion</button>
-</div>
 
 <!-- Home-only forthcoming-book campaign; no manuscript material. -->
 <template id="sanare-hero-template">
@@ -485,6 +482,9 @@
 <!-- FOOTER -->
 <div style="height:40px;"></div>
 <div id="footer-placeholder"></div>
+<div class="sanare-motion-controls" hidden>
+    <button class="sanare-motion-toggle" type="button" aria-pressed="false" hidden>Pause animation</button>
+</div>
 
 <!-- JS -->
 <script src="/js/header.js?v=20261122-author-charter-nav" defer></script>
@@ -493,6 +493,6 @@
 <script src="/js/home-sale-banner.js?v=20261127" defer></script>
 
 <!-- header.js initializes the shared layout once; avoid resetting the hero on window load. -->
-<script src="/js/home-sanare-hero.js?v=20261211-composition" defer></script>
+<script src="/js/home-sanare-hero.js?v=20261211-footer" defer></script>
 </body>
 </html>
