@@ -41,8 +41,17 @@ body.home-page .sanare-haze {
 }
 body.home-page .sanare-apparition {
     position: absolute; inset: 0;
-    background: url("/assets/sanare-doctor-silhouette.svg") 88% 68% / auto min(86%, 750px) no-repeat;
+    background-position: 88% 64%;
+    background-size: auto min(86%, 750px);
+    background-repeat: no-repeat;
+    filter: grayscale(1) sepia(.8) brightness(.59) contrast(1.08);
+    -webkit-mask-image: radial-gradient(ellipse 43% 61% at 76% 53%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 43% 61% at 76% 53%, #000 35%, transparent 100%);
     opacity: 0;
+}
+/* Only motion-enabled, visible heroes request the original full-resolution PNG. */
+body.home-page .hero[data-sanare-motion="on"] .sanare-apparition {
+    background-image: url("/assets/PlagueDoctor.png");
 }
 body.home-page .sanare-interference {
     position: absolute; inset: 0;
@@ -67,9 +76,8 @@ body.home-page .hero[data-sanare-motion="on"] .sanare-interference {
 }
 /* One brief low-contrast dissolve per cycle. No strobe, full-screen flash or text movement. */
 @keyframes sanare-presence {
-    0%, 28%, 33%, 100% { opacity: 0; }
-    29.5% { opacity: .48; }
-    30.5% { opacity: .48; }
+    0%, 28%, 33%, 100% { opacity: 0; transform: translateX(0); }
+    29.5%, 30.5% { opacity: .40; transform: translateX(-3px); }
 }
 @keyframes sanare-tear {
     0%, 28%, 33%, 100% { opacity: 0; transform: translateX(0); }
@@ -141,7 +149,12 @@ body.home-page .sanare-motion-toggle[hidden] { display: none; }
         background-position: center, center, 55% 50%, center;
     }
     body.home-page .sanare-interference { background-position: center, 55% 50%; }
-    body.home-page .sanare-apparition { background-position: 92% 64%; background-size: auto 66%; }
+    body.home-page .sanare-apparition {
+        background-position: 50% 58%;
+        background-size: contain;
+        -webkit-mask-image: radial-gradient(ellipse 56% 53% at 50% 50%, #000 34%, transparent 100%);
+        mask-image: radial-gradient(ellipse 56% 53% at 50% 50%, #000 34%, transparent 100%);
+    }
     body.home-page .sanare-campaign { margin-top: 10px; padding-inline: 10px; }
     body.home-page .sanare-actions .button { flex: 1 1 190px; max-width: 280px; }
 }

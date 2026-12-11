@@ -5,10 +5,16 @@ import vm from "node:vm";
 const html=fs.readFileSync("index.html","utf8");
 const css=fs.readFileSync("css/home-sanare-hero.css","utf8");
 const js=fs.readFileSync("js/home-sanare-hero.js","utf8");
-test("Original map and standalone vector are local, homepage-only and present",()=>{
- for (const asset of ["assets/OldEdinburgh.jpg","assets/sanare-doctor-silhouette.svg"]) assert.ok(fs.statSync(asset).size>100);
+test("Original map and supplied plague doctor PNG are local, homepage-only and present",()=>{
+ for (const asset of ["assets/OldEdinburgh.jpg","assets/PlagueDoctor.png"]) assert.ok(fs.statSync(asset).size>100);
  assert.match(css,/body\.home-page #header-placeholder \.hero/);
  assert.match(css,/url\("\/assets\/OldEdinburgh\.jpg"\)/);
+ assert.match(css,/url\("\/assets\/PlagueDoctor\.png"\)/);
+ assert.doesNotMatch(css,/sanare-doctor-silhouette\.svg/);
+ assert.match(css,/mask-image:\s*radial-gradient/);
+ assert.match(css,/filter:\s*grayscale\(1\) sepia/);
+ const png = fs.readFileSync("assets/PlagueDoctor.png");
+ assert.deepEqual([...png.subarray(0,8)],[137,80,78,71,13,10,26,10]);
  assert.doesNotMatch(css,/forest\.png/);
  assert.match(html,/home-sanare-hero\.css/);
  assert.match(html,/home-sanare-hero\.js/);
