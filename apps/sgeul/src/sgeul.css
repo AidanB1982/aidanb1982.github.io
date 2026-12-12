@@ -672,10 +672,18 @@ html[data-sgeul-display="eink"] #indies-map .indies-reference-label { color:#000
   #indies .indies-map-link { margin-left:0; }
 }
 
-/* Creative is absent unless the independent native capability is available. */
-#creative-nav[hidden],#creative-home[hidden]{display:none!important}
-.app-nav:has(#creative-nav:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
-#creative-home{text-align:left;display:flex;flex-direction:column;gap:8px}
-#creative-home strong{font-size:1.2rem}
-#creative-status:empty{display:none}
-@media(max-width:420px){.app-nav:has(#creative-nav:not([hidden])) button{font-size:10px;padding-inline:2px;min-width:0;overflow-wrap:anywhere}}
+/* Creative is an author workspace, not a sixth application tab. */
+.creative-author-space { margin: 18px 0; padding: 16px; border: 1px solid var(--gold); border-radius: 12px; }
+.creative-author-space h3 { margin: 4px 0; }
+#creative-status:empty,#home-status:empty { display: none; }
+
+/* Leaflet measures popup content; give its card a stable width, no icon
+   column and no inherited list/grid sizing from directory result cards. */
+#indies-map .indies-shop-popup .leaflet-popup-content { margin: 13px 18px; max-width: none; }
+#indies-map .indies-shop-popup .indies-results { display: block; width: 100%; min-width: 0; padding: 0; margin: 0; }
+#indies-map .indies-shop-popup .indies-results li { width: 100%; min-width: 0; padding: 10px; margin: 0; }
+#indies-map .indies-shop-popup .indies-results li + li { margin-top: 8px; }
+#indies-map .indies-popup-heading { display: block; min-width: 0; }
+#indies-map .indies-shop-popup .indies-card-heading :is(h3,p) { white-space: normal; word-break: normal; overflow-wrap: break-word; }
+#indies-map .indies-shop-popup .indies-actions { gap: 8px; }
+#indies-map .indies-shop-popup .indies-actions a { color: #304c60; text-decoration: underline; }
