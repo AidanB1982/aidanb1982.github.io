@@ -62,8 +62,8 @@ export function createIndies(root, openExternal) {
   function profile(shop, inMap = false) {
     const card = document.createElement("li");
     const heading = document.createElement("div");
-    heading.className = "indies-card-heading";
-    heading.append(select("shop-icon").content.cloneNode(true));
+    heading.className = inMap ? "indies-card-heading indies-popup-heading" : "indies-card-heading";
+    if (!inMap) heading.append(select("shop-icon").content.cloneNode(true));
     const body = document.createElement("div");
     const title = document.createElement("h3");
     title.textContent = shop.name;
@@ -100,6 +100,11 @@ export function createIndies(root, openExternal) {
     return card;
   }
 
+  function popupOptions() {
+    const width = Math.max(80, Math.min(260, map.getSize().x - 58));
+    return { minWidth: width, maxWidth: width, maxHeight: Math.max(80, Math.min(260, map.getSize().y - 80)), className: "indies-shop-popup" };
+  }
+
   function drawMap() {
     if (!map || !mapPanel.open || root.hidden) return;
     markers.clearLayers();
@@ -121,7 +126,7 @@ export function createIndies(root, openExternal) {
           list.className = "indies-results";
           list.append(...cluster.shops.map(shop => profile(shop, true)));
           return list;
-        }, { maxHeight: 260, maxWidth: 280 });
+        }, popupOptions());
         for (const shop of cluster.shops) shopMarkers.set(shop, marker);
         marker.on("click", () => {
           if (map.getZoom() < map.getMaxZoom()) {
@@ -140,7 +145,7 @@ export function createIndies(root, openExternal) {
         const marker = L.marker(coordinates, {
           title: shop.name, alt: shop.name,
           icon: L.divIcon({className: "indies-pin", html: "", iconSize: [18,18], iconAnchor: [9,9]}),
-        }).bindPopup(detail, { maxHeight: 260, maxWidth: 280 }).addTo(markers);
+        }).bindPopup(detail, popupOptions()).addTo(markers);
         shopMarkers.set(shop, marker);
         marker.getElement()?.setAttribute("aria-label", shop.name);
       }
