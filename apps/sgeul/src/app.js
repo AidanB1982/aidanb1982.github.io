@@ -1,4 +1,5 @@
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
+import { createCreativeEntry } from "./creative-entry.js";
 import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
 import { client } from "./client.js";
@@ -39,7 +40,21 @@ let connectivityReady = false;
 let user = null,
   view = "home",
   busy = false,
-  epoch = 0;
+  epoch = 0,
+  signingOut = false;
+const creativeProvider = Capacitor.isNativePlatform() && Capacitor.isPluginAvailable("SgeulCreative")
+  ? registerPlugin("SgeulCreative") : null;
+const creative = createCreativeEntry({
+  provider: creativeProvider, subject: () => signingOut ? null : (user?.id ?? null),
+  render: (visible, pending) => {
+    for (const id of ["creative-nav", "creative-home"]) {
+      $(id).hidden = !visible; $(id).disabled = pending;
+    }
+  },
+  report: message => { $("creative-status").textContent = message; }
+});
+for (const id of ["creative-nav", "creative-home"])
+  $(id).onclick = () => { $("creative-status").textContent = ""; void creative.open(); };
 export { openExternal };
 function showView(next) {
   const changed = view !== next;
@@ -63,8 +78,9 @@ function connection() {
   $("connection").hidden = isOnline();
 }
 async function loadAccount() {
-  if (!connectivityReady) return;
+  if (!connectivityReady || signingOut) return;
   const current = ++epoch;
+  creative.clear();
   if (isOnline()) {
     const { data, error } = await client.auth.getSession();
     if (current !== epoch) return;
@@ -95,6 +111,7 @@ async function loadAccount() {
   $("account-email").textContent = user.email || "";
   $("reader-name").textContent = "";
   showView(view);
+  void creative.refresh();
   if (busy)
     loginLoading.update(
       "Opening your reading room",
@@ -189,7 +206,11 @@ $("sign-out").onclick = async () => {
   busy = true;
   $("sign-out").disabled = true;
   const previous = user.id;
+  // Lock independently of reader cache cleanup; do not erase unsynced writing.
+  signingOut = true; ++epoch;
+  creative.clear();
   try {
+    await creative.lock();
     await offline.clear(previous);
     clearReadingStateForUser(localStorage, previous);
     localStorage.removeItem("bp-reading-offline-account-v1");
@@ -204,12 +225,14 @@ $("sign-out").onclick = async () => {
     if (error) throw error;
     authorInduction.clear();
     user = null;
+    signingOut = false;
     await loadAccount();
   } catch {
     $("account-status").textContent =
       "Could not finish signing out. Please try again.";
   } finally {
     busy = false;
+    signingOut = false;
     $("sign-out").disabled = false;
   }
 };
@@ -243,6 +266,7 @@ function refreshAccount() {
   });
 }
 client.auth.onAuthStateChange(() => {
+  creative.clear();
   // Explicit sign-in/startup already owns its account load and loading screen.
   if (busy || !connectivityReady) return;
   setTimeout(refreshAccount, 0);

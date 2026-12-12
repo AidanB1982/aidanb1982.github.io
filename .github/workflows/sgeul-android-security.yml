@@ -5,6 +5,8 @@ on:
       - 'apps/sgeul/package.json'
       - 'apps/sgeul/package-lock.json'
       - 'apps/sgeul/scripts/**'
+      - 'apps/sgeul/src/**'
+      - 'apps/sgeul/tests/**'
       - 'apps/sgeul/tools/icons/**'
       - 'apps/sgeul/android/**'
       - '.github/workflows/sgeul-android-security.yml'

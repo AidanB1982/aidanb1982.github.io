@@ -671,3 +671,11 @@ html[data-sgeul-display="eink"] #indies-map .indies-reference-label { color:#000
   #app .brand-copy .tagline { font-size:12px; }
   #indies .indies-map-link { margin-left:0; }
 }
+
+/* Creative is absent unless the independent native capability is available. */
+#creative-nav[hidden],#creative-home[hidden]{display:none!important}
+.app-nav:has(#creative-nav:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
+#creative-home{text-align:left;display:flex;flex-direction:column;gap:8px}
+#creative-home strong{font-size:1.2rem}
+#creative-status:empty{display:none}
+@media(max-width:420px){.app-nav:has(#creative-nav:not([hidden])) button{font-size:10px;padding-inline:2px;min-width:0;overflow-wrap:anywhere}}
