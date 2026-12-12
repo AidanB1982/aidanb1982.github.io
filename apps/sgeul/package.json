@@ -9,7 +9,6 @@
     "android:open": "cap open android",
     "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
     "test": "node --test tests/*.test.mjs",
-    "icons": "node scripts/icons.mjs",
     "android:bundle": "npm run android:sync && cd android && ./gradlew bundleRelease"
   },
   "dependencies": {
@@ -25,11 +24,14 @@
     "leaflet": "1.9.4"
   },
   "devDependencies": {
-    "@capacitor/assets": "3.0.5",
     "@capacitor/cli": "7.6.10",
     "esbuild": "0.25.12"
   },
   "overrides": {
-    "@xmldom/xmldom": "0.9.12"
+    "@xmldom/xmldom": "0.9.12",
+    "cross-spawn": "7.1.1",
+    "tar": "8.0.2",
+    "glob": "14.0.6",
+    "minimatch": "11.0.10"
   }
 }
