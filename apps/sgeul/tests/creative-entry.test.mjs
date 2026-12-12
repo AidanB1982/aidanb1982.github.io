@@ -24,3 +24,10 @@ test('native success restores navigation, provider failure stays closed',async()
  const s=setup({capability:async()=>grant('a'),open:async()=>({opened:true}),lock:async()=>{}});
  assert.equal(await s.entry.refresh(),true);assert.equal(await s.entry.open(),true);assert.deepEqual(s.state(),{visible:true,busy:false});
 });
+
+test('refresh cannot release a pending native launch or open twice',async()=>{
+ const d=deferred();let opened=0;const s=setup({capability:async()=>grant('a'),open:async()=>{opened++;return d.promise},lock:async()=>{}});
+ await s.entry.refresh();const p=s.entry.open();await Promise.resolve();await s.entry.refresh();
+ assert.deepEqual(s.state(),{visible:true,busy:true});assert.equal(await s.entry.open(),false);assert.equal(opened,1);
+ d.resolve({opened:true});assert.equal(await p,false);assert.deepEqual(s.state(),{visible:true,busy:false});
+});
