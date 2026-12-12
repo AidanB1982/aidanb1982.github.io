@@ -1,0 +1,76 @@
+name: SGEUL Android dependency and unsigned Windows checks
+on:
+  pull_request:
+    paths:
+      - 'apps/sgeul/package.json'
+      - 'apps/sgeul/package-lock.json'
+      - 'apps/sgeul/scripts/**'
+      - 'apps/sgeul/tools/icons/**'
+      - 'apps/sgeul/android/**'
+      - '.github/workflows/sgeul-android-security.yml'
+permissions:
+  contents: read
+jobs:
+  windows-compile:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: apps/sgeul
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Audit complete dependency lock
+        run: |
+          npm.cmd audit --audit-level=low
+          if ($LASTEXITCODE -ne 0) { throw "Full dependency audit failed" }
+          npm.cmd audit --omit=dev --audit-level=low
+          if ($LASTEXITCODE -ne 0) { throw "Runtime dependency audit failed" }
+      - name: Build and run application tests without signing
+        run: |
+          npm.cmd ci --ignore-scripts
+          if ($LASTEXITCODE -ne 0) { throw "Dependency install failed" }
+          npm.cmd run build
+          if ($LASTEXITCODE -ne 0) { throw "Application build failed" }
+          npm.cmd test
+          if ($LASTEXITCODE -ne 0) { throw "Application tests failed" }
+          New-Item -ItemType Directory -Force android/app/src/main/assets | Out-Null
+          npm.cmd exec -- cap sync android
+          if ($LASTEXITCODE -ne 0) { throw "Capacitor sync failed" }
+      - name: Compile Android Java without packaging or signing
+        working-directory: apps/sgeul/android
+        run: |
+          if (!(Test-Path "$env:ANDROID_HOME/platforms/android-36/android.jar")) {
+            & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" "platforms;android-36"
+            if ($LASTEXITCODE -ne 0) { throw "Android SDK setup failed" }
+          }
+          .\gradlew.bat --no-daemon :app:compileDebugJavaWithJavac
+          if ($LASTEXITCODE -ne 0) { throw "Android compilation failed" }
+  isolated-icons:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: apps/sgeul
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.16.0'
+      - name: Audit, install and regenerate icons in disposable checkout
+        run: |
+          npm audit --prefix tools/icons --audit-level=low
+          npm ci --prefix tools/icons --ignore-scripts
+          npm run icons
+          node --input-type=module -e 'import {readdirSync,readFileSync} from "node:fs"; const root="android/app/src/main/res"; let n=0; for(const d of readdirSync(root).filter(x=>x.startsWith("mipmap-"))) for(const f of readdirSync(root+"/"+d).filter(x=>x.endsWith(".png"))){if(readFileSync(root+"/"+d+"/"+f).subarray(0,8).toString("hex")!=="89504e470d0a1a0a")throw Error("Invalid PNG");n++} if(n<5)throw Error("Missing icons"); console.log("ICON_GENERATION_OK",n)'
