@@ -95,6 +95,10 @@ const plugin = {
     b.onResolve({ filter: /\.js\?v=/ }, (args) => ({
       path: path.resolve(args.resolveDir, args.path.split("?")[0]),
     }));
+    if (fixture) b.onLoad({ filter: /[\\/]src[\\/]connectivity\.js$/ }, () => ({
+      contents: 'import {Capacitor} from "@capacitor/core"; export const isOnline=()=>Capacitor.isNativePlatform()?window.__SGEUL_WP002_SYNTHETIC_TEST__===true:navigator.onLine; export const initialiseConnectivity=async()=>{};',
+      resolveDir: path.join(app, "src"), loader: "js",
+    }));
     b.onLoad({ filter: /[\\/]src[\\/](app|client|shop|external-browser|external-links|indies)\.js$/ }, async (args) => {
       const name = path.basename(args.path);
       let contents = await readFile(args.path, "utf8");
