@@ -5,6 +5,7 @@ on:
       - 'apps/sgeul/package.json'
       - 'apps/sgeul/package-lock.json'
       - 'apps/sgeul/scripts/**'
+      - 'apps/sgeul/tools/icons/**'
       - 'apps/sgeul/android/**'
       - '.github/workflows/sgeul-android-security.yml'
 permissions:
@@ -54,3 +55,22 @@ jobs:
           }
           .\gradlew.bat --no-daemon :app:compileDebugJavaWithJavac
           if ($LASTEXITCODE -ne 0) { throw "Android compilation failed" }
+  isolated-icons:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: apps/sgeul
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.16.0'
+      - name: Audit, install and regenerate icons in disposable checkout
+        run: |
+          npm audit --prefix tools/icons --audit-level=low
+          npm ci --prefix tools/icons --ignore-scripts
+          npm run icons
+          node --input-type=module -e 'import {readdirSync,readFileSync} from "node:fs"; const root="android/app/src/main/res"; let n=0; for(const d of readdirSync(root).filter(x=>x.startsWith("mipmap-"))) for(const f of readdirSync(root+"/"+d).filter(x=>x.endsWith(".png"))){if(readFileSync(root+"/"+d+"/"+f).subarray(0,8).toString("hex")!=="89504e470d0a1a0a")throw Error("Invalid PNG");n++} if(n<5)throw Error("Missing icons"); console.log("ICON_GENERATION_OK",n)'
