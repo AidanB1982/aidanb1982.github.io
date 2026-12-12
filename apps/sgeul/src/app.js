@@ -47,14 +47,12 @@ const creativeProvider = Capacitor.isNativePlatform() && Capacitor.isPluginAvail
 const creative = createCreativeEntry({
   provider: creativeProvider, subject: () => signingOut ? null : (user?.id ?? null),
   render: (visible, pending) => {
-    for (const id of ["creative-nav", "creative-home"]) {
-      $(id).hidden = !visible; $(id).disabled = pending;
-    }
+    $("creative-author-space").hidden = !visible;
+    $("creative-author-open").disabled = pending;
   },
   report: message => { $("creative-status").textContent = message; }
 });
-for (const id of ["creative-nav", "creative-home"])
-  $(id).onclick = () => { $("creative-status").textContent = ""; void creative.open(); };
+$("creative-author-open").onclick = () => { $("creative-status").textContent = ""; void creative.open(); };
 export { openExternal };
 function showView(next) {
   const changed = view !== next;
@@ -110,6 +108,7 @@ async function loadAccount() {
   }
   $("account-email").textContent = user.email || "";
   $("reader-name").textContent = "";
+  $("home-status").textContent = "";
   showView(view);
   void creative.refresh();
   if (busy)
@@ -142,8 +141,7 @@ async function loadAccount() {
         ? "book"
         : "books") +
       " ready to read.";
-    $("home-status").textContent =
-      "Your library checks access when you open it.";
+    $("home-status").textContent = "";
   } catch {
     if (current === epoch)
       $("home-status").textContent =
