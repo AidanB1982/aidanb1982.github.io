@@ -40,11 +40,12 @@ let connectivityReady = false;
 let user = null,
   view = "home",
   busy = false,
-  epoch = 0;
+  epoch = 0,
+  signingOut = false;
 const creativeProvider = Capacitor.isNativePlatform() && Capacitor.isPluginAvailable("SgeulCreative")
   ? registerPlugin("SgeulCreative") : null;
 const creative = createCreativeEntry({
-  provider: creativeProvider, subject: () => user?.id ?? null,
+  provider: creativeProvider, subject: () => signingOut ? null : (user?.id ?? null),
   render: (visible, pending) => {
     for (const id of ["creative-nav", "creative-home"]) {
       $(id).hidden = !visible; $(id).disabled = pending;
@@ -77,7 +78,7 @@ function connection() {
   $("connection").hidden = isOnline();
 }
 async function loadAccount() {
-  if (!connectivityReady) return;
+  if (!connectivityReady || signingOut) return;
   const current = ++epoch;
   creative.clear();
   if (isOnline()) {
@@ -206,6 +207,7 @@ $("sign-out").onclick = async () => {
   $("sign-out").disabled = true;
   const previous = user.id;
   // Lock independently of reader cache cleanup; do not erase unsynced writing.
+  signingOut = true; ++epoch;
   creative.clear();
   try {
     await creative.lock();
@@ -223,12 +225,14 @@ $("sign-out").onclick = async () => {
     if (error) throw error;
     authorInduction.clear();
     user = null;
+    signingOut = false;
     await loadAccount();
   } catch {
     $("account-status").textContent =
       "Could not finish signing out. Please try again.";
   } finally {
     busy = false;
+    signingOut = false;
     $("sign-out").disabled = false;
   }
 };
