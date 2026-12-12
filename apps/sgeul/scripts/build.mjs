@@ -98,7 +98,13 @@ const plugin = {
     b.onLoad({ filter: /[\\/]src[\\/](app|client|shop|external-browser|external-links|indies)\.js$/ }, async (args) => {
       const name = path.basename(args.path);
       let contents = await readFile(args.path, "utf8");
-      if (name === "app.js") contents = integrateShell(contents);
+      if (name === "app.js") {
+        contents = integrateShell(contents);
+        // Native synthetic shells must not escape to the system browser.
+        if (fixture) contents = required(contents,
+          'if (Capacitor.isNativePlatform()) await Browser.open({ url });',
+          'if (Capacitor.isNativePlatform()) throw Error("External navigation disabled in WP002 fixture");');
+      }
       if (fixture && name === "external-browser.js") contents = 'export async function openExternal(){throw Error("External navigation disabled in WP002 fixture");}';
       return { contents: prepareSource(contents), resolveDir: path.dirname(args.path), loader: "js" };
     });
