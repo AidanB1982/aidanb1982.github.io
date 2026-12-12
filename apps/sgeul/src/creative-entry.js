@@ -5,14 +5,14 @@ export function createCreativeEntry({provider,subject,render,report=()=>{}}){
  let generation=0,allowed=null,opening=false;
  const matches=(g,id)=>generation===g&&subject()===id;
  const valid=(grant,id)=>grant?.subject===id&&grant?.creative===true&&grant?.nativeVault===true;
- function clear(){generation++;allowed=null;opening=false;render(false,false)}
+ function clear(){generation++;allowed=null;render(false,false)}
  async function refresh(){
   clear();const g=generation,id=subject();
   if(!provider||typeof id!=='string'||!id)return false;
   try{
    const grant=await provider.capability({subject:id});
    if(!matches(g,id)||!valid(grant,id))return false;
-   allowed=id;render(true,false);return true;
+   allowed=id;render(true,opening);return true;
   }catch{return false}
  }
  async function open(){
@@ -29,7 +29,7 @@ export function createCreativeEntry({provider,subject,render,report=()=>{}}){
    if(result?.opened!==true)throw Error('Creative unavailable');
    return true;
   }catch{if(matches(g,id)){clear();report('Creative is unavailable. Reopen your account to try again.')}return false}
-  finally{if(matches(g,id)){opening=false;render(allowed===id,false)}}
+  finally{opening=false;const current=subject();render(!!allowed&&allowed===current,false)}
  }
  async function lock(){
   clear();
