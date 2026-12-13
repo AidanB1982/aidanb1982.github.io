@@ -1,5 +1,6 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { createCreativeEntry } from "./creative-entry.js";
+import { lookupCreativeRole } from "./creative-role.js";
 import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
 import { client } from "./client.js";
@@ -46,6 +47,7 @@ const creativeProvider = Capacitor.isNativePlatform() && Capacitor.isPluginAvail
   ? registerPlugin("SgeulCreative") : null;
 const creative = createCreativeEntry({
   provider: creativeProvider, subject: () => signingOut ? null : (user?.id ?? null),
+  lookupRole: id => lookupCreativeRole({client,subject:id,isOnline}),
   render: (visible, pending) => {
     $("creative-author-space").hidden = !visible;
     $("creative-author-open").disabled = pending;
@@ -70,7 +72,10 @@ function showView(next) {
   if (user && next === "indies") void indies.open();
   else indies.close();
   if (user && next === "shop") void loadShop(openExternal);
-  if (user && next === "authors") void authorInduction.open(user);
+  if (user && next === "authors") {
+    void authorInduction.open(user);
+    void creative.refresh();
+  } else creative.clear();
 }
 function connection() {
   $("connection").hidden = isOnline();
@@ -110,7 +115,6 @@ async function loadAccount() {
   $("reader-name").textContent = "";
   $("home-status").textContent = "";
   showView(view);
-  void creative.refresh();
   if (busy)
     loginLoading.update(
       "Opening your reading room",
@@ -269,11 +273,16 @@ client.auth.onAuthStateChange(() => {
   if (busy || !connectivityReady) return;
   setTimeout(refreshAccount, 0);
 });
-if (Capacitor.isNativePlatform())
+if (Capacitor.isNativePlatform()) {
+  App.addListener("appStateChange", ({isActive}) => {
+    if (!isActive) creative.clear();
+    else if (!busy && !signingOut && connectivityReady) refreshAccount();
+  });
   App.addListener("backButton", () => {
     if (view !== "home") showView("home");
     else void App.minimizeApp();
   });
+}
 showView("home");
 busy = true;
 $("login-button").disabled = true;
