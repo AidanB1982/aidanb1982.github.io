@@ -1,5 +1,6 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
 import { createCreativeEntry } from "./creative-entry.js";
+import { createCreativeSessionProvider } from "./creative-session-provider.js";
 import { lookupCreativeRole } from "./creative-role.js";
 import { App } from "@capacitor/app";
 import { Browser } from "@capacitor/browser";
@@ -43,10 +44,12 @@ let user = null,
   busy = false,
   epoch = 0,
   signingOut = false;
-const creativeProvider = Capacitor.isNativePlatform() && Capacitor.isPluginAvailable("SgeulCreative")
+const creativePlugin = Capacitor.isNativePlatform() && Capacitor.isPluginAvailable("SgeulCreative")
   ? registerPlugin("SgeulCreative") : null;
+const creativeSubject = () => signingOut ? null : (user?.id ?? null);
+const creativeProvider = createCreativeSessionProvider({plugin:creativePlugin,client,subject:creativeSubject,isOnline});
 const creative = createCreativeEntry({
-  provider: creativeProvider, subject: () => signingOut ? null : (user?.id ?? null),
+  provider: creativeProvider, subject: creativeSubject,
   lookupRole: id => lookupCreativeRole({client,subject:id,isOnline}),
   render: (visible, pending) => {
     $("creative-author-space").hidden = !visible;
@@ -267,8 +270,9 @@ function refreshAccount() {
       "Your account could not be refreshed. Reconnect and try again.";
   });
 }
-client.auth.onAuthStateChange(() => {
+client.auth.onAuthStateChange((event, session) => {
   creative.clear();
+  if(event==='SIGNED_OUT'||(user&&session?.user?.id&&session.user.id!==user.id))void creative.lock().catch(()=>{});
   // Explicit sign-in/startup already owns its account load and loading screen.
   if (busy || !connectivityReady) return;
   setTimeout(refreshAccount, 0);
