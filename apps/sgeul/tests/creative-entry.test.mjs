@@ -10,7 +10,7 @@ test('no native provider or independent permission means no Creative access',asy
  }
 });
 test('stale capability after account change or signout cannot expose Creative',async()=>{
- const d=deferred(),s=setup({capability:()=>d.promise});const pending=s.entry.refresh();s.account('b');s.entry.clear();d.resolve(grant('a'));assert.equal(await pending,false);assert.equal(s.state().visible,false);
+ const d=deferred(),s=setup({capability:()=>d.promise});const pending=s.entry.refresh();await new Promise(r=>setImmediate(r));s.account('b');s.entry.clear();d.resolve(grant('a'));assert.equal(await pending,false);assert.equal(s.state().visible,false);
 });
 test('recheck permission immediately before launch; revoked grants never open',async()=>{
  let n=0,opened=0;const s=setup({capability:async()=>++n===1?grant('a'):{subject:'a',creative:false},open:async()=>{opened++}});
