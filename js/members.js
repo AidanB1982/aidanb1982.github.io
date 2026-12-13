@@ -155,6 +155,64 @@
     };
     let dashboardLoad = null;
     let dashboardUserId = null;
+    // Recovery is bound to the link received by this page, not an older stored
+    // session or a PASSWORD_RECOVERY broadcast from another browser tab.
+    let recoveryCallbackToken = null;
+    let recoverySessionKey = null;
+    let recoveryBusy = false;
+
+    function recoveryKey(session) {
+        try {
+            const payload = String(session.access_token).split(".")[1];
+            const claims = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+            if (!session.user?.id || claims.sub !== session.user.id ||
+                typeof claims.session_id !== "string" || !claims.session_id) return null;
+            return session.user.id + ":" + claims.session_id;
+        } catch { return null; }
+    }
+
+    function captureRecoveryCallback() {
+        const hash = new URLSearchParams(window.location.hash.slice(1));
+        return hash.get("type") === "recovery" && hash.get("refresh_token") &&
+            !hash.has("error") && !hash.has("error_code") ? hash.get("access_token") : null;
+    }
+
+    function handleRecoveryEvent(event, session) {
+        if (!BlackwoodMembersState.isPasswordRecovery) return false;
+        if (event === "PASSWORD_RECOVERY" && recoveryCallbackToken &&
+            session?.access_token === recoveryCallbackToken && recoveryKey(session)) {
+            recoverySessionKey = recoveryKey(session);
+            recoveryCallbackToken = null;
+            authLoading.dismissed = true;
+            hideAuthLoading(false);
+            if (authLoading.previousBusy === null) BlackwoodMembersState.app.removeAttribute("aria-busy");
+            else BlackwoodMembersState.app.setAttribute("aria-busy", authLoading.previousBusy);
+            renderPasswordUpdateView();
+        } else if (recoverySessionKey && recoveryKey(session) !== recoverySessionKey) {
+            abandonRecovery("Your recovery session has changed. Request a new password reset link.");
+        }
+        return true;
+    }
+
+    function abandonRecovery(message) {
+        recoveryCallbackToken = null;
+        recoverySessionKey = null;
+        BlackwoodMembersState.isPasswordRecovery = true;
+        window.history.replaceState({}, document.title, getPasswordResetRedirectUrl());
+        renderRecoveryRequestView(message);
+    }
+
+    async function requireRecoverySession() {
+        const expected = recoverySessionKey;
+        if (!expected) throw new Error("Recovery session unavailable");
+        const { data, error } = await BlackwoodMembersState.client.auth.getSession();
+        if (error || recoverySessionKey !== expected ||
+            recoveryKey(data?.session) !== expected) {
+            abandonRecovery("Your recovery session has expired or changed. Request a new link.");
+            throw new Error("Recovery session unavailable");
+        }
+        return expected;
+    }
 
     function ensureAuthLoading() {
         if (authLoading.overlay) return authLoading.overlay;
@@ -274,6 +332,9 @@
         try {
             await loadSupabaseLibrary();
 
+            BlackwoodMembersState.isPasswordRecovery = isPasswordResetRoute();
+            recoveryCallbackToken = captureRecoveryCallback();
+
             BlackwoodMembersState.client = window.supabase.createClient(
                 BLACKWOOD_MEMBERS_CONFIG.supabaseUrl,
                 BLACKWOOD_MEMBERS_CONFIG.supabaseKey,
@@ -290,21 +351,8 @@
     BlackwoodMembersState.session = session || null;
     updateMemberIntroVisibility(BlackwoodMembersState.session);
 
-    if (event === "INITIAL_SESSION") {
-        return;
-    }
-
-    if (event === "PASSWORD_RECOVERY" || (session && isPasswordResetRoute())) {
-        BlackwoodMembersState.isPasswordRecovery = true;
-        authLoading.dismissed = true;
-        hideAuthLoading(false);
-        if (authLoading.previousBusy === null) BlackwoodMembersState.app.removeAttribute("aria-busy");
-        else BlackwoodMembersState.app.setAttribute("aria-busy", authLoading.previousBusy);
-        renderPasswordUpdateView();
-        return;
-    }
-
-    if (BlackwoodMembersState.isPasswordRecovery) return;
+    if (handleRecoveryEvent(event, session)) return;
+    if (event === "INITIAL_SESSION" || event === "PASSWORD_RECOVERY") return;
     if (BlackwoodMembersState.session) {
         // Keep authenticated Supabase work outside the Auth callback's lock.
         // Explicit sign-in already owns the dashboard request.
@@ -328,9 +376,15 @@
             BlackwoodMembersState.session = data.session || null;
             updateMemberIntroVisibility(BlackwoodMembersState.session);
 
-            if (BlackwoodMembersState.session && isPasswordResetRoute()) {
-                BlackwoodMembersState.isPasswordRecovery = true;
-                renderPasswordUpdateView();
+            if (BlackwoodMembersState.isPasswordRecovery) {
+                // The SDK may emit PASSWORD_RECOVERY just after getSession().
+                // Never treat the stored session or the route alone as proof.
+                if (!recoverySessionKey) {
+                    renderRecoveryRequestView(recoveryCallbackToken
+                        ? "Checking your reset link. If no password form appears, request a new link below."
+                        : "Request a fresh password reset link below.");
+                }
+                window.history.replaceState({}, document.title, getPasswordResetRedirectUrl());
                 return;
             }
 
@@ -755,6 +809,34 @@ renderErrorState("The Private Archive could not be opened. Please refresh and tr
         }
     }
 
+    function renderRecoveryRequestView(message) {
+        updateMemberIntroVisibility(null);
+        BlackwoodMembersState.app.innerHTML = `
+            <section class="circle-auth-shell" aria-labelledby="circle-recovery-title">
+                <div class="circle-auth-intro">
+                    <p class="circle-kicker">The Archivists</p>
+                    <h1 id="circle-recovery-title">Reset Your Password</h1>
+                    <p>Use the email address attached to your Archivist account.</p>
+                </div>
+                <div class="circle-auth-card">
+                    <form id="circle-password-reset-request-form" class="circle-auth-form" novalidate>
+                        <label>Email address
+                            <input type="email" id="circle-password-reset-email" autocomplete="email" required>
+                        </label>
+                        <button type="submit" class="circle-button circle-button-primary">Send Reset Link</button>
+                        <a class="circle-button circle-button-secondary" href="/pages/members.html">Return to Archivists</a>
+                    </form>
+                    <p class="circle-auth-status" id="circle-auth-status" aria-live="polite"></p>
+                </div>
+            </section>`;
+        document.getElementById("circle-password-reset-request-form").addEventListener("submit", function (event) {
+            // A newly requested link supersedes an in-flight callback.
+            recoveryCallbackToken = null;
+            void handlePasswordResetRequest(event);
+        });
+        setAuthStatus(message || "", "");
+    }
+
     function renderPasswordUpdateView() {
     updateMemberIntroVisibility(BlackwoodMembersState.session);
 
@@ -792,9 +874,17 @@ renderErrorState("The Private Archive could not be opened. Please refresh and tr
                         >
                     </label>
 
+                    <div id="circle-recovery-verification" hidden>
+                        <p>For your security, we need to verify this password change by email.</p>
+                        <button type="button" id="circle-send-recovery-code" class="circle-button circle-button-secondary">Send Verification Code</button>
+                        <label>Verification code
+                            <input type="text" id="circle-recovery-code" inputmode="numeric" autocomplete="one-time-code">
+                        </label>
+                    </div>
                     <button type="submit" class="circle-button circle-button-primary">
                         Update Password
                     </button>
+                    <button type="button" id="circle-new-reset-link" class="circle-button circle-button-secondary">Request a New Reset Link</button>
                 </form>
 
                 <p class="circle-auth-status" id="circle-auth-status" aria-live="polite"></p>
@@ -806,11 +896,39 @@ renderErrorState("The Private Archive could not be opened. Please refresh and tr
 
     if (form) {
         form.addEventListener("submit", handlePasswordUpdate);
+        document.getElementById("circle-send-recovery-code").addEventListener("click", handleRecoveryCode);
+        document.getElementById("circle-new-reset-link").addEventListener("click", function () {
+            abandonRecovery("Request a fresh password reset link below.");
+        });
     }
 }
 
+    function setRecoveryBusy(form, busy) {
+        recoveryBusy = busy;
+        form.querySelectorAll("button").forEach(function (button) { button.disabled = busy; });
+    }
+
+    async function handleRecoveryCode(event) {
+        if (recoveryBusy) return;
+        const form = event.currentTarget.closest("form");
+        setRecoveryBusy(form, true);
+        try {
+            const expected = await requireRecoverySession();
+            const { error } = await BlackwoodMembersState.client.auth.reauthenticate();
+            if (recoverySessionKey !== expected) return;
+            if (error) throw error;
+            setAuthStatus("Check your email for the verification code, then enter it with your new password.", "is-success");
+        } catch (error) {
+            if (recoverySessionKey) setAuthStatus("Could not send the verification code. Try again or request a new reset link.", "is-error");
+        } finally {
+            setRecoveryBusy(form, false);
+        }
+    }
+
     async function handlePasswordUpdate(event) {
         event.preventDefault();
+        if (recoveryBusy || !recoverySessionKey) return;
+        const form = event.currentTarget;
 
         const password = getInputValue("circle-new-password");
         const confirmPassword = getInputValue("circle-confirm-new-password");
@@ -825,17 +943,28 @@ renderErrorState("The Private Archive could not be opened. Please refresh and tr
             return;
         }
 
+        const verification = document.getElementById("circle-recovery-verification");
+        const nonce = getInputValue("circle-recovery-code");
+        if (!verification.hidden && !nonce) {
+            setAuthStatus("Send and enter the email verification code, or request a new reset link.", "is-error");
+            return;
+        }
+        setRecoveryBusy(form, true);
         setAuthStatus("Updating your password...", "is-loading");
 
         try {
+            const expected = await requireRecoverySession();
             const { error } = await BlackwoodMembersState.client.auth.updateUser({
-                password
+                password, ...(nonce ? { nonce } : {})
             });
+            if (recoverySessionKey !== expected) return;
 
             if (error) {
                 throw error;
             }
 
+            recoverySessionKey = null;
+            recoveryCallbackToken = null;
             BlackwoodMembersState.isPasswordRecovery = false;
 
             window.history.replaceState(
@@ -849,8 +978,19 @@ renderErrorState("The Private Archive could not be opened. Please refresh and tr
             await loadMemberDashboard();
 
         } catch (error) {
-            console.error("Password update failed:", error);
-            setAuthStatus(cleanSupabaseError(error.message), "is-error");
+            if (!recoverySessionKey) return;
+            if (error.code === "reauthentication_needed" ||
+                error.code === "reauthentication_not_valid" ||
+                /reauthentication|reauthenticate/i.test(String(error.message || ""))) {
+                verification.hidden = false;
+                setAuthStatus("Additional verification is required. Send a code to your email, or request a new reset link.", "is-error");
+            } else if (["session_not_found", "session_expired", "refresh_token_not_found", "bad_jwt"].includes(error.code)) {
+                abandonRecovery("Your recovery session has expired. Request a new password reset link.");
+            } else {
+                setAuthStatus(cleanSupabaseError(error.message), "is-error");
+            }
+        } finally {
+            setRecoveryBusy(form, false);
         }
     }
 
@@ -4240,14 +4380,10 @@ function renderPointsDisclosure(pointsTotal) {
     }
 
     function isPasswordResetRoute() {
-        const search = String(window.location.search || "").toLowerCase();
-        const hash = String(window.location.hash || "").toLowerCase();
-
-        return (
-            search.includes("reset-password=1") ||
-            search.includes("type=recovery") ||
-            hash.includes("type=recovery")
-        );
+        const search = new URLSearchParams(window.location.search);
+        const hash = new URLSearchParams(window.location.hash.slice(1));
+        return search.get("reset-password") === "1" ||
+            search.get("type") === "recovery" || hash.get("type") === "recovery";
     }
 
    function renderLoadingState(message) {
