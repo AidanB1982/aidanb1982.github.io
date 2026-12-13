@@ -1,8 +1,8 @@
 {
   "source": "OpenStreetMap / Geofabrik",
   "region": "Scotland",
-  "generatedAt": "2026-12-06T14:37:29.868Z",
-  "count": 248,
+  "generatedAt": "2026-12-13T20:13:32.294Z",
+  "count": 249,
   "coverage": {
     "totalTiles": 1,
     "successfulTiles": 1,
@@ -19,7 +19,7 @@
     "method": "osmium tags-filter + GeoJSONSeq",
     "note": "OSM bookshops are candidate listings, not independently verified stockists."
   },
-  "parsedFeatures": 276,
+  "parsedFeatures": 277,
   "shops": [
     {
       "osmId": "way/115664997",
@@ -349,6 +349,16 @@
       "website": "https://www.bouquinistebookshop.com/",
       "lat": 56.340337,
       "lng": -2.7930768,
+      "email": ""
+    },
+    {
+      "osmId": "node/14458156903",
+      "name": "Burning House Books",
+      "town": "Glasgow",
+      "address": "446 Cathcart Road, Glasgow",
+      "website": "https://burninghousebooks.com/",
+      "lat": 55.8381848,
+      "lng": -4.2571487,
       "email": ""
     },
     {
@@ -2397,8 +2407,8 @@
       "town": "",
       "address": "",
       "website": "",
-      "lat": 55.9483159,
-      "lng": -3.3645896,
+      "lat": 55.9483234,
+      "lng": -3.3645816,
       "email": ""
     },
     {
