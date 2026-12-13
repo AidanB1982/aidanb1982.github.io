@@ -385,6 +385,10 @@
                         : "Request a fresh password reset link below.");
                 }
                 window.history.replaceState({}, document.title, getPasswordResetRedirectUrl());
+                if (recoveryCallbackToken) setTimeout(function () {
+                    if (!recoveryCallbackToken) return;
+                    abandonRecovery("Your reset link could not be verified. Request a new link below.");
+                }, 10000);
                 return;
             }
 
@@ -396,6 +400,10 @@
             renderAuthView();
 
         } catch (error) {
+            if (BlackwoodMembersState.isPasswordRecovery && BlackwoodMembersState.client) {
+                abandonRecovery("Your reset link could not be verified. Request a new link below.");
+                return;
+            }
             console.error("Blackwood Archivists initialisation failed:", error);
 updateMemberIntroVisibility(null);
 renderErrorState("The Private Archive could not be opened. Please refresh and try again.");
@@ -914,6 +922,7 @@ renderErrorState("The Private Archive could not be opened. Please refresh and tr
         setRecoveryBusy(form, true);
         try {
             const expected = await requireRecoverySession();
+            if (recoverySessionKey !== expected) return;
             const { error } = await BlackwoodMembersState.client.auth.reauthenticate();
             if (recoverySessionKey !== expected) return;
             if (error) throw error;
@@ -954,6 +963,7 @@ renderErrorState("The Private Archive could not be opened. Please refresh and tr
 
         try {
             const expected = await requireRecoverySession();
+            if (recoverySessionKey !== expected) return;
             const { error } = await BlackwoodMembersState.client.auth.updateUser({
                 password, ...(nonce ? { nonce } : {})
             });
