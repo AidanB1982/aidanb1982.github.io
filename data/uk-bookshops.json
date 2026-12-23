@@ -1,8 +1,8 @@
 {
   "source": "OpenStreetMap / Geofabrik",
   "region": "United Kingdom",
-  "generatedAt": "2026-12-09T18:03:18.039Z",
-  "count": 2337,
+  "generatedAt": "2026-12-23T11:29:55.336Z",
+  "count": 2343,
   "coverage": {
     "totalTiles": 1,
     "successfulTiles": 1,
@@ -19,7 +19,7 @@
     "method": "osmium tags-filter + GeoJSONSeq",
     "note": "OSM bookshops are candidate listings, not independently verified stockists."
   },
-  "parsedFeatures": 3073,
+  "parsedFeatures": 3080,
   "shops": [
     {
       "osmId": "way/115664997",
@@ -643,13 +643,13 @@
       "lng": -2.5104340499999998
     },
     {
-      "osmId": "way/1143901863",
+      "osmId": "node/1327231927",
       "name": "Awen Menai",
-      "town": "Porthaethwy / Menai Bridge",
-      "address": "17 High Street, Porthaethwy / Menai Bridge",
-      "website": "http://www.awenmenai.co.uk/",
-      "lat": 53.22662315,
-      "lng": -4.162850300000001
+      "town": "",
+      "address": "17 High Street",
+      "website": "https://www.awenmenai.co.uk/",
+      "lat": 53.226598,
+      "lng": -4.1628003
     },
     {
       "osmId": "node/13096845777",
@@ -1626,9 +1626,9 @@
     {
       "osmId": "way/205748414",
       "name": "Bookcase London",
-      "town": "",
-      "address": "268 Chiswick High Road",
-      "website": "",
+      "town": "London",
+      "address": "268 Chiswick High Road, London",
+      "website": "https://www.bookcaselondon.co.uk/",
       "lat": 51.492664399999995,
       "lng": -0.25931024999999996
     },
@@ -1768,15 +1768,6 @@
       "lng": -0.0727396
     },
     {
-      "osmId": "way/1315332687",
-      "name": "Books & Brews",
-      "town": "Holyhead",
-      "address": "3 Boston Street, Holyhead",
-      "website": "https://www.facebook.com/people/Books-and-Brews/61584136493909/",
-      "lat": 53.31232785,
-      "lng": -4.632691100000001
-    },
-    {
       "osmId": "node/8622048040",
       "name": "Books & Crannies",
       "town": "Beccles",
@@ -1890,8 +1881,8 @@
       "town": "St Albans",
       "address": "1 Holywell Hill, St Albans",
       "website": "",
-      "lat": 51.750579,
-      "lng": -0.3398554
+      "lat": 51.7505728,
+      "lng": -0.3398252
     },
     {
       "osmId": "way/572752459",
@@ -2830,13 +2821,22 @@
       "lng": 1.5757519000000002
     },
     {
+      "osmId": "node/14504552572",
+      "name": "Chapter & Filter",
+      "town": "Darlington",
+      "address": "3 West Row, Darlington",
+      "website": "https://chapterandfilter.com/",
+      "lat": 54.5246603,
+      "lng": -1.5552346
+    },
+    {
       "osmId": "node/5293499405",
       "name": "Chapter 2",
       "town": "Fleetwood",
       "address": "Fleetwood",
       "website": "",
-      "lat": 53.9243653,
-      "lng": -3.0084381
+      "lat": 53.9243608,
+      "lng": -3.0085129
     },
     {
       "osmId": "node/84912834",
@@ -3913,7 +3913,7 @@
       "osmId": "node/11174602123",
       "name": "Darlington Lions Club",
       "town": "",
-      "address": "",
+      "address": "Blackwellgate Arcade",
       "website": "https://www.darlingtonlionsclub.co.uk/index.html",
       "lat": 54.5238898,
       "lng": -1.5561681
@@ -3986,7 +3986,7 @@
       "name": "Daunt Books",
       "town": "London",
       "address": "83-84 Marylebone High Street, London",
-      "website": "https://www.dauntbooks.co.uk/",
+      "website": "https://dauntbooks.co.uk/shops/marylebone",
       "lat": 51.520422999999994,
       "lng": -0.152248
     },
@@ -4146,8 +4146,8 @@
     {
       "osmId": "node/5709769387",
       "name": "Draycott Books",
-      "town": "",
-      "address": "2 Sheep Street",
+      "town": "Chipping Campden",
+      "address": "2 Sheep Street, Chipping Campden",
       "website": "",
       "lat": 52.0493804,
       "lng": -1.7831218
@@ -4214,6 +4214,15 @@
       "website": "https://eastbristolbooks.co.uk/",
       "lat": 51.4564964,
       "lng": -2.5793667
+    },
+    {
+      "osmId": "way/107400657",
+      "name": "East London Bookshop and Islamic Clothing",
+      "town": "London",
+      "address": "117 Whitechapel Road, London",
+      "website": "https://eastlondonbookshop.co.uk/",
+      "lat": 51.51771255,
+      "lng": -0.06618235
     },
     {
       "osmId": "node/3583637540",
@@ -4345,8 +4354,8 @@
       "osmId": "node/12473230055",
       "name": "Everybody reads",
       "town": "",
-      "address": "",
-      "website": "",
+      "address": "6 Chiswick High Road",
+      "website": "https://www.everybodyreads.com/",
       "lat": 51.493576,
       "lng": -0.2456199
     },
@@ -4862,6 +4871,15 @@
       "website": "",
       "lat": 51.37823455,
       "lng": -2.3566938
+    },
+    {
+      "osmId": "node/2367892101",
+      "name": "Geoff Blore's Book Shop",
+      "town": "Nottingham",
+      "address": "484 Mansfield Road, Nottingham",
+      "website": "",
+      "lat": 52.9788292,
+      "lng": -1.1477563
     },
     {
       "osmId": "node/11887858436",
@@ -8464,6 +8482,15 @@
       "lng": -2.10176275
     },
     {
+      "osmId": "way/421397628",
+      "name": "Oxfam Bookshop",
+      "town": "",
+      "address": "",
+      "website": "https://www.oxfam.org.uk/shops/oxfam-bookshop-knutsford/",
+      "lat": 53.304617699999994,
+      "lng": -2.37514805
+    },
+    {
       "osmId": "way/424274482",
       "name": "Oxfam Bookshop",
       "town": "London",
@@ -9769,6 +9796,15 @@
       "lng": -2.1662911
     },
     {
+      "osmId": "node/14484169828",
+      "name": "Second hand bookshop",
+      "town": "Chippenham",
+      "address": "Chippenham",
+      "website": "https://www.nationaltrust.org.uk/visit/bath-bristol/dyrham-park/eating-and-shopping-at-dyrham-park",
+      "lat": 51.4800319,
+      "lng": -2.3733938
+    },
+    {
       "osmId": "way/1097802824",
       "name": "Second hand bookshop",
       "town": "",
@@ -10921,6 +10957,15 @@
       "lng": 0.1111568
     },
     {
+      "osmId": "node/12909522229",
+      "name": "TGJones",
+      "town": "Hartlepool",
+      "address": "Hartlepool",
+      "website": "https://www.tgjonesonline.co.uk/stores/hartlepool",
+      "lat": 54.6836791,
+      "lng": -1.2131256
+    },
+    {
       "osmId": "node/12974495407",
       "name": "TGJones",
       "town": "",
@@ -11261,15 +11306,6 @@
       "website": "https://www.tgjonesonline.co.uk/stores/guildhall-square-carmarthen",
       "lat": 51.8566328,
       "lng": -4.3076039
-    },
-    {
-      "osmId": "way/1286412869",
-      "name": "TGJones",
-      "town": "Hartlepool",
-      "address": "Hartlepool",
-      "website": "https://www.tgjonesonline.co.uk/stores/hartlepool",
-      "lat": 54.6836379,
-      "lng": -1.21371255
     },
     {
       "osmId": "way/154508148",
@@ -12555,8 +12591,8 @@
       "town": "Brecon",
       "address": "15 Ship Street, Brecon",
       "website": "",
-      "lat": 51.9476389,
-      "lng": -3.3924566
+      "lat": 51.9476538,
+      "lng": -3.3924511
     },
     {
       "osmId": "way/147132670",
@@ -12627,8 +12663,8 @@
       "town": "",
       "address": "19 Lombard Street",
       "website": "",
-      "lat": 54.600197949999995,
-      "lng": -5.92902075
+      "lat": 54.6001974,
+      "lng": -5.92902175
     },
     {
       "osmId": "node/13357841901",
@@ -12955,6 +12991,15 @@
       "lng": -0.4674856
     },
     {
+      "osmId": "node/8313253746",
+      "name": "The Outpost",
+      "town": "Crieff",
+      "address": "21 West High Street, Crieff",
+      "website": "https://outpost.scot/",
+      "lat": 56.3734572,
+      "lng": -3.8424777
+    },
+    {
       "osmId": "way/1259214781",
       "name": "The Parlour Bookshop",
       "town": "Didcot",
@@ -12974,7 +13019,7 @@
     },
     {
       "osmId": "node/13296333201",
-      "name": "The People's Letters Bookshop",
+      "name": "The People's Letters",
       "town": "London",
       "address": "395 Cambridge Heath Road, London",
       "website": "https://peoplesletters.org/",
@@ -15498,8 +15543,8 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=0673",
-      "lat": 51.2666313,
-      "lng": -1.0878623
+      "lat": 51.2666551,
+      "lng": -1.0878477
     },
     {
       "osmId": "node/9905964326",
@@ -16285,6 +16330,15 @@
       "lng": -1.7792271
     },
     {
+      "osmId": "way/581252003",
+      "name": "The Works",
+      "town": "Wigan",
+      "address": "Wigan",
+      "website": "",
+      "lat": 53.546759550000004,
+      "lng": -2.6287201500000004
+    },
+    {
       "osmId": "way/596656680",
       "name": "The Works",
       "town": "",
@@ -16879,6 +16933,15 @@
       "lng": -2.790007
     },
     {
+      "osmId": "way/104205462",
+      "name": "Two Tales",
+      "town": "Durham",
+      "address": "High Street, Durham",
+      "website": "https://sevenstories.org.uk/durham-pop-up/",
+      "lat": 54.7772393,
+      "lng": -1.5746083
+    },
+    {
       "osmId": "node/4258387189",
       "name": "Typewronger Books",
       "town": "Edinburgh",
@@ -17165,15 +17228,6 @@
       "website": "https://www.wordwasp.com/",
       "lat": 53.8057462,
       "lng": -1.6756828
-    },
-    {
-      "osmId": "node/9609776987",
-      "name": "Waterstone",
-      "town": "Manchester",
-      "address": "16 St. Ann Street, Manchester",
-      "website": "",
-      "lat": 53.4818402,
-      "lng": -2.246889
     },
     {
       "osmId": "node/10083218537",
@@ -17505,8 +17559,8 @@
       "town": "",
       "address": "",
       "website": "",
-      "lat": 54.5977722,
-      "lng": -5.9313751
+      "lat": 54.5977664,
+      "lng": -5.9313876
     },
     {
       "osmId": "node/13301612294",
@@ -17570,6 +17624,15 @@
       "website": "https://www.waterstones.com/bookshops/grimsby",
       "lat": 53.5663553,
       "lng": -0.0877031
+    },
+    {
+      "osmId": "node/14502530803",
+      "name": "Waterstones",
+      "town": "",
+      "address": "",
+      "website": "",
+      "lat": 53.7580007,
+      "lng": -1.5744459
     },
     {
       "osmId": "node/1468219484",
@@ -19242,8 +19305,8 @@
       "town": "",
       "address": "",
       "website": "https://www.waterstones.com/bookshops/knutsford",
-      "lat": 53.3046148,
-      "lng": -2.373564
+      "lat": 53.3046195,
+      "lng": -2.37357205
     },
     {
       "osmId": "way/425013591",
@@ -19449,8 +19512,8 @@
       "town": "Belfast",
       "address": "44-46 Fountain Street, Belfast",
       "website": "https://www.waterstones.com/bookshops/belfast-fountain-str",
-      "lat": 54.59777055,
-      "lng": -5.93139005
+      "lat": 54.5977723,
+      "lng": -5.9314294
     },
     {
       "osmId": "way/670952245",
@@ -20018,15 +20081,6 @@
       "website": "",
       "lat": 51.2958437,
       "lng": -0.328303
-    },
-    {
-      "osmId": "node/12909522229",
-      "name": "WHSmith",
-      "town": "",
-      "address": "",
-      "website": "",
-      "lat": 54.6837931,
-      "lng": -1.2130663
     },
     {
       "osmId": "node/12912660986",
@@ -20817,8 +20871,8 @@
       "town": "London",
       "address": "40 High Street, London",
       "website": "https://www.wimbledonbooks.co.uk/",
-      "lat": 51.42521875,
-      "lng": -0.22049795
+      "lat": 51.4252293,
+      "lng": -0.2205218
     },
     {
       "osmId": "node/12090831516",

@@ -2,21 +2,21 @@
   "title": "Blackwood Independent Bookshop Finder — Public Discovery Data",
   "scope": "UK-wide discovery in progress; coverage varies by region",
   "source": "OpenStreetMap (Geofabrik extracts and historical Overpass caches) and Blackwood curated public listings",
-  "sourceGeneratedAt": "2026-12-20T11:02:28.353Z",
+  "sourceGeneratedAt": "2026-12-23T11:29:55.336Z",
   "coverageComplete": true,
   "coverageFailedTiles": 0,
   "verification": "Bookshop listings are not independently verified as open, independent or stocking Blackwood titles.",
-  "ukCount": 2337,
+  "ukCount": 2343,
   "scotlandCount": 249,
   "quality": {
-    "excludedMajorChains": 910,
+    "excludedMajorChains": 912,
     "mergedDuplicates": 189,
     "possibleDuplicatesForReview": 6,
     "invalidRecords": 0,
-    "withoutWebsite": 896,
-    "withoutTown": 603
+    "withoutWebsite": 894,
+    "withoutTown": 602
   },
-  "count": 1488,
+  "count": 1492,
   "shops": [
     {
       "name": "20 Storey",
@@ -641,11 +641,11 @@
     },
     {
       "name": "Awen Menai",
-      "town": "Porthaethwy / Menai Bridge",
-      "address": "17 High Street, Porthaethwy / Menai Bridge",
-      "website": "http://www.awenmenai.co.uk/",
-      "lat": 53.22662315,
-      "lng": -4.162850300000001,
+      "town": "",
+      "address": "17 High Street",
+      "website": "https://www.awenmenai.co.uk/",
+      "lat": 53.226598,
+      "lng": -4.1628003,
       "source": "openstreetmap"
     },
     {
@@ -1505,9 +1505,9 @@
     },
     {
       "name": "Bookcase London",
-      "town": "",
-      "address": "268 Chiswick High Road",
-      "website": "",
+      "town": "London",
+      "address": "268 Chiswick High Road, London",
+      "website": "https://www.bookcaselondon.co.uk/",
       "lat": 51.492664399999995,
       "lng": -0.25931024999999996,
       "source": "openstreetmap"
@@ -1648,15 +1648,6 @@
       "source": "openstreetmap"
     },
     {
-      "name": "Books & Brews",
-      "town": "Holyhead",
-      "address": "3 Boston Street, Holyhead",
-      "website": "https://www.facebook.com/people/Books-and-Brews/61584136493909/",
-      "lat": 53.31232785,
-      "lng": -4.632691100000001,
-      "source": "openstreetmap"
-    },
-    {
       "name": "Books & Crannies",
       "town": "Beccles",
       "address": "Exchange Square, Beccles",
@@ -1769,8 +1760,8 @@
       "town": "St Albans",
       "address": "1 Holywell Hill, St Albans",
       "website": "",
-      "lat": 51.750579,
-      "lng": -0.3398554,
+      "lat": 51.7505728,
+      "lng": -0.3398252,
       "source": "openstreetmap"
     },
     {
@@ -2710,12 +2701,21 @@
       "source": "openstreetmap"
     },
     {
+      "name": "Chapter & Filter",
+      "town": "Darlington",
+      "address": "3 West Row, Darlington",
+      "website": "https://chapterandfilter.com/",
+      "lat": 54.5246603,
+      "lng": -1.5552346,
+      "source": "openstreetmap"
+    },
+    {
       "name": "Chapter 2",
       "town": "Fleetwood",
       "address": "Fleetwood",
       "website": "",
-      "lat": 53.9243653,
-      "lng": -3.0084381,
+      "lat": 53.9243608,
+      "lng": -3.0085129,
       "source": "openstreetmap"
     },
     {
@@ -3792,7 +3792,7 @@
     {
       "name": "Darlington Lions Club",
       "town": "",
-      "address": "",
+      "address": "Blackwellgate Arcade",
       "website": "https://www.darlingtonlionsclub.co.uk/index.html",
       "lat": 54.5238898,
       "lng": -1.5561681,
@@ -3865,7 +3865,7 @@
       "name": "Daunt Books",
       "town": "London",
       "address": "83-84 Marylebone High Street, London",
-      "website": "https://www.dauntbooks.co.uk/",
+      "website": "https://dauntbooks.co.uk/shops/marylebone",
       "lat": 51.520422999999994,
       "lng": -0.152248,
       "source": "openstreetmap"
@@ -4025,8 +4025,8 @@
     },
     {
       "name": "Draycott Books",
-      "town": "",
-      "address": "2 Sheep Street",
+      "town": "Chipping Campden",
+      "address": "2 Sheep Street, Chipping Campden",
       "website": "",
       "lat": 52.0493804,
       "lng": -1.7831218,
@@ -4093,6 +4093,15 @@
       "website": "https://eastbristolbooks.co.uk/",
       "lat": 51.4564964,
       "lng": -2.5793667,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "East London Bookshop and Islamic Clothing",
+      "town": "London",
+      "address": "117 Whitechapel Road, London",
+      "website": "https://eastlondonbookshop.co.uk/",
+      "lat": 51.51771255,
+      "lng": -0.06618235,
       "source": "openstreetmap"
     },
     {
@@ -4224,8 +4233,8 @@
     {
       "name": "Everybody reads",
       "town": "",
-      "address": "",
-      "website": "",
+      "address": "6 Chiswick High Road",
+      "website": "https://www.everybodyreads.com/",
       "lat": 51.493576,
       "lng": -0.2456199,
       "source": "openstreetmap"
@@ -4687,6 +4696,15 @@
       "website": "",
       "lat": 51.37823455,
       "lng": -2.3566938,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "Geoff Blore's Book Shop",
+      "town": "Nottingham",
+      "address": "484 Mansfield Road, Nottingham",
+      "website": "",
+      "lat": 52.9788292,
+      "lng": -1.1477563,
       "source": "openstreetmap"
     },
     {
@@ -8912,6 +8930,15 @@
     },
     {
       "name": "Second hand bookshop",
+      "town": "Chippenham",
+      "address": "Chippenham",
+      "website": "https://www.nationaltrust.org.uk/visit/bath-bristol/dyrham-park/eating-and-shopping-at-dyrham-park",
+      "lat": 51.4800319,
+      "lng": -2.3733938,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "Second hand bookshop",
       "town": "",
       "address": "",
       "website": "",
@@ -10064,6 +10091,15 @@
     },
     {
       "name": "TGJones",
+      "town": "Hartlepool",
+      "address": "Hartlepool",
+      "website": "https://www.tgjonesonline.co.uk/stores/hartlepool",
+      "lat": 54.6836791,
+      "lng": -1.2131256,
+      "source": "openstreetmap"
+    },
+    {
+      "name": "TGJones",
       "town": "Nuneaton",
       "address": "10 Queen's Road, Nuneaton",
       "website": "https://www.tgjonesonline.co.uk/stores/queens-road-nuneaton",
@@ -10366,15 +10402,6 @@
       "website": "https://www.tgjonesonline.co.uk/stores/guildhall-square-carmarthen",
       "lat": 51.8566328,
       "lng": -4.3076039,
-      "source": "openstreetmap"
-    },
-    {
-      "name": "TGJones",
-      "town": "Hartlepool",
-      "address": "Hartlepool",
-      "website": "https://www.tgjonesonline.co.uk/stores/hartlepool",
-      "lat": 54.6836379,
-      "lng": -1.21371255,
       "source": "openstreetmap"
     },
     {
@@ -11606,8 +11633,8 @@
       "town": "Brecon",
       "address": "15 Ship Street, Brecon",
       "website": "",
-      "lat": 51.9476389,
-      "lng": -3.3924566,
+      "lat": 51.9476538,
+      "lng": -3.3924511,
       "source": "openstreetmap"
     },
     {
@@ -11678,8 +11705,8 @@
       "town": "",
       "address": "19 Lombard Street",
       "website": "",
-      "lat": 54.600197949999995,
-      "lng": -5.92902075,
+      "lat": 54.6001974,
+      "lng": -5.92902175,
       "source": "openstreetmap"
     },
     {
@@ -11998,6 +12025,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "The Outpost",
+      "town": "Crieff",
+      "address": "21 West High Street, Crieff",
+      "website": "https://outpost.scot/",
+      "lat": 56.3734572,
+      "lng": -3.8424777,
+      "source": "openstreetmap"
+    },
+    {
       "name": "The Parlour Bookshop",
       "town": "Didcot",
       "address": "30 Wantage Road, Didcot",
@@ -12016,7 +12052,7 @@
       "source": "openstreetmap"
     },
     {
-      "name": "The People's Letters Bookshop",
+      "name": "The People's Letters",
       "town": "London",
       "address": "395 Cambridge Heath Road, London",
       "website": "https://peoplesletters.org/",
@@ -12655,6 +12691,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "Two Tales",
+      "town": "Durham",
+      "address": "High Street, Durham",
+      "website": "https://sevenstories.org.uk/durham-pop-up/",
+      "lat": 54.7772393,
+      "lng": -1.5746083,
+      "source": "openstreetmap"
+    },
+    {
       "name": "Typewronger Books",
       "town": "Edinburgh",
       "address": "22 Bruntsfield Place, Edinburgh",
@@ -12925,15 +12970,6 @@
       "source": "openstreetmap"
     },
     {
-      "name": "Waterstone",
-      "town": "Manchester",
-      "address": "16 St. Ann Street, Manchester",
-      "website": "",
-      "lat": 53.4818402,
-      "lng": -2.246889,
-      "source": "openstreetmap"
-    },
-    {
       "name": "Watkins Books",
       "town": "London",
       "address": "19 Cecil Court, London",
@@ -13172,8 +13208,8 @@
       "town": "London",
       "address": "40 High Street, London",
       "website": "https://www.wimbledonbooks.co.uk/",
-      "lat": 51.42521875,
-      "lng": -0.22049795,
+      "lat": 51.4252293,
+      "lng": -0.2205218,
       "source": "openstreetmap"
     },
     {
