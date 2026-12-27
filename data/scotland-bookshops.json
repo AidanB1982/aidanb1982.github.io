@@ -1,8 +1,8 @@
 {
   "source": "OpenStreetMap / Geofabrik",
   "region": "Scotland",
-  "generatedAt": "2026-12-20T11:02:28.353Z",
-  "count": 249,
+  "generatedAt": "2026-12-27T11:57:48.043Z",
+  "count": 250,
   "coverage": {
     "totalTiles": 1,
     "successfulTiles": 1,
@@ -19,7 +19,7 @@
     "method": "osmium tags-filter + GeoJSONSeq",
     "note": "OSM bookshops are candidate listings, not independently verified stockists."
   },
-  "parsedFeatures": 277,
+  "parsedFeatures": 278,
   "shops": [
     {
       "osmId": "way/115664997",
@@ -1699,6 +1699,16 @@
       "website": "",
       "lat": 55.4240839,
       "lng": -5.6058672,
+      "email": ""
+    },
+    {
+      "osmId": "node/8313253746",
+      "name": "The Outpost",
+      "town": "Crieff",
+      "address": "21 West High Street, Crieff",
+      "website": "https://outpost.scot/",
+      "lat": 56.3734572,
+      "lng": -3.8424777,
       "email": ""
     },
     {
