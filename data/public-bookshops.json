@@ -2,19 +2,19 @@
   "title": "Blackwood Independent Bookshop Finder — Public Discovery Data",
   "scope": "UK-wide discovery in progress; coverage varies by region",
   "source": "OpenStreetMap (Geofabrik extracts and historical Overpass caches) and Blackwood curated public listings",
-  "sourceGeneratedAt": "2026-12-27T11:57:48.043Z",
+  "sourceGeneratedAt": "2026-12-30T11:50:30.746Z",
   "coverageComplete": true,
   "coverageFailedTiles": 0,
   "verification": "Bookshop listings are not independently verified as open, independent or stocking Blackwood titles.",
-  "ukCount": 2343,
+  "ukCount": 2341,
   "scotlandCount": 250,
   "quality": {
-    "excludedMajorChains": 912,
+    "excludedMajorChains": 910,
     "mergedDuplicates": 190,
     "possibleDuplicatesForReview": 6,
     "invalidRecords": 0,
-    "withoutWebsite": 894,
-    "withoutTown": 602
+    "withoutWebsite": 893,
+    "withoutTown": 603
   },
   "count": 1492,
   "shops": [
@@ -1446,7 +1446,7 @@
       "address": "72 High Street, Bridgnorth",
       "website": "https://www.bookabookshop.co.uk/",
       "lat": 52.5362055,
-      "lng": -2.4197401,
+      "lng": -2.41973235,
       "source": "openstreetmap"
     },
     {
@@ -4942,6 +4942,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "Greenwood Chapter",
+      "town": "Wokingham",
+      "address": "35 Peach Street, Wokingham",
+      "website": "https://greenwoodchapter.co.uk/",
+      "lat": 51.4106292,
+      "lng": -0.8314643,
+      "source": "openstreetmap"
+    },
+    {
       "name": "Gresham Books",
       "town": "Crewkerne",
       "address": "South Street, Crewkerne",
@@ -5275,12 +5284,12 @@
       "source": "openstreetmap"
     },
     {
-      "name": "Henry Pordes Books",
+      "name": "Henry Pordes",
       "town": "London",
-      "address": "58,60 Charing Cross Road, London",
-      "website": "http://www.henrypordesbooks.com/",
-      "lat": 51.5122231,
-      "lng": -0.128347,
+      "address": "72 Charing Cross Road, London",
+      "website": "https://www.henrypordesbooks.com/blue-bookshop-london/",
+      "lat": 51.5125448,
+      "lng": -0.1285003,
       "source": "openstreetmap"
     },
     {
@@ -6082,15 +6091,6 @@
       "website": "https://www.kenilworthbooks.co.uk/",
       "lat": 52.342741000000004,
       "lng": -1.57765005,
-      "source": "openstreetmap"
-    },
-    {
-      "name": "Keogh's Books",
-      "town": "Skipton",
-      "address": "71 High Street, Skipton",
-      "website": "",
-      "lat": 53.9605318,
-      "lng": -2.016632,
       "source": "openstreetmap"
     },
     {
@@ -8353,15 +8353,6 @@
       "source": "openstreetmap"
     },
     {
-      "name": "Quinto Bookshop",
-      "town": "London",
-      "address": "72 Charing Cross Road, London",
-      "website": "https://quintobookshop.co.uk/",
-      "lat": 51.5125448,
-      "lng": -0.1285003,
-      "source": "openstreetmap"
-    },
-    {
       "name": "Qurtaba Book Centre",
       "town": "Birmingham",
       "address": "464 Stratford Road, Birmingham",
@@ -10504,6 +10495,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "TGJones",
+      "town": "",
+      "address": "",
+      "website": "https://www.tgjonesonline.co.uk/stores/high-street-bridgnorth",
+      "lat": 52.53491085,
+      "lng": -2.4198815500000004,
+      "source": "openstreetmap"
+    },
+    {
       "name": "Thackeray's",
       "town": "",
       "address": "",
@@ -11485,6 +11485,15 @@
       "source": "openstreetmap"
     },
     {
+      "name": "The Fine Print",
+      "town": "Skipton",
+      "address": "Craven Court Shopping Centre, Skipton",
+      "website": "",
+      "lat": 53.9611743,
+      "lng": -2.0162189,
+      "source": "openstreetmap"
+    },
+    {
       "name": "The Folio Society Bookshop",
       "town": "",
       "address": "",
@@ -11716,15 +11725,6 @@
       "website": "https://literacypirates.org/",
       "lat": 51.5502598,
       "lng": -0.0750055,
-      "source": "openstreetmap"
-    },
-    {
-      "name": "the little bookshop",
-      "town": "Skipton",
-      "address": "Craven Court Shopping Centre, Skipton",
-      "website": "",
-      "lat": 53.9611743,
-      "lng": -2.0162189,
       "source": "openstreetmap"
     },
     {
@@ -12810,10 +12810,10 @@
     {
       "name": "Vellichor Books",
       "town": "Stoke-on-Trent",
-      "address": "11-12 Piccadilly Shopping Arcade, Stoke-on-Trent",
+      "address": "11-12, Stoke-on-Trent",
       "website": "https://www.vellichorbooks.co.uk/",
-      "lat": 53.0256059,
-      "lng": -2.1770547,
+      "lat": 53.0255843,
+      "lng": -2.1770364,
       "source": "openstreetmap"
     },
     {

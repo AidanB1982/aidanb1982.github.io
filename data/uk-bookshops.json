@@ -1,8 +1,8 @@
 {
   "source": "OpenStreetMap / Geofabrik",
   "region": "United Kingdom",
-  "generatedAt": "2026-12-23T11:29:55.336Z",
-  "count": 2343,
+  "generatedAt": "2026-12-30T11:50:30.746Z",
+  "count": 2341,
   "coverage": {
     "totalTiles": 1,
     "successfulTiles": 1,
@@ -19,7 +19,7 @@
     "method": "osmium tags-filter + GeoJSONSeq",
     "note": "OSM bookshops are candidate listings, not independently verified stockists."
   },
-  "parsedFeatures": 3080,
+  "parsedFeatures": 3079,
   "shops": [
     {
       "osmId": "way/115664997",
@@ -1567,7 +1567,7 @@
       "address": "72 High Street, Bridgnorth",
       "website": "https://www.bookabookshop.co.uk/",
       "lat": 52.5362055,
-      "lng": -2.4197401
+      "lng": -2.41973235
     },
     {
       "osmId": "way/219197878",
@@ -5116,6 +5116,15 @@
       "lng": -3.0957606
     },
     {
+      "osmId": "node/11964140845",
+      "name": "Greenwood Chapter",
+      "town": "Wokingham",
+      "address": "35 Peach Street, Wokingham",
+      "website": "https://greenwoodchapter.co.uk/",
+      "lat": 51.4106292,
+      "lng": -0.8314643
+    },
+    {
       "osmId": "node/9922591279",
       "name": "Gresham Books",
       "town": "Crewkerne",
@@ -5449,13 +5458,13 @@
       "lng": -2.977933
     },
     {
-      "osmId": "node/401529133",
-      "name": "Henry Pordes Books",
+      "osmId": "node/401529125",
+      "name": "Henry Pordes",
       "town": "London",
-      "address": "58,60 Charing Cross Road, London",
-      "website": "http://www.henrypordesbooks.com/",
-      "lat": 51.5122231,
-      "lng": -0.128347
+      "address": "72 Charing Cross Road, London",
+      "website": "https://www.henrypordesbooks.com/blue-bookshop-london/",
+      "lat": 51.5125448,
+      "lng": -0.1285003
     },
     {
       "osmId": "node/746858420",
@@ -6266,15 +6275,6 @@
       "website": "https://www.kenilworthbooks.co.uk/",
       "lat": 52.342741000000004,
       "lng": -1.57765005
-    },
-    {
-      "osmId": "node/6234643245",
-      "name": "Keogh's Books",
-      "town": "Skipton",
-      "address": "71 High Street, Skipton",
-      "website": "",
-      "lat": 53.9605318,
-      "lng": -2.016632
     },
     {
       "osmId": "node/12215849512",
@@ -9220,15 +9220,6 @@
       "lng": -0.0086165
     },
     {
-      "osmId": "node/401529125",
-      "name": "Quinto Bookshop",
-      "town": "London",
-      "address": "72 Charing Cross Road, London",
-      "website": "https://quintobookshop.co.uk/",
-      "lat": 51.5125448,
-      "lng": -0.1285003
-    },
-    {
       "osmId": "way/188084440",
       "name": "Qurtaba Book Centre",
       "town": "Birmingham",
@@ -11407,6 +11398,15 @@
       "lng": -0.130326
     },
     {
+      "osmId": "way/940768157",
+      "name": "TGJones",
+      "town": "",
+      "address": "",
+      "website": "https://www.tgjonesonline.co.uk/stores/high-street-bridgnorth",
+      "lat": 52.53491085,
+      "lng": -2.4198815500000004
+    },
+    {
       "osmId": "node/5656453100",
       "name": "Thackeray's",
       "town": "",
@@ -12442,6 +12442,15 @@
       "lng": -5.8997111
     },
     {
+      "osmId": "node/3682567001",
+      "name": "The Fine Print",
+      "town": "Skipton",
+      "address": "Craven Court Shopping Centre, Skipton",
+      "website": "",
+      "lat": 53.9611743,
+      "lng": -2.0162189
+    },
+    {
       "osmId": "way/421882354",
       "name": "The Folio Society Bookshop",
       "town": "",
@@ -12674,15 +12683,6 @@
       "website": "https://literacypirates.org/",
       "lat": 51.5502598,
       "lng": -0.0750055
-    },
-    {
-      "osmId": "node/3682567001",
-      "name": "the little bookshop",
-      "town": "Skipton",
-      "address": "Craven Court Shopping Centre, Skipton",
-      "website": "",
-      "lat": 53.9611743,
-      "lng": -2.0162189
     },
     {
       "osmId": "node/5918780433",
@@ -13560,8 +13560,8 @@
     {
       "osmId": "node/10793204630",
       "name": "The Works",
-      "town": "",
-      "address": "St Ann Way",
+      "town": "Gloucester",
+      "address": "St Ann Way, Gloucester",
       "website": "https://www.theworks.co.uk/Store?storeId=0781",
       "lat": 51.8600631,
       "lng": -2.2526169
@@ -15484,15 +15484,6 @@
       "lng": -2.2315585
     },
     {
-      "osmId": "node/9669874175",
-      "name": "The Works",
-      "town": "",
-      "address": "",
-      "website": "https://www.theworks.co.uk/Store?storeId=0352",
-      "lat": 53.0261546,
-      "lng": -2.1759536
-    },
-    {
       "osmId": "node/9689322814",
       "name": "The Works",
       "town": "Stratford-upon-Avon",
@@ -15543,8 +15534,8 @@
       "town": "",
       "address": "",
       "website": "https://www.theworks.co.uk/Store?storeId=0673",
-      "lat": 51.2666551,
-      "lng": -1.0878477
+      "lat": 51.2666682,
+      "lng": -1.0878221
     },
     {
       "osmId": "node/9905964326",
@@ -15923,6 +15914,15 @@
       "website": "",
       "lat": 50.413785149999995,
       "lng": -5.0837334
+    },
+    {
+      "osmId": "way/149043027",
+      "name": "The Works",
+      "town": "Stoke-on-Trent",
+      "address": "Stoke-on-Trent",
+      "website": "https://www.theworks.co.uk/Store?storeId=0352",
+      "lat": 53.02615805,
+      "lng": -2.1759801000000003
     },
     {
       "osmId": "way/1496215193",
@@ -17059,13 +17059,13 @@
       "lng": -0.1721237
     },
     {
-      "osmId": "node/14297790419",
+      "osmId": "way/1597089669",
       "name": "Vellichor Books",
       "town": "Stoke-on-Trent",
-      "address": "11-12 Piccadilly Shopping Arcade, Stoke-on-Trent",
+      "address": "11-12, Stoke-on-Trent",
       "website": "https://www.vellichorbooks.co.uk/",
-      "lat": 53.0256059,
-      "lng": -2.1770547
+      "lat": 53.0255843,
+      "lng": -2.1770364
     },
     {
       "osmId": "way/332101942",
@@ -17552,15 +17552,6 @@
       "website": "https://www.waterstones.com/bookshops/chatham",
       "lat": 51.3824913,
       "lng": 0.5251848
-    },
-    {
-      "osmId": "node/13201706426",
-      "name": "Waterstones",
-      "town": "",
-      "address": "",
-      "website": "",
-      "lat": 54.5977664,
-      "lng": -5.9313876
     },
     {
       "osmId": "node/13301612294",
@@ -18182,6 +18173,15 @@
       "website": "https://www.waterstones.com/bookshops/glasgow-sauchiehall-",
       "lat": 55.8647259,
       "lng": -4.2584339
+    },
+    {
+      "osmId": "node/4813336933",
+      "name": "Waterstones",
+      "town": "Harlow",
+      "address": "South Gate, Harlow",
+      "website": "",
+      "lat": 51.7680418,
+      "lng": 0.09478
     },
     {
       "osmId": "node/4867413265",
@@ -19134,8 +19134,8 @@
       "town": "Stoke-on-Trent",
       "address": "Tontine Square, Stoke-on-Trent",
       "website": "https://www.waterstones.com/bookshops/hanley-tontines-cent",
-      "lat": 53.0255216,
-      "lng": -2.17440985
+      "lat": 53.02553545,
+      "lng": -2.17439525
     },
     {
       "osmId": "way/290321029",
@@ -20801,24 +20801,6 @@
       "website": "https://www.tgjonesonline.co.uk/stores/market-place-louth",
       "lat": 53.3665805,
       "lng": -0.0042053
-    },
-    {
-      "osmId": "way/940768157",
-      "name": "WHSmith",
-      "town": "",
-      "address": "",
-      "website": "https://www.tgjonesonline.co.uk/stores/high-street-bridgnorth",
-      "lat": 52.53491085,
-      "lng": -2.4198815500000004
-    },
-    {
-      "osmId": "way/986638487",
-      "name": "WHSmith",
-      "town": "",
-      "address": "",
-      "website": "",
-      "lat": 51.86683884999999,
-      "lng": 0.1649116
     },
     {
       "osmId": "node/14132384124",
